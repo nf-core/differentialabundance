@@ -72,6 +72,7 @@ Most plots are included in the HTML report (see above), but are also included in
     - `[contrast_name].[deseq2|dream|limma].results.tsv`: Results of DESeq2 differential analyis (RNA-seq), DREAM differential analysis (RNA-seq or generic matrix for mixed linear models) OR Limma differential analysis (Affymetrix arrays, GEO studies, Maxquant proteomics studies, generic matrix studies)
     - `[contrast_name].[deseq2|limma].results_filtered.tsv`: Results of DESeq2 differential analyis (RNA-seq) OR Limma differential analysis (Affymetrix arrays, GEO studies, Maxquant proteomics studies, generic matrix studies); filtered for differentially abundant entries
     - `[contrast_name]_[deseq2|dream|limma].annotated.tsv`: Results of annotated DESeq2 differential analyis (RNA-seq), DREAM differential analysis (RNA-seq or generic matrix for mixed linear models) OR Limma differential analysis (Affymetrix arrays, GEO studies, generic matrix studies)
+    - `[contrast_name]_[deseq2|dream|limma].annotated_filtered.tsv`: Filtered results (as in `results_filtered.tsv`) with the same feature annotation columns as the annotated results
   - `gsea/`: Directory containing tables of differential gene set analyis from GSEA (where enabled)
     - `[contrast]/[contrast].gsea_report_for_[condition].tsv`: A GSEA report table for each side of each contrast
   - `gprofiler2/`: Directory containing tables of differential gene set analyis from gprofiler2 (where enabled)

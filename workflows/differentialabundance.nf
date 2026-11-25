@@ -31,6 +31,7 @@ include { PROTEUS_READPROTEINGROUPS as PROTEUS              } from '../modules/n
 include { GEOQUERY_GETGEO                                   } from '../modules/nf-core/geoquery/getgeo/main'
 include { ZIP as MAKE_REPORT_BUNDLE                         } from '../modules/nf-core/zip/main'
 include { CSVTK_JOIN                                        } from '../modules/nf-core/csvtk/join/main'
+include { CSVTK_JOIN as CSVTK_JOIN_FILTERED                 } from '../modules/nf-core/csvtk/join/main'
 include { softwareVersionsToYAML                            } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 
 //
@@ -527,6 +528,18 @@ workflow DIFFERENTIALABUNDANCE {
         prepareModuleInput(ch_final_annotation_input, 'differential')
     )
 
+    ch_differential_results_filtered
+        .filter { tuple -> tuple[0]?.params?.study_type in ['rnaseq', 'generic_matrix', 'affy_array'] }
+        .combine(ch_validated_featuremeta, by: 0)
+        .map { meta_key, meta_with_contrast, results_file, features_file ->
+            [meta_with_contrast, [results_file, features_file]]
+        }
+        .set { ch_final_annotation_filtered_input }
+
+    CSVTK_JOIN_FILTERED(
+        prepareModuleInput(ch_final_annotation_filtered_input, 'differential')
+    )
+
     // Derive a channel of normalised matrices
     // - from differential analysis for RNASeq
     // - from normalisedvalidated assays for Affy and MaxQuant
@@ -985,6 +998,7 @@ workflow DIFFERENTIALABUNDANCE {
     diff_rdata                 = prepareModuleOutput(ABUNDANCE_DIFFERENTIAL_FILTER.out.rdata, ch_paramsets)
     diff_session_info          = prepareModuleOutput(ABUNDANCE_DIFFERENTIAL_FILTER.out.session_info, ch_paramsets)
     diff_annotated             = prepareModuleOutput(CSVTK_JOIN.out.csv, ch_paramsets)
+    diff_annotated_filtered    = prepareModuleOutput(CSVTK_JOIN_FILTERED.out.csv, ch_paramsets)
 
     // --- Functional: GSEA ---
     gsea_report_tsv            = prepareModuleOutput(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.gsea_report_tsv, ch_paramsets)
