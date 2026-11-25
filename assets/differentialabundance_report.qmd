@@ -157,7 +157,7 @@ captioned_table <- function(df,
 
 # ---- Section: parameter tables ---------------------------------------------
 
-# Build dataframe from nextflow_schema.yaml
+# Read parameter description and default values from nextflow_schema.yaml
 load_param_schema <- function(path) {
     empty <- data.frame(Parameter = character(), Description = character(), Default = character())
     if (!file.exists(path)) return(empty)
@@ -167,7 +167,7 @@ load_param_schema <- function(path) {
     if (!length(props)) return(empty)
 
     schema_default <- function(prop) {
-        # Some defaults only exist inside anyOf, e.g. filtering_min_abundance
+        # get default
         default <- prop$default
         if (is.null(default)) {
             default <- detect(prop$anyOf, \(x) !is.null(x$default))$default
@@ -210,7 +210,7 @@ build_param_info <- function(params_table, schema_info) {
         select(Parameter, Value, Default, Description, Status)
 }
 
-# create table from dataframe
+# create table
 params_reactable <- function(pattern = NULL, caption = NULL, searchable = FALSE, height = NULL) {
     df <- param_info
     if (!is.null(pattern)) df <- df[grepl(pattern, df$Parameter), , drop = FALSE]
