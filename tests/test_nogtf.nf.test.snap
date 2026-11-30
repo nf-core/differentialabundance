@@ -1,9 +1,12 @@
 {
     "Test no gtf profile": {
         "content": [
-            15,
+            17,
             {
                 "CSVTK_JOIN": {
+                    "csvtk": "0.37.0"
+                },
+                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -88,9 +91,11 @@
                 "tables/differential/rnaseq/treatment_mCherry_hND6__SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq/treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq/treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq/treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/rnaseq/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq",
                 "tables/processed_abundance/rnaseq/all.normalised_counts.tsv",
@@ -103,17 +108,19 @@
                 "treatment_mCherry_hND6__SRP254919.deseq2.results.tsv:md5,083c15a96e86aa34751c779c261cef54",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv:md5,024da041c017d0539995aee55af83e26",
                 "treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv:md5,b792940ceeaaba5fc738eb0ff359ef77",
+                "treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv:md5,5741fd678cb3485e743754df7a35f63a",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv:md5,1cacf5addc0f57199958137bb69fa4ac",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv:md5,67194d019bbda6cedbfd35bfd5f31af7",
                 "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv:md5,0fc173ec87c2d54357473c79226889ca",
+                "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv:md5,2a3a7c237aec5584ed830fd0a0483f8b",
                 "all.normalised_counts.tsv:md5,c01442cf7f86fc1a9f4372b27f837052",
                 "all.vst.tsv:md5,f25a3a95044074ed2164d155fbdb9571"
             ]
         ],
-        "timestamp": "2026-07-28T19:07:17.77170817",
+        "timestamp": "2026-11-30T09:16:32.03943726",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
+            "nextflow": "26.10.7"
         }
     }
 }

@@ -1,9 +1,12 @@
 {
     "Test rnaseq propd + grea profile": {
         "content": [
-            18,
+            20,
             {
                 "CSVTK_JOIN": {
+                    "csvtk": "0.37.0"
+                },
+                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -99,9 +102,11 @@
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6__SRP254919.propd.genewise.tsv",
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6__SRP254919.propd.genewise_filtered.tsv",
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6__SRP254919_propd.annotated.tsv",
+                "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6__SRP254919_propd.annotated_filtered.tsv",
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise.tsv",
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise_filtered.tsv",
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6_sample_number_SRP254919_propd.annotated.tsv",
+                "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6_sample_number_SRP254919_propd.annotated_filtered.tsv",
                 "tables/differential/treatment_mCherry_hND6__SRP254919.propd.genewise.tsv",
                 "tables/differential/treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise.tsv",
                 "tables/functional",
@@ -119,19 +124,21 @@
                 "treatment_mCherry_hND6__SRP254919.propd.genewise.tsv:md5,ca7a72d554cef0e1f3b72ba63ff07575",
                 "treatment_mCherry_hND6__SRP254919.propd.genewise_filtered.tsv:md5,849d52c3f015686234d085bb4e69d9e4",
                 "treatment_mCherry_hND6__SRP254919_propd.annotated.tsv:md5,967f7137c425098feed63acd563528e0",
+                "treatment_mCherry_hND6__SRP254919_propd.annotated_filtered.tsv:md5,47250e826cc50b65694cd1732df0f3ac",
                 "treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise.tsv:md5,ca7a72d554cef0e1f3b72ba63ff07575",
                 "treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise_filtered.tsv:md5,849d52c3f015686234d085bb4e69d9e4",
                 "treatment_mCherry_hND6_sample_number_SRP254919_propd.annotated.tsv:md5,967f7137c425098feed63acd563528e0",
+                "treatment_mCherry_hND6_sample_number_SRP254919_propd.annotated_filtered.tsv:md5,47250e826cc50b65694cd1732df0f3ac",
                 "treatment_mCherry_hND6__SRP254919.propd.genewise.tsv:md5,ca7a72d554cef0e1f3b72ba63ff07575",
                 "treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise.tsv:md5,ca7a72d554cef0e1f3b72ba63ff07575",
                 "treatment_mCherry_hND6__SRP254919.grea.tsv:md5,c495a12a0eb9aab836df1daf098b93ac",
                 "treatment_mCherry_hND6_sample_number_SRP254919.grea.tsv:md5,c495a12a0eb9aab836df1daf098b93ac"
             ]
         ],
-        "timestamp": "2026-07-28T18:44:22.122592589",
+        "timestamp": "2026-11-30T11:14:15.628864703",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
+            "nextflow": "26.10.7"
         }
     }
 }
