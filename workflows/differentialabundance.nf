@@ -6,6 +6,7 @@
 
 include { prepareModuleInput     } from '../subworkflows/local/utils_nfcore_differentialabundance_pipeline/main'
 include { prepareModuleOutput    } from '../subworkflows/local/utils_nfcore_differentialabundance_pipeline/main'
+include { makeReportContrastCsv  } from '../subworkflows/local/utils_nfcore_differentialabundance_pipeline/main'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -128,15 +129,19 @@ workflow DIFFERENTIALABUNDANCE {
 
     ch_contrast_variables_input = ch_contrasts_file_with_extension
         .branch{ meta, file, extension ->
-            yml: extension == 'yml' || extension == 'yaml'
             csv: extension == 'csv'
             tsv: extension == 'tsv'
         }
 
-    ch_contrasts_variables_from_yml = ch_contrast_variables_input.yml
-        .flatMap { meta, yaml_file, ext ->
-            def yaml_data = new groovy.yaml.YamlSlurper().parse(yaml_file)
-            yaml_data.contrasts.collect { contrast ->
+    ch_yaml_contrasts = ch_contrasts_file_with_extension
+        .map { meta, contrast_file, extension ->
+            def definitions = extension in ['yml', 'yaml'] ? new groovy.yaml.YamlSlurper().parse(contrast_file).contrasts : []
+            [meta, definitions]
+        }
+
+    ch_contrasts_variables_from_yml = ch_yaml_contrasts
+        .flatMap { meta, definitions ->
+            definitions.collect { contrast ->
                 if (contrast.containsKey('formula')) {
                 return null
                 }
@@ -725,7 +730,8 @@ workflow DIFFERENTIALABUNDANCE {
             .map { key, pairs -> [key, pairs.collect { it[0] }, pairs.collect { it[1] }] }
         )   // [meta, [meta with contrast], [differential results]]
         .join( ch_contrasts )   // [meta, [contrast], [variable], [reference], [target], [formula], [comparison]]
-        .map { meta, meta_with_contrast, results, contrast, variable, reference, target, formula, comparison ->
+        .join( ch_yaml_contrasts )
+        .map { meta, meta_with_contrast, results, contrast, variable, reference, target, formula, comparison, yaml_contrasts ->
             // extract the contrast entries from the meta dynamically
             // in this way we don't need to harcode the contrast keys
             def paramset_contrast_keys = contrast[0].keySet()
@@ -733,9 +739,7 @@ workflow DIFFERENTIALABUNDANCE {
             // Built inline here, where results/meta_with_contrast already arrive in
             // canonical order, so this can't be produced out of sync by a later edit
             // that touches only one of them.
-            def header = contrast_maps[0].keySet().join(',')
-            def rows = contrast_maps.collect { it.values().collect { val -> val != null ? val.toString() : '' }.join(',') }
-            def contrast_csv = header + '\n' + rows.join('\n') + '\n'
+            def contrast_csv = makeReportContrastCsv(contrast_maps, yaml_contrasts)
             [meta, meta_with_contrast, results, contrast_csv]
         }
         .multiMap { meta, meta_with_contrast, results, contrast_csv ->

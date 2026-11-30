@@ -74,8 +74,7 @@
                                 "type": "string"
                             }
                         },
-                        "required": ["id"],
-                        "additionalProperties": false
+                        "required": ["id"]
                     },
                     "minItems": 1
                 }

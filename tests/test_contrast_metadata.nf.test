@@ -1,0 +1,29 @@
+nextflow_function {
+    name "Test contrast metadata in report inputs"
+    script "../subworkflows/local/utils_nfcore_differentialabundance_pipeline/main.nf"
+    tag "contrast_metadata"
+
+    test("Keep custom fields attached to the matching validated contrasts") {
+        function "makeReportContrastCsv"
+
+        when {
+            function {
+                """
+                input[0] = [
+                    [id: 'second', formula: '~ condition', make_contrasts_str: 'conditiontreated'],
+                    [id: 'first', formula: null, make_contrasts_str: null]
+                ]
+                input[1] = new groovy.yaml.YamlSlurper().parse(file('${projectDir}/tests/assets/custom_contrasts.yaml')).contrasts
+                """.stripIndent()
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result == '''id,formula,make_contrasts_str,annotation,contrast_group,comment
+second,~ condition,conditiontreated,"{""priority"":1}",,
+first,,,,groupA,"Follow up, ""first"""
+'''
+        }
+    }
+}
