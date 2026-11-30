@@ -184,7 +184,7 @@
   differential_max_pval: 0.05
   differential_max_qval: 0.05
   differential_min_fold_change: 1.5
-  gprofiler2_organism: "mmusculus"
+  gprofiler2_organism: "hsapiens"
   round_digits: 2
   seed: 10
 
