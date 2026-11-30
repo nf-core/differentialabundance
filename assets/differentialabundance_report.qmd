@@ -157,7 +157,7 @@ captioned_table <- function(df,
 
 # ---- Section: parameter tables ---------------------------------------------
 
-# Read parameter description and default values from nextflow_schema.yaml
+# Read parameter description and default values from nextflow_schema.json
 load_param_schema <- function(path) {
     empty <- data.frame(Parameter = character(), Description = character(), Default = character())
     if (!file.exists(path)) return(empty)
@@ -434,7 +434,7 @@ render_filtering_summary <- function() {
     summary_tbl <- tibble(
         Metric  = c("Total features", "Retained after filtering", "Removed by filtering"),
         Count   = c(total_features, retained, removed),
-        Percent = round(c(100, 100 * retained / total_features, 100 * removed / total_features),4)
+        Percent = round(c(100, 100 * retained / total_features, 100 * removed / total_features), 4)
     )
     print(captioned_table(summary_tbl, caption = "Filtering summary"))
     cat("\n")
@@ -1610,7 +1610,7 @@ print(captioned_table(
     caption    = "Software versions",
     pagination = FALSE,
     compact    = TRUE,
-    height     = if (nrow(versions_table) > 10) 320 else NULL
+    style      = list(maxHeight = "450px")
 ))
 ```
 
