@@ -922,7 +922,7 @@ workflow DIFFERENTIALABUNDANCE {
             [report_file_names, files.collect{ f -> f.name}].transpose().collectEntries()
 
             input_files:
-            [new_meta, files]
+            [new_meta, files + [file("${projectDir}/nextflow_schema.json", checkIfExists: true)]]
         }
 
     // Render the final report
