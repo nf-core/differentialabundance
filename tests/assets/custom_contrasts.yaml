@@ -2,7 +2,9 @@ contrasts:
   - id: first
     comparison: [condition, control, treated]
     contrast_group: groupA
-    comment: 'Follow up, "first"'
+    comment: |-
+      Follow up, "first"
+      Discuss this result.
   - id: second
     formula: "~ condition"
     make_contrasts_str: conditiontreated

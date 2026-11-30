@@ -261,7 +261,7 @@ The necessary fields in order are:
 > - YAML contrast definitions using `comparison` **and** those using `formula` are both supported by all differential methods.
 > - They can be freely mixed within the same `contrasts:` list in a single YAML file (i.e. some contrasts may use `comparison` while others use `formula`).
 
-You can add fields such as `contrast_group: groupA` or `comment: Follow-up comparison` to individual YAML contrasts. Use names distinct from the predefined contrast fields. These values are available as extra columns in the report's `contrasts_file` CSV and in the report bundle. Lists and mappings are stored as JSON in the corresponding cells.
+You can add fields such as `contrast_group: groupA` or `comment: Follow-up comparison` to individual YAML contrasts. Use names distinct from the predefined contrast fields and their TSV column names. These values are available as extra columns in the report's `contrasts_file` CSV and in the report bundle. Lists and mappings are stored as JSON in the corresponding cells.
 
 > [!NOTE]
 >

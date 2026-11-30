@@ -22,7 +22,8 @@ nextflow_function {
             assert function.success
             assert function.result == '''id,formula,make_contrasts_str,annotation,contrast_group,comment
 second,~ condition,conditiontreated,"{""priority"":1}",,
-first,,,,groupA,"Follow up, ""first"""
+first,,,,groupA,"Follow up, ""first""
+Discuss this result."
 '''
         }
     }
