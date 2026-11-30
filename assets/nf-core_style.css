@@ -98,6 +98,15 @@ a {
   min-height: 650px;
 }
 
+.params-tabs .tab-content {
+  min-height: 560px;
+}
+
+.citations-scroll {
+  max-height: 450px;
+  overflow-y: auto;
+}
+
 .reactable {
   margin-bottom: 25px;
 }

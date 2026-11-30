@@ -211,14 +211,13 @@ build_param_info <- function(params_table, schema_info) {
 }
 
 # create table
-params_reactable <- function(pattern = NULL, caption = NULL, searchable = FALSE, height = NULL) {
+params_reactable <- function(pattern = NULL, caption = NULL, searchable = FALSE) {
     df <- param_info
     if (!is.null(pattern)) df <- df[grepl(pattern, df$Parameter), , drop = FALSE]
     if (nrow(df) == 0) return(invisible())
     df <- df[order(df$Status != "changed"), , drop = FALSE]
     if (all(is.na(df$Default)))     df$Default     <- NULL
     if (all(is.na(df$Description))) df$Description <- NULL
-    if (is.null(height) && nrow(df) > 10) height <- 320
 
     wrap_anywhere <- list(overflowWrap = "anywhere")
     columns <- list(
@@ -237,7 +236,7 @@ params_reactable <- function(pattern = NULL, caption = NULL, searchable = FALSE,
         searchable = searchable,
         columns    = columns[intersect(names(columns), colnames(df))],
         compact    = TRUE,
-        height     = height,
+        style      = list(maxHeight = "450px"),
         rowStyle   = \(i) if (df$Status[i] == "changed") list(background = "rgba(36, 176, 100, 0.12)")
     ))
 }
@@ -1517,7 +1516,7 @@ cat(
 )
 ```
 
-::: {.panel-tabset}
+::: {.panel-tabset .params-tabs}
 
 ```{r maxquant-import-params, echo=FALSE, results='asis', eval=p$study_type == 'maxquant'}
 cat("\n## Protein abundance import\n\n")
@@ -1583,15 +1582,14 @@ params_reactable(
 
 # Appendices
 
-::: {.panel-tabset}
+::: {.panel-tabset .params-tabs}
 
 ## All parameters
 
 ```{r all-params, echo=FALSE, results='asis'}
 params_reactable(
     caption    = "All parameters used for this report",
-    searchable = TRUE,
-    height     = 450
+    searchable = TRUE
 )
 ```
 
@@ -1618,6 +1616,8 @@ print(captioned_table(
 
 ## Citations
 
+::: {.citations-scroll}
+
 ```{r citations, echo=FALSE, results='asis'}
 # Drop the file's title and push its headings below the TOC depth
 citations_md <- readLines(params$citations)
@@ -1625,5 +1625,7 @@ citations_md <- citations_md[!grepl("^# ", citations_md)]
 citations_md <- sub("^## ", "##### ", citations_md)
 cat(citations_md, sep = "\n")
 ```
+
+:::
 
 :::
