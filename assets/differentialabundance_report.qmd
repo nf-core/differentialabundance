@@ -956,7 +956,7 @@ cat(paste0("
 
 ```{r contributors, results='asis', echo=F, eval=!is.null(p$report_contributors)}
 contributors <- gsub("\n", "<br>", p$report_contributors, fixed = TRUE)
-contributors <- map_chr(simple_split(contributors, ";"), \(s) {
+contributors <- map_chr(trimws(simple_split(contributors, ";")), \(s) {
     splt <- simple_split(s, "<br>")
     paste0("**", first(splt), "**<br>", paste(splt[-1], collapse = "<br>"))
 })
@@ -1164,7 +1164,11 @@ differential_tables <- map(sig_differential, \(per_contrast) {
 
 # Abstract
 
-This report summarises differential `{r} p$features_type` analysis as performed by the nf-core/differentialabundance pipeline.
+```{r abstract, echo=FALSE, results='asis'}
+if (!is.null(p$report_description)) cat(p$report_description, "\n\n")
+cat("This report summarises differential ", p$features_type,
+    " analysis as performed by the nf-core/differentialabundance pipeline.\n", sep = "")
+```
 
 # Data
 

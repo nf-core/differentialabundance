@@ -1280,7 +1280,7 @@
                 "report_description": {
                     "type": "string",
                     "fa_icon": "fas fa-feather",
-                    "description": "A description for reporting outputs"
+                    "description": "Project description, shown in the abstract of the HTML report and in the Shiny app"
                 },
                 "skip_reports": {
                     "type": "boolean",
