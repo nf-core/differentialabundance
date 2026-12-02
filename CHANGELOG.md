@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [[#781](https://github.com/nf-core/differentialabundance/pull/781)] - Fix `report_contributors` names showing `**` in the HTML report by trimming whitespace. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
 - [[#769](https://github.com/nf-core/differentialabundance/pull/769)] - Fix `tower.yml` report patterns so Seqera Platform lists the HTML report, report bundle, differential and processed abundance tables, QC plots and Shiny app files written under the per-paramset output folders. ([@pinin4fjords](https://github.com/pinin4fjords)).
 - [[#747](https://github.com/nf-core/differentialabundance/pull/747)] - Fix silent contrast/result ordering mismatch in shinyngs Shiny app caused by `.sort().reverse()` in `collectFile` closures decoupling CSV row order from differential result file order. ([@jozsefkun](https://github.com/jozsefkun), review by [@pinin4fjords](https://github.com/pinin4fjords))
 

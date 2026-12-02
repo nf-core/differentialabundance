@@ -958,7 +958,7 @@ cat(paste0("
 contributors <- gsub("\n", "<br>", p$report_contributors, fixed = TRUE)
 contributors <- map_chr(trimws(simple_split(contributors, ";")), \(s) {
     splt <- simple_split(s, "<br>")
-    paste0("**", first(splt), "**<br>", paste(splt[-1], collapse = "<br>"))
+    paste0("**", trimws(first(splt)), "**<br>", paste(splt[-1], collapse = "<br>"))
 })
 iwalk(contributors, \(contributor, r) {
     if (r %% 2 == 1) cat("<div class='div-row'>")
