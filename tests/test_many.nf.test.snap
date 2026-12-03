@@ -54,7 +54,7 @@
                     "r-base": "4.3.3",
                     "r-ggplot2": "3.4.3",
                     "r-gprofiler2": "0.2.2",
-                    "gprofiler-data": "e114_eg62_p19_27110d83"
+                    "gprofiler-data": "e114_eg62_p19_9dc92ac8"
                 },
                 "GSEA_GSEA": {
                     "gsea": "4.3.2"
@@ -114,6 +114,7 @@
                 "other/gprofiler2/test_affy_limma_gprofiler2",
                 "other/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790",
                 "other/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/R_sessionInfo.log",
+                "other/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.gost_results.rds",
                 "other/limma",
                 "other/limma/test_affy_limma_gprofiler2",
                 "other/limma/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790.MArrayLM.limma.rds",
@@ -202,6 +203,22 @@
                 "plots/exploratory/test_rnaseq_limma_decoupler/treatment/png/pca2d.png",
                 "plots/exploratory/test_rnaseq_limma_decoupler/treatment/png/pca3d.png",
                 "plots/exploratory/test_rnaseq_limma_decoupler/treatment/png/sample_dendrogram.png",
+                "plots/gprofiler2",
+                "plots/gprofiler2/test_affy_limma_gprofiler2",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.CORUM.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.GO:BP.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.GO:CC.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.GO:MF.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.HP.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.HPA.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.KEGG.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.MIRNA.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.REAC.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.TF.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.WP.sub_enriched_pathways.png",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.gostplot.html",
+                "plots/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.gostplot.png",
                 "plots/qc",
                 "plots/qc/test_affy_limma_gprofiler2",
                 "plots/qc/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790.limma.mean_difference.png",
@@ -346,6 +363,17 @@
                 "tables/gprofiler2",
                 "tables/gprofiler2/test_affy_limma_gprofiler2",
                 "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.CORUM.sub_enriched_pathways.tsv",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.GO:BP.sub_enriched_pathways.tsv",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.GO:CC.sub_enriched_pathways.tsv",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.GO:MF.sub_enriched_pathways.tsv",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.HP.sub_enriched_pathways.tsv",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.HPA.sub_enriched_pathways.tsv",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.KEGG.sub_enriched_pathways.tsv",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.MIRNA.sub_enriched_pathways.tsv",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.REAC.sub_enriched_pathways.tsv",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.TF.sub_enriched_pathways.tsv",
+                "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.WP.sub_enriched_pathways.tsv",
                 "tables/gprofiler2/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790/phenotype_uninvolved_lesional_GSE50790.gprofiler2.all_enriched_pathways.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/test_affy_limma_gprofiler2",
@@ -429,7 +457,18 @@
                 "treatment_mCherry_hND6_sample_number_SRP254919.limma.results.tsv:md5,ed3d7dd7dcd1795c81a5188d5e6dd5a7",
                 "treatment_mCherry_hND6_sample_number_SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated.tsv:md5,e0e1e5abf4226963c68277cd97c8f585",
-                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.all_enriched_pathways.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.CORUM.sub_enriched_pathways.tsv:md5,b376d334e82bfec8ee3b1202e35b31a8",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.GO:BP.sub_enriched_pathways.tsv:md5,734128a1c854846e953bec7c5fffe75f",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.GO:CC.sub_enriched_pathways.tsv:md5,bfdb6f652bc0f9313587f9984faa90de",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.GO:MF.sub_enriched_pathways.tsv:md5,600ac8cc7978655ee6c12a42d045e02b",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.HP.sub_enriched_pathways.tsv:md5,47fb28c2668596eeaf96febdb3dfb404",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.HPA.sub_enriched_pathways.tsv:md5,ae29f9a53eaebf1d2bb6f507eceee96d",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.KEGG.sub_enriched_pathways.tsv:md5,7c6d9d6cc1f3168232a4b3c78cd706fc",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.MIRNA.sub_enriched_pathways.tsv:md5,34e8145ac895e268e1f6f1e7bfcb14f1",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.REAC.sub_enriched_pathways.tsv:md5,021eb69309e9d39342fae6cdcdf8c6d8",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.TF.sub_enriched_pathways.tsv:md5,fdeaadc26b5d0e0be65cf24ed30288e5",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.WP.sub_enriched_pathways.tsv:md5,4daf0e0bfa2de22c9ff9dcf6231b6c98",
+                "phenotype_uninvolved_lesional_GSE50790.gprofiler2.all_enriched_pathways.tsv:md5,a10500b6d16681d65dce3bb07c785ab0",
                 "normalised._matrix.tsv:md5,68d849e627d86095cfb48eba81c09853",
                 "raw._matrix.tsv:md5,ea5cccce75c3a9a5d2aab3e3a19910ad",
                 "all.normalised_counts.tsv:md5,f3ef0fb48f97afde2b5122b72dc4dcc4",
@@ -446,10 +485,10 @@
                 "GSM1229348_Gudjohnsson_008_8470_PN.CEL.gz:md5,ec5129e035badf3b670178d53e24f0cc"
             ]
         ],
-        "timestamp": "2026-07-28T19:16:51.276897128",
+        "timestamp": "2026-11-30T12:46:57.434841094",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
         }
     }
 }
