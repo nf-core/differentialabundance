@@ -1,7 +1,7 @@
 {
     "Test affy profile - affy_limma_gprofiler2": {
         "content": [
-            14,
+            15,
             {
                 "AFFY_JUSTRMA_NORM": {
                     "r-base": "4.3.1",
@@ -103,6 +103,7 @@
                 "tables/differential/affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790.limma.results.tsv",
                 "tables/differential/affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790.limma.results_filtered.tsv",
                 "tables/differential/affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790_limma.annotated.tsv",
+                "tables/differential/affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790_limma.annotated_filtered.tsv",
                 "tables/gprofiler2",
                 "tables/gprofiler2/affy_limma_gprofiler2",
                 "tables/gprofiler2/affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790",
@@ -130,6 +131,7 @@
                 "phenotype_uninvolved_lesional_GSE50790.limma.results.tsv:md5,099ea1797a834a0cbf5e5a576a2b1a3e",
                 "phenotype_uninvolved_lesional_GSE50790.limma.results_filtered.tsv:md5,445b8fd9dcd34c2d273613b03ead0a7f",
                 "phenotype_uninvolved_lesional_GSE50790_limma.annotated.tsv:md5,5031be994070c33decdbb318b5cad17a",
+                "phenotype_uninvolved_lesional_GSE50790_limma.annotated_filtered.tsv:md5,71e83ba834c9a54bcb032580c9c99647",
                 "phenotype_uninvolved_lesional_GSE50790.gprofiler2.all_enriched_pathways.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "normalised._matrix.tsv:md5,68d849e627d86095cfb48eba81c09853",
                 "raw._matrix.tsv:md5,ea5cccce75c3a9a5d2aab3e3a19910ad",
@@ -143,7 +145,7 @@
                 "GSM1229348_Gudjohnsson_008_8470_PN.CEL.gz:md5,ec5129e035badf3b670178d53e24f0cc"
             ]
         ],
-        "timestamp": "2026-07-28T19:03:09.209718197",
+        "timestamp": "2026-12-01T14:32:31.243063865",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -151,7 +153,7 @@
     },
     "Test affy profile - affy_limma_gsea": {
         "content": [
-            17,
+            18,
             {
                 "AFFY_JUSTRMA_NORM": {
                     "r-base": "4.3.1",
@@ -341,6 +343,7 @@
                 "tables/differential/affy_limma_gsea/phenotype_uninvolved_lesional_GSE50790.limma.results.tsv",
                 "tables/differential/affy_limma_gsea/phenotype_uninvolved_lesional_GSE50790.limma.results_filtered.tsv",
                 "tables/differential/affy_limma_gsea/phenotype_uninvolved_lesional_GSE50790_limma.annotated.tsv",
+                "tables/differential/affy_limma_gsea/phenotype_uninvolved_lesional_GSE50790_limma.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/affy_limma_gsea",
                 "tables/processed_abundance/affy_limma_gsea/normalised._matrix.tsv",
@@ -404,6 +407,7 @@
                 "phenotype_uninvolved_lesional_GSE50790.limma.results.tsv:md5,099ea1797a834a0cbf5e5a576a2b1a3e",
                 "phenotype_uninvolved_lesional_GSE50790.limma.results_filtered.tsv:md5,445b8fd9dcd34c2d273613b03ead0a7f",
                 "phenotype_uninvolved_lesional_GSE50790_limma.annotated.tsv:md5,5031be994070c33decdbb318b5cad17a",
+                "phenotype_uninvolved_lesional_GSE50790_limma.annotated_filtered.tsv:md5,71e83ba834c9a54bcb032580c9c99647",
                 "normalised._matrix.tsv:md5,68d849e627d86095cfb48eba81c09853",
                 "raw._matrix.tsv:md5,ea5cccce75c3a9a5d2aab3e3a19910ad",
                 "GSM1229341_Gudjohnsson_001_6690_PP.CEL.gz:md5,259d0908211a071351450f366fd51cad",
@@ -416,7 +420,7 @@
                 "GSM1229348_Gudjohnsson_008_8470_PN.CEL.gz:md5,ec5129e035badf3b670178d53e24f0cc"
             ]
         ],
-        "timestamp": "2026-07-28T18:55:28.279321187",
+        "timestamp": "2026-11-30T08:40:46.384303719",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"

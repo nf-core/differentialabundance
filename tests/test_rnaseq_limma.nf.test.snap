@@ -153,7 +153,7 @@
     },
     "Test rnaseq limma profile - rnaseq_limma_gsea - with formula and complex contrasts": {
         "content": [
-            29,
+            30,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -491,6 +491,7 @@
                 "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919_limma.annotated.tsv",
+                "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919_limma.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_limma_gsea",
                 "tables/processed_abundance/rnaseq_limma_gsea/all.normalised_counts.tsv"
@@ -553,10 +554,11 @@
                 "treatment_plus_genotype_SRP254919.limma.results.tsv:md5,cd800e4258dca0e683c02614f2980f3e",
                 "treatment_plus_genotype_SRP254919.limma.results_filtered.tsv:md5,1370b6954019867882ca8f3011b3598f",
                 "treatment_plus_genotype_SRP254919_limma.annotated.tsv:md5,922b6a9697adefbb61b909c58de30f72",
+                "treatment_plus_genotype_SRP254919_limma.annotated_filtered.tsv:md5,0ec371683625a7ef334627e25e568ef6",
                 "all.normalised_counts.tsv:md5,ebe30cc05e93aea1f04ee8598ec62c94"
             ]
         ],
-        "timestamp": "2026-07-28T18:38:42.043246275",
+        "timestamp": "2026-11-30T11:02:16.802140396",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -892,7 +894,7 @@
                 "all.normalised_counts.tsv:md5,534f0f37e10325163656cad95418f34a"
             ]
         ],
-        "timestamp": "2026-07-28T18:35:11.782462401",
+        "timestamp": "2026-12-02T11:03:38.854133738",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"

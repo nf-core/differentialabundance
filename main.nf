@@ -87,6 +87,7 @@ workflow NFCORE_DIFFERENTIALABUNDANCE {
     diff_rdata                 = DIFFERENTIALABUNDANCE.out.diff_rdata
     diff_session_info          = DIFFERENTIALABUNDANCE.out.diff_session_info
     diff_annotated             = DIFFERENTIALABUNDANCE.out.diff_annotated
+    diff_annotated_filtered    = DIFFERENTIALABUNDANCE.out.diff_annotated_filtered
 
     // Functional: GSEA
     gsea_report_tsv            = DIFFERENTIALABUNDANCE.out.gsea_report_tsv
@@ -218,6 +219,7 @@ workflow {
         .mix(out.diff_rdata.map             { meta, file -> ['rdata', meta, file] })
         .mix(out.diff_session_info.map      { meta, file -> ['session_info', meta, file] })
         .mix(out.diff_annotated.map         { meta, file -> ['annotated', meta, file] })
+        .mix(out.diff_annotated_filtered.map { meta, file -> ['annotated_filtered', meta, file] })
 
     ch_pub_functional = out.gsea_report_tsv.map          { meta, ref, target -> ['gsea_report_tsv', meta, [ref, target]] }
         .mix(out.gsea_report_html.map       { meta, ref, target -> ['gsea_report_html', meta, [ref, target]] })
@@ -312,6 +314,7 @@ output {
                 results                    : 'tables/differential',
                 results_filtered           : 'tables/differential',
                 annotated                  : 'tables/differential',
+                annotated_filtered         : 'tables/differential',
                 normalised_matrix          : 'tables/processed_abundance',
                 variance_stabilised_matrix : 'tables/processed_abundance',
                 size_factors               : "other/${meta.params.differential_method}",
