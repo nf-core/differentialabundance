@@ -1,12 +1,9 @@
 {
     "Test rnaseq limma profile - with decoupler": {
         "content": [
-            21,
+            19,
             {
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -121,11 +118,9 @@
                 "tables/differential/rnaseq_limma_decoupler/treatment_mCherry_hND6__SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_decoupler/treatment_mCherry_hND6__SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_decoupler/treatment_mCherry_hND6__SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_decoupler/treatment_mCherry_hND6__SRP254919_limma.annotated_filtered.tsv",
                 "tables/differential/rnaseq_limma_decoupler/treatment_mCherry_hND6_sample_number_SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_decoupler/treatment_mCherry_hND6_sample_number_SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_decoupler/treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_decoupler/treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_limma_decoupler",
                 "tables/processed_abundance/rnaseq_limma_decoupler/all.normalised_counts.tsv"
@@ -144,28 +139,23 @@
                 "treatment_mCherry_hND6__SRP254919.limma.results.tsv:md5,e44a3f1f7edea37ed356d120a6a52a52",
                 "treatment_mCherry_hND6__SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6__SRP254919_limma.annotated.tsv:md5,ab158de12550bd58da81a904edb5481c",
-                "treatment_mCherry_hND6__SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_mCherry_hND6_sample_number_SRP254919.limma.results.tsv:md5,0fdff826c0a2dc5ac340251284a89045",
                 "treatment_mCherry_hND6_sample_number_SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated.tsv:md5,8f45903df07de24307886915fee14ba5",
-                "treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "all.normalised_counts.tsv:md5,534f0f37e10325163656cad95418f34a"
             ]
         ],
-        "timestamp": "2026-11-30T11:06:41.000908972",
+        "timestamp": "2026-07-28T18:41:01.633948523",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     },
     "Test rnaseq limma profile - rnaseq_limma_gsea - with formula and complex contrasts": {
         "content": [
-            33,
+            30,
             {
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -492,15 +482,12 @@
                 "tables/differential/rnaseq_limma_gsea/full_model_with_interactions_SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gsea/full_model_with_interactions_SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/full_model_with_interactions_SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_gsea/full_model_with_interactions_SRP254919_limma.annotated_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/interaction_genotype_treatment_SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gsea/interaction_genotype_treatment_SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/interaction_genotype_treatment_SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_gsea/interaction_genotype_treatment_SRP254919_limma.annotated_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_effect_classic_comparison_SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_effect_classic_comparison_SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_effect_classic_comparison_SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_gsea/treatment_effect_classic_comparison_SRP254919_limma.annotated_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919_limma.annotated.tsv",
@@ -558,15 +545,12 @@
                 "full_model_with_interactions_SRP254919.limma.results.tsv:md5,d9a97a42238ddbae2b137fc3df939dc4",
                 "full_model_with_interactions_SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "full_model_with_interactions_SRP254919_limma.annotated.tsv:md5,16c9850d362d222dee43c71a965ec44b",
-                "full_model_with_interactions_SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "interaction_genotype_treatment_SRP254919.limma.results.tsv:md5,8855023f8424c83aa1746ce0a9c0af51",
                 "interaction_genotype_treatment_SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "interaction_genotype_treatment_SRP254919_limma.annotated.tsv:md5,87a4d0fcf9133300b22528a4a9694be2",
-                "interaction_genotype_treatment_SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_effect_classic_comparison_SRP254919.limma.results.tsv:md5,e16e74a38c9bb790fa1ebe1e7c11c3fc",
                 "treatment_effect_classic_comparison_SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_effect_classic_comparison_SRP254919_limma.annotated.tsv:md5,6a8a0bd35c6c7202ed1d57e0dfa27fa8",
-                "treatment_effect_classic_comparison_SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_plus_genotype_SRP254919.limma.results.tsv:md5,cd800e4258dca0e683c02614f2980f3e",
                 "treatment_plus_genotype_SRP254919.limma.results_filtered.tsv:md5,1370b6954019867882ca8f3011b3598f",
                 "treatment_plus_genotype_SRP254919_limma.annotated.tsv:md5,922b6a9697adefbb61b909c58de30f72",
@@ -577,17 +561,14 @@
         "timestamp": "2026-11-30T11:02:16.802140396",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     },
     "Test rnaseq limma profile - rnaseq_limma_gsea - Numeric sample IDs": {
         "content": [
-            27,
+            25,
             {
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -741,11 +722,9 @@
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6__SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6__SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6__SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6__SRP254919_limma.annotated_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6_sample_number_SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6_sample_number_SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_limma_gsea",
                 "tables/processed_abundance/rnaseq_limma_gsea/all.normalised_counts.tsv"
@@ -768,28 +747,23 @@
                 "treatment_mCherry_hND6__SRP254919.limma.results.tsv:md5,e44a3f1f7edea37ed356d120a6a52a52",
                 "treatment_mCherry_hND6__SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6__SRP254919_limma.annotated.tsv:md5,ab158de12550bd58da81a904edb5481c",
-                "treatment_mCherry_hND6__SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_mCherry_hND6_sample_number_SRP254919.limma.results.tsv:md5,0fdff826c0a2dc5ac340251284a89045",
                 "treatment_mCherry_hND6_sample_number_SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated.tsv:md5,8f45903df07de24307886915fee14ba5",
-                "treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "all.normalised_counts.tsv:md5,fd122dfc7ebc8d468075092f5cecb523"
             ]
         ],
-        "timestamp": "2026-11-30T11:10:10.743087571",
+        "timestamp": "2026-07-28T18:42:40.145882663",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     },
     "Test rnaseq limma profile - rnaseq_limma_gprofiler2": {
         "content": [
-            21,
+            19,
             {
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -803,7 +777,7 @@
                     "r-base": "4.3.3",
                     "r-ggplot2": "3.4.3",
                     "r-gprofiler2": "0.2.2",
-                    "gprofiler-data": "e114_eg62_p19_9dc92ac8"
+                    "gprofiler-data": "e114_eg62_p19_27110d83"
                 },
                 "GTF_TO_TABLE": {
                     "atlas-gene-annotation-manipulation": "1.1.1"
@@ -893,11 +867,9 @@
                 "tables/differential/rnaseq_limma_gprofiler2/treatment_mCherry_hND6__SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gprofiler2/treatment_mCherry_hND6__SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gprofiler2/treatment_mCherry_hND6__SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_gprofiler2/treatment_mCherry_hND6__SRP254919_limma.annotated_filtered.tsv",
                 "tables/differential/rnaseq_limma_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated_filtered.tsv",
                 "tables/gprofiler2",
                 "tables/gprofiler2/rnaseq_limma_gprofiler2",
                 "tables/gprofiler2/rnaseq_limma_gprofiler2/treatment_mCherry_hND6__SRP254919",
@@ -914,30 +886,25 @@
                 "treatment_mCherry_hND6__SRP254919.limma.results.tsv:md5,e44a3f1f7edea37ed356d120a6a52a52",
                 "treatment_mCherry_hND6__SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6__SRP254919_limma.annotated.tsv:md5,ab158de12550bd58da81a904edb5481c",
-                "treatment_mCherry_hND6__SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_mCherry_hND6_sample_number_SRP254919.limma.results.tsv:md5,0fdff826c0a2dc5ac340251284a89045",
                 "treatment_mCherry_hND6_sample_number_SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated.tsv:md5,8f45903df07de24307886915fee14ba5",
-                "treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_mCherry_hND6__SRP254919.gprofiler2.all_enriched_pathways.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "treatment_mCherry_hND6_sample_number_SRP254919.gprofiler2.all_enriched_pathways.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "all.normalised_counts.tsv:md5,534f0f37e10325163656cad95418f34a"
             ]
         ],
-        "timestamp": "2026-11-30T10:55:11.626130513",
+        "timestamp": "2026-12-02T11:03:38.854133738",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     },
     "Test rnaseq limma profile - rnaseq_limma_gsea": {
         "content": [
-            27,
+            25,
             {
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -1091,11 +1058,9 @@
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6__SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6__SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6__SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6__SRP254919_limma.annotated_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6_sample_number_SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6_sample_number_SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated.tsv",
-                "tables/differential/rnaseq_limma_gsea/treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_limma_gsea",
                 "tables/processed_abundance/rnaseq_limma_gsea/all.normalised_counts.tsv"
@@ -1118,18 +1083,16 @@
                 "treatment_mCherry_hND6__SRP254919.limma.results.tsv:md5,e44a3f1f7edea37ed356d120a6a52a52",
                 "treatment_mCherry_hND6__SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6__SRP254919_limma.annotated.tsv:md5,ab158de12550bd58da81a904edb5481c",
-                "treatment_mCherry_hND6__SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_mCherry_hND6_sample_number_SRP254919.limma.results.tsv:md5,0fdff826c0a2dc5ac340251284a89045",
                 "treatment_mCherry_hND6_sample_number_SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated.tsv:md5,8f45903df07de24307886915fee14ba5",
-                "treatment_mCherry_hND6_sample_number_SRP254919_limma.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "all.normalised_counts.tsv:md5,534f0f37e10325163656cad95418f34a"
             ]
         ],
-        "timestamp": "2026-11-30T10:51:55.853347352",
+        "timestamp": "2026-07-28T18:33:36.308832679",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     }
 }

@@ -31,7 +31,6 @@ include { PROTEUS_READPROTEINGROUPS as PROTEUS              } from '../modules/n
 include { GEOQUERY_GETGEO                                   } from '../modules/nf-core/geoquery/getgeo/main'
 include { ZIP as MAKE_REPORT_BUNDLE                         } from '../modules/nf-core/zip/main'
 include { CSVTK_JOIN                                        } from '../modules/nf-core/csvtk/join/main'
-include { CSVTK_JOIN as CSVTK_JOIN_FILTERED                 } from '../modules/nf-core/csvtk/join/main'
 include { softwareVersionsToYAML                            } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 
 //
@@ -508,37 +507,27 @@ workflow DIFFERENTIALABUNDANCE {
     // Annotate differential results with feature metadata using csvtk_join
     // ========================================================================
 
-    // Prepare input for annotation - combine differential results with feature metadata
+    // Prepare differential results for annotation with feature metadata
     ch_annotation_input = ch_differential_results
-        .filter { tuple ->
-            def meta = tuple[0]
-            def study_type = meta?.params?.study_type
-            return study_type in ['rnaseq', 'generic_matrix'] || study_type == 'affy_array'
-        }
-
-    ch_annotation_input
-        .combine(ch_validated_featuremeta, by: 0) // Join by meta_key (first element)
-        .map { meta_key, meta_with_contrast, results_file, features_file ->
-            // Return: [meta_with_contrast, [results_file, features_file]]
-            [meta_with_contrast, [results_file, features_file]]
-        }
-        .set { ch_final_annotation_input }
+        .map { all_key, all_meta, all_file -> [all_key, all_meta + [table: 'all'], all_file] }
+        .mix(
+            ch_differential_results_filtered
+                .filter { _filtered_key, _filtered_meta, filtered_file -> filtered_file.withReader { r -> r.readLine(); r.readLine() != null } }
+                .map { filtered_key, filtered_meta, filtered_file -> [filtered_key, filtered_meta + [table: 'filtered'], filtered_file] }
+        )
+        .filter { key, _meta, _results -> key.params.study_type in ['rnaseq', 'generic_matrix', 'affy_array'] }
+        .combine(ch_validated_featuremeta, by: 0)
+        .map { _key, meta, results, features -> [meta, [results, features]] }
 
     CSVTK_JOIN(
-        prepareModuleInput(ch_final_annotation_input, 'differential')
+        prepareModuleInput(ch_annotation_input, 'differential')
     )
 
-    ch_differential_results_filtered
-        .filter { tuple -> tuple[0]?.params?.study_type in ['rnaseq', 'generic_matrix', 'affy_array'] }
-        .combine(ch_validated_featuremeta, by: 0)
-        .map { meta_key, meta_with_contrast, results_file, features_file ->
-            [meta_with_contrast, [results_file, features_file]]
+    ch_annotated = CSVTK_JOIN.out.csv
+        .branch { meta, _annotated ->
+            all: meta.table == 'all'
+            filtered: meta.table == 'filtered'
         }
-        .set { ch_final_annotation_filtered_input }
-
-    CSVTK_JOIN_FILTERED(
-        prepareModuleInput(ch_final_annotation_filtered_input, 'differential')
-    )
 
     // Derive a channel of normalised matrices
     // - from differential analysis for RNASeq
@@ -997,8 +986,8 @@ workflow DIFFERENTIALABUNDANCE {
     diff_md_plot               = prepareModuleOutput(ABUNDANCE_DIFFERENTIAL_FILTER.out.md_plot, ch_paramsets)
     diff_rdata                 = prepareModuleOutput(ABUNDANCE_DIFFERENTIAL_FILTER.out.rdata, ch_paramsets)
     diff_session_info          = prepareModuleOutput(ABUNDANCE_DIFFERENTIAL_FILTER.out.session_info, ch_paramsets)
-    diff_annotated             = prepareModuleOutput(CSVTK_JOIN.out.csv, ch_paramsets)
-    diff_annotated_filtered    = prepareModuleOutput(CSVTK_JOIN_FILTERED.out.csv, ch_paramsets)
+    diff_annotated             = prepareModuleOutput(ch_annotated.all, ch_paramsets, ['table'])
+    diff_annotated_filtered    = prepareModuleOutput(ch_annotated.filtered, ch_paramsets, ['table'])
 
     // --- Functional: GSEA ---
     gsea_report_tsv            = prepareModuleOutput(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.gsea_report_tsv, ch_paramsets)

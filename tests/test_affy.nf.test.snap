@@ -14,9 +14,6 @@
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
                 },
-                "CSVTK_JOIN_FILTERED": {
-                    "csvtk": "0.37.0"
-                },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
                     "pandas": "1.5.2",
                     "python": "3.11.15"
@@ -28,7 +25,7 @@
                     "r-base": "4.3.3",
                     "r-ggplot2": "3.4.3",
                     "r-gprofiler2": "0.2.2",
-                    "gprofiler-data": "e114_eg62_p19_9dc92ac8"
+                    "gprofiler-data": "e114_eg62_p19_27110d83"
                 },
                 "LIMMA_DIFFERENTIAL": {
                     "r-base": "4.3.3",
@@ -148,10 +145,10 @@
                 "GSM1229348_Gudjohnsson_008_8470_PN.CEL.gz:md5,ec5129e035badf3b670178d53e24f0cc"
             ]
         ],
-        "timestamp": "2026-11-30T08:47:41.01610622",
+        "timestamp": "2026-12-01T14:32:31.243063865",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     },
     "Test affy profile - affy_limma_gsea": {
@@ -167,9 +164,6 @@
                     "bioconductor-affy": "1.78.0"
                 },
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -429,7 +423,7 @@
         "timestamp": "2026-11-30T08:40:46.384303719",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     }
 }

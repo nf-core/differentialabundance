@@ -1,12 +1,9 @@
 {
     "Test rnaseq dream profile - complex contrast - with zero intercept - 1": {
         "content": [
-            23,
+            22,
             {
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -87,7 +84,6 @@
                 "tables/differential/rnaseq_dream/interaction_genotype_treatment_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream/interaction_genotype_treatment_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream/interaction_genotype_treatment_SRP254919_dream.annotated.tsv",
-                "tables/differential/rnaseq_dream/interaction_genotype_treatment_SRP254919_dream.annotated_filtered.tsv",
                 "tables/differential/rnaseq_dream/treatment_effect_classic_comparison_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream/treatment_effect_classic_comparison_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream/treatment_effect_classic_comparison_SRP254919_dream.annotated.tsv",
@@ -103,7 +99,6 @@
                 "interaction_genotype_treatment_SRP254919.dream.results.tsv:md5,ef9f19d0a95dee50466035e9834bbaf3",
                 "interaction_genotype_treatment_SRP254919.dream.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "interaction_genotype_treatment_SRP254919_dream.annotated.tsv:md5,f9328fcbeef66e80484cdfedd24085b0",
-                "interaction_genotype_treatment_SRP254919_dream.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_effect_classic_comparison_SRP254919.dream.results.tsv:md5,87067767e8af970e4ceed560992d7838",
                 "treatment_effect_classic_comparison_SRP254919.dream.results_filtered.tsv:md5,48e24ee4de8eecccfbee793eefca7a79",
                 "treatment_effect_classic_comparison_SRP254919_dream.annotated.tsv:md5,7867e3fc342b8d6659c9dc4250b97365",
@@ -117,17 +112,14 @@
         "timestamp": "2026-11-30T10:30:17.540529042",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     },
     "Test rnaseq dream profile": {
         "content": [
-            29,
+            26,
             {
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -216,15 +208,12 @@
                 "tables/differential/rnaseq_dream/full_model_with_interactions_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream/full_model_with_interactions_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream/full_model_with_interactions_SRP254919_dream.annotated.tsv",
-                "tables/differential/rnaseq_dream/full_model_with_interactions_SRP254919_dream.annotated_filtered.tsv",
                 "tables/differential/rnaseq_dream/interaction_genotype_treatment_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream/interaction_genotype_treatment_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream/interaction_genotype_treatment_SRP254919_dream.annotated.tsv",
-                "tables/differential/rnaseq_dream/interaction_genotype_treatment_SRP254919_dream.annotated_filtered.tsv",
                 "tables/differential/rnaseq_dream/treatment_effect_classic_comparison_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream/treatment_effect_classic_comparison_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream/treatment_effect_classic_comparison_SRP254919_dream.annotated.tsv",
-                "tables/differential/rnaseq_dream/treatment_effect_classic_comparison_SRP254919_dream.annotated_filtered.tsv",
                 "tables/differential/rnaseq_dream/treatment_plus_genotype_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream/treatment_plus_genotype_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream/treatment_plus_genotype_SRP254919_dream.annotated.tsv",
@@ -239,15 +228,12 @@
                 "full_model_with_interactions_SRP254919.dream.results.tsv:md5,d826e54c776bebebbb1edb82a2de6441",
                 "full_model_with_interactions_SRP254919.dream.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "full_model_with_interactions_SRP254919_dream.annotated.tsv:md5,cd10b5a219ba4f5c6650c8e8b0c89e12",
-                "full_model_with_interactions_SRP254919_dream.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "interaction_genotype_treatment_SRP254919.dream.results.tsv:md5,6a3969b991685da4bdbb53c0607c4098",
                 "interaction_genotype_treatment_SRP254919.dream.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "interaction_genotype_treatment_SRP254919_dream.annotated.tsv:md5,b3f29e662a600700d6f4f565d54b61c6",
-                "interaction_genotype_treatment_SRP254919_dream.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_effect_classic_comparison_SRP254919.dream.results.tsv:md5,8bb2080cffd0ec07ef2ec6af8aad61c7",
                 "treatment_effect_classic_comparison_SRP254919.dream.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_effect_classic_comparison_SRP254919_dream.annotated.tsv:md5,65faeaa957e9fa73d28b61036739ae96",
-                "treatment_effect_classic_comparison_SRP254919_dream.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_plus_genotype_SRP254919.dream.results.tsv:md5,71b51c0e0e7411b5a9c777c3660c5dad",
                 "treatment_plus_genotype_SRP254919.dream.results_filtered.tsv:md5,fff9750e2f03fc4903313bbeffdb53ac",
                 "treatment_plus_genotype_SRP254919_dream.annotated.tsv:md5,7c5c03d44976521cdd0a99b463a70026",
@@ -258,17 +244,14 @@
         "timestamp": "2026-11-30T10:24:34.81999577",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     },
     "Test - Numeric sample IDs - rnaseq dream profile - with decoupler": {
         "content": [
-            21,
+            20,
             {
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -374,7 +357,6 @@
                 "tables/differential/rnaseq_dream_decoupler/treatment_mCherry_hND6__SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_mCherry_hND6__SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_mCherry_hND6__SRP254919_dream.annotated.tsv",
-                "tables/differential/rnaseq_dream_decoupler/treatment_mCherry_hND6__SRP254919_dream.annotated_filtered.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_mCherry_hND6_sample_number_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_mCherry_hND6_sample_number_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_mCherry_hND6_sample_number_SRP254919_dream.annotated.tsv",
@@ -397,7 +379,6 @@
                 "treatment_mCherry_hND6__SRP254919.dream.results.tsv:md5,de6b4d9a472a8694c65ea6229652d661",
                 "treatment_mCherry_hND6__SRP254919.dream.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6__SRP254919_dream.annotated.tsv:md5,728a2e5ccf4cb88d2dd1bb900bd83dd0",
-                "treatment_mCherry_hND6__SRP254919_dream.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_mCherry_hND6_sample_number_SRP254919.dream.results.tsv:md5,69df14a30f20bdc760e11b056d2bbf98",
                 "treatment_mCherry_hND6_sample_number_SRP254919.dream.results_filtered.tsv:md5,c1900b6d731fd942518d152daec315ed",
                 "treatment_mCherry_hND6_sample_number_SRP254919_dream.annotated.tsv:md5,09939efb7b43204d09380d1692b7c8ff",
@@ -408,17 +389,14 @@
         "timestamp": "2026-11-30T10:48:39.271918287",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     },
     "Test rnaseq dream profile - with decoupler": {
         "content": [
-            33,
+            30,
             {
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -542,15 +520,12 @@
                 "tables/differential/rnaseq_dream_decoupler/full_model_with_interactions_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream_decoupler/full_model_with_interactions_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream_decoupler/full_model_with_interactions_SRP254919_dream.annotated.tsv",
-                "tables/differential/rnaseq_dream_decoupler/full_model_with_interactions_SRP254919_dream.annotated_filtered.tsv",
                 "tables/differential/rnaseq_dream_decoupler/interaction_genotype_treatment_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream_decoupler/interaction_genotype_treatment_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream_decoupler/interaction_genotype_treatment_SRP254919_dream.annotated.tsv",
-                "tables/differential/rnaseq_dream_decoupler/interaction_genotype_treatment_SRP254919_dream.annotated_filtered.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_effect_classic_comparison_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_effect_classic_comparison_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_effect_classic_comparison_SRP254919_dream.annotated.tsv",
-                "tables/differential/rnaseq_dream_decoupler/treatment_effect_classic_comparison_SRP254919_dream.annotated_filtered.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_plus_genotype_SRP254919.dream.results.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_plus_genotype_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/rnaseq_dream_decoupler/treatment_plus_genotype_SRP254919_dream.annotated.tsv",
@@ -581,15 +556,12 @@
                 "full_model_with_interactions_SRP254919.dream.results.tsv:md5,d826e54c776bebebbb1edb82a2de6441",
                 "full_model_with_interactions_SRP254919.dream.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "full_model_with_interactions_SRP254919_dream.annotated.tsv:md5,cd10b5a219ba4f5c6650c8e8b0c89e12",
-                "full_model_with_interactions_SRP254919_dream.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "interaction_genotype_treatment_SRP254919.dream.results.tsv:md5,6a3969b991685da4bdbb53c0607c4098",
                 "interaction_genotype_treatment_SRP254919.dream.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "interaction_genotype_treatment_SRP254919_dream.annotated.tsv:md5,b3f29e662a600700d6f4f565d54b61c6",
-                "interaction_genotype_treatment_SRP254919_dream.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_effect_classic_comparison_SRP254919.dream.results.tsv:md5,8bb2080cffd0ec07ef2ec6af8aad61c7",
                 "treatment_effect_classic_comparison_SRP254919.dream.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_effect_classic_comparison_SRP254919_dream.annotated.tsv:md5,65faeaa957e9fa73d28b61036739ae96",
-                "treatment_effect_classic_comparison_SRP254919_dream.annotated_filtered.tsv:md5,1b6a2af23f009f4669401678fe0947bb",
                 "treatment_plus_genotype_SRP254919.dream.results.tsv:md5,71b51c0e0e7411b5a9c777c3660c5dad",
                 "treatment_plus_genotype_SRP254919.dream.results_filtered.tsv:md5,fff9750e2f03fc4903313bbeffdb53ac",
                 "treatment_plus_genotype_SRP254919_dream.annotated.tsv:md5,7c5c03d44976521cdd0a99b463a70026",
@@ -600,7 +572,7 @@
         "timestamp": "2026-11-30T10:44:02.876362022",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     },
     "Test generic_matrix dream profile - complex contrast - with zero intercept - 2": {
@@ -608,9 +580,6 @@
             21,
             {
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_FILTERED": {
                     "csvtk": "0.37.0"
                 },
                 "CUSTOM_FILTERDIFFERENTIALTABLE": {
@@ -699,7 +668,7 @@
         "timestamp": "2026-11-30T10:35:10.770270621",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.04.1"
         }
     }
 }
