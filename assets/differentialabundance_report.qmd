@@ -230,9 +230,8 @@ generate_boxplots <- function(combined, label_col) {
 # Build a human-readable name for one contrast row. Two-phase: the main
 # part (either "target versus reference in variable" or a formula/contrast
 # fallback when there is no `variable`), plus a parenthesised
-# "(col: value, ...)" suffix listing any populated non-standard columns
-# (e.g. `blocking`).
-name_contrast <- function(row) {
+# "(col: value, ...)" suffix for additional analysis parameters.
+name_contrast <- function(row, from_yaml = FALSE) {
     standard <- c("id", "target", "reference", "variable", "formula", "make_contrasts_str")
 
     main <- if (blank(row$variable)) {
@@ -248,7 +247,11 @@ name_contrast <- function(row) {
         paste(row$target, "versus", row$reference, "in", row$variable)
     }
 
-    optional_pairs <- setdiff(names(row), standard) |>
+    optional_columns <- setdiff(names(row), standard)
+    if (from_yaml) {
+        optional_columns <- intersect(optional_columns, c("blocking", "exclude_samples_col", "exclude_samples_values"))
+    }
+    optional_pairs <- optional_columns |>
         keep(\(col) !blank(row[[col]])) |>
         map_chr(\(col) paste(col, row[[col]], sep = ": "))
     optional_part <- if (length(optional_pairs)) paste0("(", paste(optional_pairs, collapse = ", "), ")") else ""
@@ -1131,7 +1134,8 @@ warnings_list <- list_c(map(results, "warnings"))
 ```
 
 ```{r differential-summary, echo=FALSE, warning=FALSE}
-contrast_descriptions <- pmap_chr(contrasts, \(...) name_contrast(list(...)))
+contrasts_are_yaml <- isTRUE(grepl("\\.ya?ml$", p$contrasts))
+contrast_descriptions <- pmap_chr(contrasts, \(...) name_contrast(list(...), from_yaml = contrasts_are_yaml))
 
 p_value_types <- list(
     Adjusted   = p$differential_qval_column,

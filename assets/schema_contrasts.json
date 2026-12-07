@@ -47,6 +47,11 @@
                     "type": "array",
                     "items": {
                         "type": "object",
+                        "propertyNames": {
+                            "not": {
+                                "enum": ["variable", "reference", "target", "blocking", "exclude_samples_col", "exclude_samples_values"]
+                            }
+                        },
                         "properties": {
                             "id": {
                                 "type": "string"
@@ -74,8 +79,7 @@
                                 "type": "string"
                             }
                         },
-                        "required": ["id"],
-                        "additionalProperties": false
+                        "required": ["id"]
                     },
                     "minItems": 1
                 }

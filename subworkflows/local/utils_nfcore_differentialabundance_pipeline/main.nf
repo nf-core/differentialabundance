@@ -612,6 +612,24 @@ def prepareModuleOutput(channel, paramsets, List meta_keys_to_remove = null, Boo
         }
 }
 
+// Add the custom fields that the contrast validator omits from its TSV.
+def makeReportContrastCsv(List<Map> contrasts, List<Map> yaml_contrasts) {
+    def reserved_fields = contrasts[0].keySet() + ['comparison', 'blocking_factors']
+    def metadata_by_id = yaml_contrasts.collectEntries { definition ->
+        [(definition.id): definition.findAll { field, value -> !reserved_fields.contains(field) }]
+    }
+    def rows = contrasts.collect { contrast -> contrast + (metadata_by_id[contrast.id] ?: [:]) }
+    def fields = rows.collectMany { it.keySet() }.unique()
+
+    def csv_rows = [fields] + rows.collect { row -> fields.collect { row[it] } }
+    return csv_rows.collect { row ->
+        row.collect { field ->
+            def value = field instanceof List || field instanceof Map ? groovy.json.JsonOutput.toJson(field) : (field?.toString() ?: '')
+            value =~ /[",\r\n]/ ? '"' + value.replace('"', '""') + '"' : value
+        }.join(',')
+    }.join('\n') + '\n'
+}
+
 // get the relevant params given the category
 // This function will parse the schema to only retain the parameters that are relevant.
 // The relevant parameters include: 1) those parameters from the base category that
