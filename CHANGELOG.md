@@ -11,11 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [[#748](https://github.com/nf-core/differentialabundance/pull/748)] - Bake GSEA enrichment results into the shinyngs application object (shinyngs >= 3.1 `--enrichment_*` options). ([@pinin4fjords](https://github.com/pinin4fjords)).
 - [[#748](https://github.com/nf-core/differentialabundance/pull/748)] - Document running the Shiny app from the shinyngs container image, so no local ShinyNGS install is required. ([@pinin4fjords](https://github.com/pinin4fjords)).
 - [[#759](https://github.com/nf-core/differentialabundance/pull/759)] - Add support for 'apeglm' shrinkage in DESeq2 differential analysis via the `--deseq2_shrink_lfc_type` parameter ([@priyalT](https://github.com/priyalT)).
+- [[#774](https://github.com/nf-core/differentialabundance/pull/774)] - Add search and column filters and CSV export to the report's sample metadata table, raise its page size to 25, always show the contrast, blocking and formula variables, and add `--report_observation_columns` to add further columns ([@janaHoffmann1](https://github.com/janaHoffmann1)).
 
 ### Changed
 
 - [[#748](https://github.com/nf-core/differentialabundance/pull/748)] - Update `shinyngs` modules to 3.2.0 and modernise the Quarto report to use shinyngs 3.x plotting helpers, replacing hand-written PCA, clustering heatmap, top-gene boxplot, scree, upset, volcano and biotype code and reducing the report's container dependencies. ([@pinin4fjords](https://github.com/pinin4fjords)).
-- [[#774](https://github.com/nf-core/differentialabundance/pull/774)] - Show all samplesheet columns in the report's metadata table and make the table scrollable and searchable.
 
 ### Fixed
 

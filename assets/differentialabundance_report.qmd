@@ -1172,21 +1172,53 @@ This report summarises differential `{r} p$features_type` analysis as performed 
 cat(paste0("\n## ", capitalize_first(p$observations_type), "s\n"))
 ```
 
-The full samplesheet is below. Use the search box or the column filters to find specific `{r} p$observations_type`s:
+A summary of `{r} p$observations_type` metadata is below. Use the search box or the column filters to find specific `{r} p$observations_type`s, and the download button to export all rows matching the current filters as CSV:
 
 ```{r observations-table, echo=FALSE, results='asis'}
-observations_to_print <- observations
-# reactable requires unique column IDs, and prettified names can collide
-colnames(observations_to_print) <- make.unique(prettify_variable_name(colnames(observations_to_print)))
+model_names <- trimws(c(
+    contrasts$variable,
+    unlist(strsplit(as.character(contrasts$blocking), ";")),
+    unlist(map(as.character(contrasts$formula), \(f) if (blank(f) || f == "null") NULL else all.vars(as.formula(f))))
+))
+model_names     <- make.names(model_names[!is.na(model_names) & nzchar(model_names) & model_names != "null"])
+model_variables <- colnames(observations)[make.names(colnames(observations)) %in% model_names]
+
+requested_columns <- simple_split(p$report_observation_columns %||% "")
+
+display_columns <- union(c(p$observations_id_col, unique(contrast_variables)), informative_variables)
+minimal_fetchngs_cols <- c("sample", "sample_title", "strandedness", "library_strategy", "scientific_name")
+
+if (all(minimal_fetchngs_cols %in% colnames(observations))) {
+    additional_useful_cols <- minimal_fetchngs_cols
+} else {
+    # Coerce per column rather than via apply (which flattens the frame to a
+    # character matrix and silently drops any column containing an NA, because
+    # max(nchar(NA)) is NA and `NA <= 20` is filtered out by `which`).
+    col_widths <- map_int(observations, \(x) max(nchar(as.character(x)), 0L, na.rm = TRUE))
+    additional_useful_cols <- names(col_widths)[col_widths <= 20]
+}
+
+display_columns <- head(union(display_columns, additional_useful_cols), 5)
+display_columns <- unique(c(display_columns, informative_variables))
+display_columns <- unique(c(p$observations_id_col, model_variables, requested_columns, display_columns))
+observations_to_print <- observations[, display_columns, drop = FALSE]
+colnames(observations_to_print) <- prettify_variable_name(colnames(observations_to_print))
 rownames(observations_to_print) <- NULL
 
-print(captioned_table(
-    observations_to_print,
-    caption    = paste(capitalize_first(p$observations_type), "metadata"),
-    pagination = FALSE,
-    searchable = TRUE,
-    filterable = TRUE,
-    style      = list(maxHeight = "500px")
+print(htmltools::tagList(
+    htmltools::tags$button(
+        class   = "btn btn-outline-secondary btn-sm",
+        onclick = paste0("Reactable.downloadDataCSV('observations-table', '", params$meta$id, "_sample_metadata.csv')"),
+        "Download CSV"
+    ),
+    captioned_table(
+        observations_to_print,
+        caption    = paste(capitalize_first(p$observations_type), "metadata"),
+        page_size  = 25,
+        searchable = TRUE,
+        filterable = TRUE,
+        elementId  = "observations-table"
+    )
 ))
 ```
 
