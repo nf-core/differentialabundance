@@ -31,9 +31,7 @@ h4 {
 }
 
 h4.contrast-heading {
-  color: rgb(36, 176, 100);
-  font-size: 120%;
-  border-top: 2px solid rgb(36, 176, 100);
+  border-top: 1px solid #ddd;
   padding-top: 8px;
   margin-top: 2em;
 }
@@ -96,15 +94,6 @@ a {
 
 .boxplot-container .tab-content {
   min-height: 650px;
-}
-
-.params-tabs .tab-content {
-  min-height: 560px;
-}
-
-.citations-scroll {
-  max-height: 450px;
-  overflow-y: auto;
 }
 
 .reactable {
