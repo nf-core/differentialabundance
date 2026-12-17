@@ -11,12 +11,12 @@
                     "r-base": "4.2.1"
                 },
                 "GEOQUERY_GETGEO": {
-                    "r-base": "4.3.2",
-                    "bioconductor-geoquery": "2.70.0"
+                    "bioconductor-geoquery": "2.70.0",
+                    "r-base": "4.3.2"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.3.0"
@@ -95,7 +95,7 @@
                 "normalised.matrix.tsv:md5,cf90af62c645d4e7d4b4e4fc69b83f72"
             ]
         ],
-        "timestamp": "2026-07-28T18:46:55.744120263",
+        "timestamp": "2026-12-17T12:57:16.57110693",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"

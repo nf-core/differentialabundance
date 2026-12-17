@@ -277,11 +277,73 @@ captioned_table <- function(df,
     )
 }
 
-make_params_table <- function(name, pattern = NULL, remove_pattern = FALSE) {
-    sub <- params_table
-    if (!is.null(pattern))   sub <- sub[grep(pattern, sub$Parameter), ]
-    if (remove_pattern)      sub$Parameter <- sub(pattern, "", sub$Parameter)
-    print(captioned_table(sub, caption = paste("Parameters used for", name)))
+# ---- Section: parameter tables ---------------------------------------------
+
+# Read parameter default values from nextflow_schema.json
+load_param_schema <- function(path) {
+    empty <- data.frame(Parameter = character(), Default = character())
+    if (!file.exists(path)) return(empty)
+    schema <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+    props  <- unlist(map(schema[["$defs"]], "properties"), recursive = FALSE)
+    names(props) <- sub("^[^.]*\\.", "", names(props))
+    if (!length(props)) return(empty)
+
+    schema_default <- function(prop) {
+        # get default
+        default <- prop$default
+        if (is.null(default)) {
+            default <- detect(prop$anyOf, \(x) !is.null(x$default))$default
+        }
+        if (is.null(default)) return(NA_character_)
+        default <- unlist(default)
+        if (is.logical(default)) tolower(as.character(default)) else paste(default, collapse = ",")
+    }
+
+    data.frame(
+        Parameter = names(props),
+        Default   = map_chr(props, schema_default),
+        row.names = NULL
+    )
+}
+
+build_param_info <- function(params_table, schema_info) {
+    params_table |>
+        left_join(schema_info, by = "Parameter") |>
+        mutate(
+            Value  = if_else(Value %in% c("TRUE", "FALSE"), tolower(Value), Value),
+            Status = case_when(
+                is.na(Default) | grepl("${projectDir}", Default, fixed = TRUE) ~ "set",
+                tolower(Value) == tolower(Default)                             ~ "default",
+                TRUE                                                           ~ "changed"
+            )
+        ) |>
+        select(Parameter, Value, Default, Status)
+}
+
+# create table
+params_reactable <- function(df, pattern = NULL, caption = NULL, searchable = FALSE) {
+    if (!is.null(pattern)) df <- df[grepl(pattern, df$Parameter), , drop = FALSE]
+    if (nrow(df) == 0) return(invisible())
+    df <- df[order(df$Status != "changed"), , drop = FALSE]
+    if (all(is.na(df$Default))) df$Default <- NULL
+
+    wrap_anywhere <- list(overflowWrap = "anywhere")
+    columns <- list(
+        Parameter = reactable::colDef(minWidth = 200),
+        Value     = reactable::colDef(minWidth = 140, style = wrap_anywhere),
+        Default   = reactable::colDef(minWidth = 110, style = wrap_anywhere, na = ""),
+        Status    = reactable::colDef(show = FALSE)
+    )
+
+    print(captioned_table(
+        df,
+        caption    = caption,
+        sortable   = FALSE,
+        searchable = searchable,
+        columns    = columns[intersect(names(columns), colnames(df))],
+        compact    = TRUE,
+        rowStyle   = \(i) if (df$Status[i] == "changed") list(background = "rgba(36, 176, 100, 0.12)")
+    ))
 }
 
 
@@ -426,7 +488,7 @@ render_filtering_summary <- function() {
     summary_tbl <- tibble(
         Metric  = c("Total features", "Retained after filtering", "Removed by filtering"),
         Count   = c(total_features, retained, removed),
-        Percent = c(100, 100 * retained / total_features, 100 * removed / total_features)
+        Percent = round(c(100, 100 * retained / total_features, 100 * removed / total_features), 1)
     )
     print(captioned_table(summary_tbl, caption = "Filtering summary"))
     cat("\n")
@@ -626,37 +688,36 @@ render_outlier_detection <- function() {
 # ---- Section: differential method description -----------------------------
 
 render_method_description <- function() {
-    cat(switch(
+    adjusted_with <- function(method) {
+        paste0(" was used for differential analysis. p-values were adjusted with the ",
+               method, " method to reduce the number of false positives. ")
+    }
+    method_text <- switch(
         p$differential_method,
-        "deseq2" = paste0(
-            "The `DESeq2 R` package was used for differential analysis. p-values were adjusted with the ",
-            p$deseq2_p_adjust_method, " method to reduce the number of false positives. ",
-            capitalize_first(p$features_type),
-            "s were considered differential if, for the respective contrast, the adjusted p-value was equal to or lower than ",
-            p$deseq2_alpha, " and the absolute log2 fold change was equal to or higher than ",
-            p$deseq2_lfc_threshold, "."
-        ),
+        "deseq2" = paste0("The `DESeq2 R` package", adjusted_with(p$deseq2_p_adjust_method)),
         "limma" = paste0(
             "The `limma R` package",
             ifelse(isTRUE(p$limma_use_voom), " with `voom` transformation", ""),
-            " was used for differential analysis. p-values were adjusted with the ",
-            p$limma_adjust_method, " method to reduce the number of false positives. ",
-            capitalize_first(p$features_type),
-            "s were considered differential if, for the respective contrast, the adjusted p-value was equal to or lower than ",
-            p$limma_p_value, " and the absolute log2 fold change was equal to or higher than ",
-            p$limma_lfc, "."
+            adjusted_with(p$limma_adjust_method)
         ),
         "dream" = paste0(
             "The `variancePartition` `dream` workflow",
             ifelse(isTRUE(p$dream_apply_voom), " with `voom` transformation", ""),
-            " was used for differential analysis. p-values were adjusted with the ",
-            p$dream_adjust_method, " method to reduce the number of false positives. ",
-            capitalize_first(p$features_type),
-            "s were considered differential if, for the respective contrast, the adjusted p-value was equal to or lower than ",
-            p$dream_p_value, " and the absolute log2 fold change was equal to or higher than ",
-            p$dream_lfc, "."
+            adjusted_with(p$dream_adjust_method)
         ),
-        paste0("The `", p$differential_method, "` method was used for differential analysis.")
+        paste0("The `", p$differential_method, "` method was used for differential analysis. ")
+    )
+
+    # The thresholds quoted here are the ones the tables and plots below apply
+    # (differential_*), not the method's own options (e.g. deseq2_alpha).
+    cat(paste0(
+        method_text,
+        capitalize_first(p$features_type),
+        "s were considered differential if, for the respective contrast, the absolute log2 fold change was equal to or higher than ",
+        signif(log2(p$differential_min_fold_change), 3),
+        " and the p-value was equal to or lower than the threshold of the selected tab: ",
+        p$differential_max_qval, " for the adjusted p-value ('Adjusted' tabs) or ",
+        p$differential_max_pval, " for the unadjusted p-value ('Unadjusted' tabs)."
     ))
 }
 
@@ -697,8 +758,8 @@ render_upset_plots <- function() {
             sig <- de[
                 !is.na(de[[label_col]]) &
                 !is.na(de[[p_value_types[[pvt]]]]) &
-                abs(de[[p$differential_fc_column]]) > log2(p$differential_min_fold_change) &
-                de[[p_value_types[[pvt]]]] < p_value_thresholds[[pvt]],
+                abs(de[[p$differential_fc_column]]) >= log2(p$differential_min_fold_change) &
+                de[[p_value_types[[pvt]]]] <= p_value_thresholds[[pvt]],
             ]
             sig[[label_col]]
         }) |> set_names(names(differential_results))
@@ -880,7 +941,7 @@ render_biotype_plot <- function(combined) {
 render_de_details <- function(i) {
     if (i == 1 && length(warnings_list) > 0) walk(warnings_list, cat)
 
-    cat("\n#### ", contrast_descriptions[i], "\n")
+    cat("\n#### ", contrast_descriptions[i], " {.contrast-heading}\n")
     cat('::: {.panel-tabset style="width: 1000px; min-width: 1000px;"}\n\n')
 
     full_de <- differential_results[[i]]
@@ -1050,6 +1111,13 @@ params_table <- data.frame(
     Value     = unlist(params),
     row.names = NULL
 )
+param_info <- build_param_info(
+    params_table,
+    load_param_schema(file.path(params$input_dir, "nextflow_schema.json"))
+)
+has_param_defaults <- any(param_info$Status != "set")
+
+params_docs_url <- "https://nf-co.re/differentialabundance/parameters"
 
 report_title <- paste0(
     "Differential ", p$features_type, " abundance report",
@@ -1099,9 +1167,9 @@ cat(paste0("
 
 ```{r contributors, results='asis', echo=F, eval=!is.null(p$report_contributors)}
 contributors <- gsub("\n", "<br>", p$report_contributors, fixed = TRUE)
-contributors <- map_chr(simple_split(contributors, ";"), \(s) {
+contributors <- map_chr(trimws(simple_split(contributors, ";")), \(s) {
     splt <- simple_split(s, "<br>")
-    paste0("**", first(splt), "**<br>", paste(splt[-1], collapse = "<br>"))
+    paste0("**", trimws(first(splt)), "**<br>", paste(splt[-1], collapse = "<br>"))
 })
 iwalk(contributors, \(contributor, r) {
     if (r %% 2 == 1) cat("<div class='div-row'>")
@@ -1288,10 +1356,10 @@ p_value_thresholds <- list(
 sig_differential <- map(set_names(names(p_value_types)), \(pvt) {
     map(seq_len(nrow(contrasts)), \(x) {
         de  <- differential_results[[x]]
-        sig <- de[, p_value_types[[pvt]]] < p_value_thresholds[[pvt]]
+        sig <- de[, p_value_types[[pvt]]] <= p_value_thresholds[[pvt]]
         list(
-            up   = de[which(de[, p$differential_fc_column] >  log2(p$differential_min_fold_change) & sig), ],
-            down = de[which(de[, p$differential_fc_column] < log2(1 / p$differential_min_fold_change) & sig), ]
+            up   = de[which(de[, p$differential_fc_column] >= log2(p$differential_min_fold_change) & sig), ],
+            down = de[which(de[, p$differential_fc_column] <= log2(1 / p$differential_min_fold_change) & sig), ]
         )
     }) |>
         set_names(contrast_descriptions)
@@ -1307,7 +1375,11 @@ differential_tables <- map(sig_differential, \(per_contrast) {
 
 # Abstract
 
-This report summarises differential `{r} p$features_type` analysis as performed by the nf-core/differentialabundance pipeline.
+```{r abstract, echo=FALSE, results='asis'}
+if (!is.null(p$report_description)) cat(p$report_description, "\n\n")
+cat("This report summarises differential ", p$features_type,
+    " analysis as performed by the nf-core/differentialabundance pipeline.\n", sep = "")
+```
 
 # Data
 
@@ -1507,77 +1579,68 @@ if (!is.null(p$functional_method)) {
 }
 ```
 
-# Methods
+# Parameters
+
+```{r parameters-intro, echo=FALSE, results='asis'}
+cat(
+    "Each tab lists the parameters of one analysis step; the first tab lists all of them.",
+    if (has_param_defaults) " Rows highlighted in green differ from the default in the pipeline schema; parameters without a schema default, or whose default is a path inside the pipeline (e.g. input files, `report_file`), are never highlighted." else "",
+    " The [parameter documentation](", params_docs_url, ") describes every parameter in detail.\n",
+    sep = ""
+)
+```
+
+::: {.panel-tabset}
+
+## All
+
+```{r all-params, echo=FALSE, results='asis'}
+params_reactable(
+    param_info,
+    caption    = "All parameters used for this report",
+    searchable = TRUE
+)
+```
 
 ```{r maxquant-import-params, echo=FALSE, results='asis', eval=p$study_type == 'maxquant'}
-cat(paste0("\n## Protein abundance import\n"))
-make_params_table("importing maxquant output", "proteus_", remove_pattern = TRUE)
+cat("\n## Protein abundance import\n\n")
+params_reactable(param_info, "^proteus_", caption = "Parameters used for importing MaxQuant output")
 ```
 
 ## Filtering
 
 ```{r filtering-params, echo=FALSE, results='asis'}
-make_params_table("feature-wise filtering", "filtering_", remove_pattern = TRUE)
-```
-
-```{r filtering-description, echo=FALSE, results='asis'}
-filtering_string <- paste0(
-    "Filtering was carried out by selecting ", p$features_type,
-    "s with an abundance of at least ", p$filtering_min_abundance
-)
-if (is.null(p$filtering_grouping_var)) {
-    if (is.null(p$filtering_min_proportion)) {
-        filtering_string <- paste0(filtering_string, " in at least ", p$filtering_min_samples, " ", p$observations_type, "s.")
-    } else {
-        filtering_string <- paste0(filtering_string, " in at least a proportion of ", p$filtering_min_proportion, " of ", p$observations_type, "s.")
-    }
-} else {
-    if (is.null(p$filtering_min_proportion)) {
-        filtering_string <- paste0(filtering_string, " in at least the number of ", p$observations_type,
-                                   's corresponding to the smallest group size defined by the grouping variable "',
-                                   p$filtering_grouping_var, '".')
-    } else {
-        filtering_string <- paste0(filtering_string, " in at least a proportion of ", p$filtering_min_proportion,
-                                   " of the number of ", p$observations_type,
-                                   's corresponding to the smallest group size defined by the grouping variable"',
-                                   p$filtering_grouping_var, '".')
-    }
-}
-cat(filtering_string)
+params_reactable(param_info, "^filtering_", caption = "Parameters used for feature-wise filtering")
 ```
 
 ## Exploratory analysis
 
 ```{r exploratory-params, echo=FALSE, results='asis'}
-make_params_table("exploratory analysis", "exploratory_", remove_pattern = TRUE)
+params_reactable(param_info, "^exploratory_", caption = "Parameters used for exploratory analysis")
 ```
 
 ## Differential analysis
 
 ```{r diff-params, echo=FALSE, results='asis'}
-if (p$differential_method == "deseq2") {
-    make_params_table("DESeq2", "deseq2_", remove_pattern = TRUE)
-}
-make_params_table("downstream differential analysis", "differential_", remove_pattern = TRUE)
+params_reactable(
+    param_info,
+    paste0("^(differential_|", p$differential_method, "_)"),
+    caption = paste0("Parameters used for differential analysis (", p$differential_method, ")")
+)
 ```
 
-```{r gene-set-params, echo=FALSE, results='asis'}
-if (!is.null(p$functional_method)) {
-    cat("\n### Gene set analysis\n")
-    cat("\n#### ", toupper(p$functional_method), "\n")
-    make_params_table(toupper(p$functional_method),
-                      paste0(p$functional_method, "_"),
-                      remove_pattern = TRUE)
-}
+```{r functional-params, echo=FALSE, results='asis', eval=!is.null(p$functional_method) && p$functional_method != "none"}
+cat("\n## Functional analysis\n\n")
+params_reactable(
+    param_info,
+    paste0("^(functional_method|gene_sets_files)$|^", p$functional_method, "_"),
+    caption = paste0("Parameters used for functional analysis (", p$functional_method, ")")
+)
 ```
+
+:::
 
 # Appendices
-
-## All parameters
-
-```{r all-params, echo=FALSE, results='asis'}
-captioned_table(params_table)
-```
 
 ## Software versions
 
@@ -1591,10 +1654,19 @@ versions_table <- data.frame(
 colnames(versions_table) <- c("Component", "Software", "Version")
 rownames(versions_table) <- NULL
 
-captioned_table(versions_table, caption = "Software versions")
+print(captioned_table(
+    versions_table,
+    caption = "Software versions",
+    compact = TRUE
+))
 ```
 
+## Citations
+
 ```{r citations, echo=FALSE, results='asis'}
+# Drop the file's title and push its headings below the TOC depth
 citations_md <- readLines(params$citations)
+citations_md <- citations_md[!grepl("^# ", citations_md)]
+citations_md <- sub("^## ", "##### ", citations_md)
 cat(citations_md, sep = "\n")
 ```
