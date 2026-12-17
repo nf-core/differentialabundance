@@ -11,8 +11,6 @@ nextflow_process {
 
     test("tsv, columns by name") {
 
-        config "./nextflow.config"
-
         when {
             process {
                 """
@@ -20,6 +18,7 @@ nextflow_process {
                     [ id:'treatment_mCherry_hND6_' ],
                     file(params.modules_testdata_base_path + "genomics/mus_musculus/rnaseq_expression/treatment_mCherry_hND6_.deseq2.results.tsv", checkIfExists: true)
                 ]
+                input[1] = [ 'gene_id', 'log2FoldChange' ]
                 """
             }
         }
@@ -34,14 +33,13 @@ nextflow_process {
 
     test("csv, columns by index, unusable scores and CRLF") {
 
-        config "./index.config"
-
         when {
             process {
                 """
                 def input_file = File.createTempFile('ranks', '.csv')
                 input_file.text = "gene,stat\\r\\nA,1.5\\r\\nB,NA\\r\\nC,nan\\r\\nD,Inf\\r\\nE,-2e-3\\r\\nF,\\r\\n"
                 input[0] = [ [ id:'test' ], file(input_file.absolutePath) ]
+                input[1] = [ 1, 2 ]
                 """
             }
         }
@@ -56,14 +54,13 @@ nextflow_process {
 
     test("missing column fails") {
 
-        config "./nextflow.config"
-
         when {
             process {
                 """
                 def input_file = File.createTempFile('ranks', '.tsv')
                 input_file.text = "gene\\tstat\\nA\\t1\\n"
                 input[0] = [ [ id:'test' ], file(input_file.absolutePath) ]
+                input[1] = [ 'gene_id', 'log2FoldChange' ]
                 """
             }
         }
@@ -71,7 +68,7 @@ nextflow_process {
         then {
             assertAll (
                 { assert process.failed },
-                { assert process.stderr.any { it.contains('Could not find id column (gene_id)') } }
+                { assert process.errorReport.contains('Could not find id column (gene_id)') }
             )
         }
     }
@@ -80,8 +77,6 @@ nextflow_process {
 
         options "-stub"
 
-        config "./nextflow.config"
-
         when {
             process {
                 """
@@ -89,6 +84,7 @@ nextflow_process {
                     [ id:'treatment_mCherry_hND6_' ],
                     file(params.modules_testdata_base_path + "genomics/mus_musculus/rnaseq_expression/treatment_mCherry_hND6_.deseq2.results.tsv", checkIfExists: true)
                 ]
+                input[1] = [ 'gene_id', 'log2FoldChange' ]
                 """
             }
         }

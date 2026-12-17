@@ -1,3 +1,5 @@
+// Copyright (c) the nf-core community under an open-source MIT license.
+// See https://github.com/nf-core/modules for full license, file patching instructions and upstream contributing.
 
 //
 // Perform enrichment analysis
@@ -6,7 +8,6 @@ include { GPROFILER2_GOST          } from '../../../modules/nf-core/gprofiler2/g
 include { CUSTOM_TABULARTOGSEAGCT  } from '../../../modules/nf-core/custom/tabulartogseagct/main.nf'
 include { CUSTOM_TABULARTOGSEACLS  } from '../../../modules/nf-core/custom/tabulartogseacls/main.nf'
 include { CUSTOM_TABULARTOGSEACHIP } from '../../../modules/nf-core/custom/tabulartogseachip/main.nf'
-include { CUSTOM_TABULARTOGSEACHIP as CUSTOM_TABULARTOGSEACHIP_PRERANKED } from '../../../modules/nf-core/custom/tabulartogseachip/main.nf'
 include { CUSTOM_TABULARTOGSEARNK  } from '../../../modules/nf-core/custom/tabulartogsearnk/main.nf'
 include { GSEA_GSEA                } from '../../../modules/nf-core/gsea/gsea/main.nf'
 include { GSEA_PRERANKED           } from '../../../modules/nf-core/gsea/preranked/main.nf'
@@ -35,9 +36,6 @@ workflow DIFFERENTIAL_FUNCTIONAL_ENRICHMENT {
     ch_featuresheet          // [ meta, features sheet, features id, features symbol ]
 
     main:
-
-    ch_versions = channel.empty()
-
     // Add method information into meta map of ch_input
     // This information is used later to determine which method to run for each input
     // Also, reorganize the structure to match them with the modules' input organization
@@ -85,9 +83,8 @@ workflow DIFFERENTIAL_FUNCTIONAL_ENRICHMENT {
         .combine(ch_contrasts_transposed, by:0)
         .multiMap(criteria)
 
-
-    // Preranked GSEA ranks the features of the unfiltered differential results,
-    // whose meta already carries the contrast
+    // Preranked GSEA ranks the features of the differential results by the column
+    // named in meta.rank_column; no phenotype or expression data are needed
     ch_input_for_gsea_preranked = ch_input_for_other.input
         .filter{ meta, _file -> meta.functional_method == 'gsea_preranked' }
         .join(ch_input_for_other.genesets)
@@ -101,6 +98,8 @@ workflow DIFFERENTIAL_FUNCTIONAL_ENRICHMENT {
                 [ meta, features_sheet ]
             features_cols:
                 [ features_id, features_symbol ]
+            rnk_cols:
+                [ features_id, meta.rank_column ]
         }
 
     // ----------------------------------------------------
@@ -119,9 +118,19 @@ workflow DIFFERENTIAL_FUNCTIONAL_ENRICHMENT {
 
     CUSTOM_TABULARTOGSEAGCT(ch_input_for_gsea.input)
     CUSTOM_TABULARTOGSEACLS(ch_input_for_gsea.contrasts_and_samples)
+
+    // The chip file is shared by GSEA and preranked GSEA, whose metas differ in functional_method
+    ch_chip_input = ch_input_for_gsea.features.merge(ch_input_for_gsea.features_cols)
+        .mix(ch_input_for_gsea_preranked.features.merge(ch_input_for_gsea_preranked.features_cols))
+        .multiMap { meta, features_sheet, features_id, features_symbol ->
+            features:
+                [ meta, features_sheet ]
+            features_cols:
+                [ features_id, features_symbol ]
+        }
     CUSTOM_TABULARTOGSEACHIP(
-        ch_input_for_gsea.features,
-        ch_input_for_gsea.features_cols
+        ch_chip_input.features,
+        ch_chip_input.features_cols
     )
 
     ch_in_gsea = CUSTOM_TABULARTOGSEAGCT.out.gct
@@ -147,15 +156,14 @@ workflow DIFFERENTIAL_FUNCTIONAL_ENRICHMENT {
     // Perform enrichment analysis with preranked GSEA
     // ----------------------------------------------------
 
-    CUSTOM_TABULARTOGSEARNK(ch_input_for_gsea_preranked.input)
-    CUSTOM_TABULARTOGSEACHIP_PRERANKED(
-        ch_input_for_gsea_preranked.features,
-        ch_input_for_gsea_preranked.features_cols
+    CUSTOM_TABULARTOGSEARNK(
+        ch_input_for_gsea_preranked.input,
+        ch_input_for_gsea_preranked.rnk_cols
     )
 
     ch_in_gsea_preranked = CUSTOM_TABULARTOGSEARNK.out.rnk
         .join( ch_input_for_gsea_preranked.genesets )
-        .join( CUSTOM_TABULARTOGSEACHIP_PRERANKED.out.chip )
+        .join( CUSTOM_TABULARTOGSEACHIP.out.chip )
         .multiMap { meta, rnk, genesets, chip ->
             input:
             [meta, rnk, genesets]
@@ -193,9 +201,6 @@ workflow DIFFERENTIAL_FUNCTIONAL_ENRICHMENT {
     // ----------------------------------------------------
 
     ch_session_info = GPROFILER2_GOST.out.session_info
-
-    ch_versions = ch_versions
-        .mix(PROPR_GREA.out.versions)
 
     emit:
     // here we emit the outputs that will be useful afterwards in the
@@ -245,5 +250,4 @@ workflow DIFFERENTIAL_FUNCTIONAL_ENRICHMENT {
 
     // tool versions
     session_info                    = ch_session_info
-    versions                        = ch_versions
 }

@@ -607,7 +607,15 @@ workflow DIFFERENTIALABUNDANCE {
                         // the remaining meta will contain the contrast info, if any
 
     // Use a multiMap to generate synched channels for functional enrichment analysis
+    // Preranked GSEA ranks features by this column of the differential results
     ch_functional_input = prepareModuleInput(ch_functional_input, 'functional')
+        .map{ items ->
+            def meta = items[0]
+            def meta_ranked = meta.params.functional_method == 'gsea_preranked'
+                ? meta + [ rank_column: meta.params.gsea_rank_column ?: meta.params.differential_fc_column ]
+                : meta
+            [ meta_ranked ] + items.tail()
+        }
         .multiMap{ meta, input, gene_sets, background, contrasts, variable, reference, target, formula, comparison, samplesheet, features ->
             input: [meta, input, gene_sets, background, meta.params.functional_method]
             contrasts: [meta, contrasts, variable, reference, target, formula, comparison]
@@ -633,15 +641,11 @@ workflow DIFFERENTIALABUNDANCE {
         .mix(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.grea_results)
 
     // Note that 'functional_method' is additionally added to the meta in the functional subworkflow.
-    // Remove it to keep a consistent meta structure (needed for join/combine).
+    // Remove it, and 'rank_column', to keep a consistent meta structure (needed for join/combine).
     // Also note that these channels, the meta contain other info apart from the base paramset meta.
     // Hence we create a key using the simple paramset meta with only meta.paramset_name and meta.params,
     // by setting 'use_meta_key' to true. This will facilitate later on to join/combine channels.
-    ch_functional_results = prepareModuleOutput(ch_functional_results, ch_paramsets, ['functional_method'], true) // key, meta, [ functional results ]
-
-    ch_versions = ch_versions
-        .mix(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.versions)
-
+    ch_functional_results = prepareModuleOutput(ch_functional_results, ch_paramsets, ['functional_method', 'rank_column'], true) // key, meta, [ functional results ]
 
     // ========================================================================
     // Plot figures
