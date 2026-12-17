@@ -40,16 +40,16 @@
                     "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "PLOT_EXPLORATORY": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "SHINYNGS_APP": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -198,10 +198,10 @@
                 "all.vst.tsv:md5,ae82509f76ed01ad0d041d1a62aef703"
             ]
         ],
-        "timestamp": "2026-12-17T12:47:19.637338092",
+        "timestamp": "2026-12-17T14:37:54.38928757",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
+            "nextflow": "26.10.8"
         }
     },
     "Test profile - rnaseq_deseq2_gprofiler2 - with formula": {
@@ -459,10 +459,10 @@
                     "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -520,10 +520,10 @@
                 "all.rlog.tsv:md5,bce2521996537372c72f4083f66c5d3b"
             ]
         ],
-        "timestamp": "2026-12-17T12:55:57.719029283",
+        "timestamp": "2026-12-17T14:43:57.725598895",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
+            "nextflow": "26.10.8"
         }
     },
     "Test - Numeric sample IDs - rnaseq_deseq2_gprofiler2": {
@@ -560,16 +560,16 @@
                     "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "PLOT_EXPLORATORY": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "SHINYNGS_APP": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -679,10 +679,10 @@
                 "all.vst.tsv:md5,e47e97c11a3d8a980765dd2fd5d45c66"
             ]
         ],
-        "timestamp": "2026-12-17T13:00:20.569037771",
+        "timestamp": "2026-12-17T14:47:46.615778391",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
+            "nextflow": "26.10.8"
         }
     },
     "Test - Numeric sample IDs - rnaseq_deseq2_gsea": {
@@ -726,16 +726,16 @@
                     "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "PLOT_EXPLORATORY": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "SHINYNGS_APP": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -884,10 +884,10 @@
                 "all.vst.tsv:md5,e47e97c11a3d8a980765dd2fd5d45c66"
             ]
         ],
-        "timestamp": "2026-12-17T12:58:08.655885387",
+        "timestamp": "2026-12-17T14:45:53.756919832",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
+            "nextflow": "26.10.8"
         }
     },
     "Test profile - rnaseq_deseq2_gprofiler2": {
@@ -924,16 +924,16 @@
                     "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "PLOT_EXPLORATORY": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "SHINYNGS_APP": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "3.2.1"
+                    "shinyngs": "3.3.0"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -1043,10 +1043,10 @@
                 "all.vst.tsv:md5,ae82509f76ed01ad0d041d1a62aef703"
             ]
         ],
-        "timestamp": "2026-12-17T12:49:37.288126714",
+        "timestamp": "2026-12-17T14:39:44.520323975",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
+            "nextflow": "26.10.8"
         }
     }
 }

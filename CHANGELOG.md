@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- [[#776](https://github.com/nf-core/differentialabundance/pull/776)] - Add a 200-sample pipeline test that runs under the test resource limit and bounds the size of the report ([@apeltzer](https://github.com/apeltzer)).
 - [[#778](https://github.com/nf-core/differentialabundance/pull/778)] - Fix the differential analysis description in the report, which quoted method options (e.g. `deseq2_alpha`, `limma_p_value`) instead of the `differential_*` thresholds actually applied, and make the summary counts and UpSet plots use the same inclusive thresholds as the per-contrast sections. ([@apeltzer](https://github.com/apeltzer)).
 - [[#781](https://github.com/nf-core/differentialabundance/pull/781)] - Show `report_description` in the abstract of the HTML report. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
 - [[#779](https://github.com/nf-core/differentialabundance/pull/779)] - Add feature annotation columns (e.g. `gene_name`) to the filtered differential results and publish as `[contrast]_[method].annotated_filtered.tsv`. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
@@ -23,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [[#776](https://github.com/nf-core/differentialabundance/pull/776)] - Stop the Quarto report running out of memory on studies of a hundred or more samples: embedded plot data is cut from 67 MB to 12 MB at 150 samples, which takes pandoc from 11.6 GB to about 2 GB ([@apeltzer](https://github.com/apeltzer)).
+- [[#776](https://github.com/nf-core/differentialabundance/pull/776)] - Update `shinyngs` modules to 3.3.0 ([nf-core/modules#13888](https://github.com/nf-core/modules/pull/13888)), whose static density and box plots no longer need memory that grows steeply with the number of samples; `PLOT_EXPLORATORY` ran out of memory from about 120 samples ([#214](https://github.com/nf-core/differentialabundance/issues/214)) ([@apeltzer](https://github.com/apeltzer)).
+- [[#776](https://github.com/nf-core/differentialabundance/pull/776)] - Update `custom/matrixfilter` to the vectorised upstream version ([nf-core/modules#13872](https://github.com/nf-core/modules/pull/13872)); the feature tests took minutes with hundreds of samples ([#693](https://github.com/nf-core/differentialabundance/issues/693)) ([@apeltzer](https://github.com/apeltzer)).
 - [[#781](https://github.com/nf-core/differentialabundance/pull/781)] - Fix `report_contributors` names showing `**` in the HTML report by trimming whitespace. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
 - [[#769](https://github.com/nf-core/differentialabundance/pull/769)] - Fix `tower.yml` report patterns so Seqera Platform lists the HTML report, report bundle, differential and processed abundance tables, QC plots and Shiny app files written under the per-paramset output folders. ([@pinin4fjords](https://github.com/pinin4fjords)).
 - [[#747](https://github.com/nf-core/differentialabundance/pull/747)] - Fix silent contrast/result ordering mismatch in shinyngs Shiny app caused by `.sort().reverse()` in `collectFile` closures decoupling CSV row order from differential result file order. ([@jozsefkun](https://github.com/jozsefkun), review by [@pinin4fjords](https://github.com/pinin4fjords))
