@@ -235,6 +235,18 @@ def validateInputParameters(paramsets) {
             file(row.input, checkIfExists: true)
         }
 
+        // check existence of samplesheet columns specified with --report_observation_columns
+        if (row.report_observation_columns && !row.skip_reports) {
+            def header = file(row.input).withReader { reader -> reader.readLine() } ?: ''
+            def separator = header.contains('\t') ? '\t' : ','
+            def available_columns = header.split(separator, -1).collect { column -> column.replaceAll(/^"|"$/, '') }
+            def requested_columns = row.report_observation_columns.split(',') as List
+            def missing_columns = requested_columns - available_columns
+            if (missing_columns) {
+                error("'--report_observation_columns' contains columns not found in the samplesheet '${row.input}' for paramset='${row.paramset_name}': ${missing_columns.join(', ')}. Available columns are: ${available_columns.join(', ')}")
+            }
+        }
+
         // Validate study type spepecific parameters
         if (row.study_type == 'affy_array') {
             if (!row.affy_cel_files_archive) {

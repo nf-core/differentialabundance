@@ -1247,6 +1247,16 @@ cat(paste0("\n## ", capitalize_first(p$observations_type), "s\n"))
 A summary of `{r} p$observations_type` metadata is below:
 
 ```{r observations-table, echo=FALSE, results='asis'}
+model_names <- trimws(c(
+    contrasts$variable,
+    unlist(strsplit(as.character(contrasts$blocking), ";")),
+    unlist(map(as.character(contrasts$formula), \(f) if (blank(f) || f == "null") NULL else all.vars(as.formula(f))))
+))
+model_names     <- make.names(model_names[!is.na(model_names) & nzchar(model_names) & model_names != "null"])
+model_variables <- colnames(observations)[make.names(colnames(observations)) %in% model_names]
+
+requested_columns <- simple_split(p$report_observation_columns %||% "")
+
 display_columns <- union(c(p$observations_id_col, unique(contrast_variables)), informative_variables)
 minimal_fetchngs_cols <- c("sample", "sample_title", "strandedness", "library_strategy", "scientific_name")
 
@@ -1260,15 +1270,31 @@ if (all(minimal_fetchngs_cols %in% colnames(observations))) {
     additional_useful_cols <- names(col_widths)[col_widths <= 20]
 }
 
-display_columns <- head(union(display_columns, additional_useful_cols), 5)
-display_columns <- unique(c(display_columns, informative_variables))
-observations_to_print <- observations[, unique(display_columns)]
+display_columns <- unique(c(
+    p$observations_id_col,
+    model_variables,
+    requested_columns,
+    head(union(display_columns, additional_useful_cols), 5),
+    informative_variables
+))
+observations_to_print <- observations[, display_columns, drop = FALSE]
 colnames(observations_to_print) <- prettify_variable_name(colnames(observations_to_print))
 rownames(observations_to_print) <- NULL
 
-print(captioned_table(
-    observations_to_print,
-    caption = paste(capitalize_first(p$observations_type), "metadata")
+print(htmltools::tagList(
+    htmltools::tags$button(
+        class   = "btn btn-outline-secondary btn-sm",
+        onclick = paste0("Reactable.downloadDataCSV('observations-table', '", params$meta$id, "_sample_metadata.csv')"),
+        "Download CSV"
+    ),
+    captioned_table(
+        observations_to_print,
+        caption    = paste(capitalize_first(p$observations_type), "metadata"),
+        page_size  = 25,
+        searchable = TRUE,
+        filterable = TRUE,
+        elementId  = "observations-table"
+    )
 ))
 ```
 
