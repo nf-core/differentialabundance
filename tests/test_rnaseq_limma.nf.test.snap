@@ -24,15 +24,15 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -145,7 +145,7 @@
                 "all.normalised_counts.tsv:md5,534f0f37e10325163656cad95418f34a"
             ]
         ],
-        "timestamp": "2026-07-28T18:41:01.633948523",
+        "timestamp": "2026-12-17T13:01:12.595343112",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -153,7 +153,7 @@
     },
     "Test rnaseq limma profile - rnaseq_limma_gsea - with formula and complex contrasts": {
         "content": [
-            29,
+            30,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -181,15 +181,15 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -491,6 +491,7 @@
                 "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919.limma.results.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919.limma.results_filtered.tsv",
                 "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919_limma.annotated.tsv",
+                "tables/differential/rnaseq_limma_gsea/treatment_plus_genotype_SRP254919_limma.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_limma_gsea",
                 "tables/processed_abundance/rnaseq_limma_gsea/all.normalised_counts.tsv"
@@ -553,10 +554,11 @@
                 "treatment_plus_genotype_SRP254919.limma.results.tsv:md5,cd800e4258dca0e683c02614f2980f3e",
                 "treatment_plus_genotype_SRP254919.limma.results_filtered.tsv:md5,1370b6954019867882ca8f3011b3598f",
                 "treatment_plus_genotype_SRP254919_limma.annotated.tsv:md5,922b6a9697adefbb61b909c58de30f72",
+                "treatment_plus_genotype_SRP254919_limma.annotated_filtered.tsv:md5,0ec371683625a7ef334627e25e568ef6",
                 "all.normalised_counts.tsv:md5,ebe30cc05e93aea1f04ee8598ec62c94"
             ]
         ],
-        "timestamp": "2026-07-28T18:38:42.043246275",
+        "timestamp": "2026-12-17T12:58:39.119689856",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -592,15 +594,15 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -751,7 +753,7 @@
                 "all.normalised_counts.tsv:md5,fd122dfc7ebc8d468075092f5cecb523"
             ]
         ],
-        "timestamp": "2026-07-28T18:42:40.145882663",
+        "timestamp": "2026-12-17T13:03:02.308629512",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -774,22 +776,21 @@
                 "GPROFILER2_GOST\"": {
                     "r-base": "4.3.3",
                     "r-ggplot2": "3.4.3",
-                    "r-gprofiler2": "0.2.2",
-                    "gprofiler-data": "e114_eg62_p19_27110d83"
+                    "r-gprofiler2": "0.2.2"
                 },
                 "GTF_TO_TABLE": {
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -892,7 +893,7 @@
                 "all.normalised_counts.tsv:md5,534f0f37e10325163656cad95418f34a"
             ]
         ],
-        "timestamp": "2026-07-28T18:35:11.782462401",
+        "timestamp": "2026-12-17T12:54:38.534183435",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -928,15 +929,15 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -1087,7 +1088,7 @@
                 "all.normalised_counts.tsv:md5,534f0f37e10325163656cad95418f34a"
             ]
         ],
-        "timestamp": "2026-07-28T18:33:36.308832679",
+        "timestamp": "2026-12-17T12:52:36.940258952",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
