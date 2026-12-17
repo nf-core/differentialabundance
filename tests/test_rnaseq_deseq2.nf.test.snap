@@ -23,12 +23,12 @@
                     "mawk": "1.3.4"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GSEA_GSEA": {
                     "gsea": "4.3.2"
@@ -37,7 +37,7 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -198,7 +198,7 @@
                 "all.vst.tsv:md5,ae82509f76ed01ad0d041d1a62aef703"
             ]
         ],
-        "timestamp": "2026-11-30T09:21:26.126646104",
+        "timestamp": "2026-12-17T12:47:19.637338092",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -219,12 +219,12 @@
                     "r-base": "4.2.1"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GPROFILER2_GOST\"": {
                     "r-base": "4.3.3",
@@ -235,7 +235,7 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -419,7 +419,7 @@
                 "all.rlog.tsv:md5,bce2521996537372c72f4083f66c5d3b"
             ]
         ],
-        "timestamp": "2026-12-01T15:14:51.092560512",
+        "timestamp": "2026-12-17T12:53:11.073887463",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -440,12 +440,12 @@
                     "r-base": "4.2.1"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GPROFILER2_GOST\"": {
                     "r-base": "4.3.3",
@@ -456,7 +456,7 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -520,7 +520,7 @@
                 "all.rlog.tsv:md5,bce2521996537372c72f4083f66c5d3b"
             ]
         ],
-        "timestamp": "2026-12-01T15:18:32.445254808",
+        "timestamp": "2026-12-17T12:55:57.719029283",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.4"
@@ -541,12 +541,12 @@
                     "r-base": "4.2.1"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GPROFILER2_GOST\"": {
                     "r-base": "4.3.3",
@@ -557,7 +557,7 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -679,7 +679,7 @@
                 "all.vst.tsv:md5,e47e97c11a3d8a980765dd2fd5d45c66"
             ]
         ],
-        "timestamp": "2026-12-01T15:26:55.10471857",
+        "timestamp": "2026-12-17T13:00:20.569037771",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -709,12 +709,12 @@
                     "mawk": "1.3.4"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GSEA_GSEA": {
                     "gsea": "4.3.2"
@@ -723,7 +723,7 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -884,7 +884,7 @@
                 "all.vst.tsv:md5,e47e97c11a3d8a980765dd2fd5d45c66"
             ]
         ],
-        "timestamp": "2026-11-30T10:14:05.051156875",
+        "timestamp": "2026-12-17T12:58:08.655885387",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -905,12 +905,12 @@
                     "r-base": "4.2.1"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GPROFILER2_GOST\"": {
                     "r-base": "4.3.3",
@@ -921,7 +921,7 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -1043,7 +1043,7 @@
                 "all.vst.tsv:md5,ae82509f76ed01ad0d041d1a62aef703"
             ]
         ],
-        "timestamp": "2026-12-01T15:08:12.543116647",
+        "timestamp": "2026-12-17T12:49:37.288126714",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"

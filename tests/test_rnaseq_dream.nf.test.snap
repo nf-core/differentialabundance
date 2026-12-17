@@ -17,7 +17,7 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -32,8 +32,8 @@
                     "shinyngs": "3.2.1"
                 },
                 "VARIANCEPARTITION_DREAM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "Workflow": {
@@ -109,7 +109,7 @@
                 "treatment_plus_genotype_SRP254919_dream.annotated_filtered.tsv:md5,8dc804a1e6df00ac385ab48abb93310e"
             ]
         ],
-        "timestamp": "2026-11-30T10:30:17.540529042",
+        "timestamp": "2026-12-17T12:53:43.163615514",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -130,15 +130,15 @@
                     "r-base": "4.2.1"
                 },
                 "DREAM_NORM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "GTF_TO_TABLE": {
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -153,8 +153,8 @@
                     "shinyngs": "3.2.1"
                 },
                 "VARIANCEPARTITION_DREAM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "Workflow": {
@@ -241,7 +241,7 @@
                 "all.normalised_counts.tsv:md5,511d248c74bd9c7c9189c0ce8543366b"
             ]
         ],
-        "timestamp": "2026-11-30T10:24:34.81999577",
+        "timestamp": "2026-12-17T12:50:14.428259198",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -269,15 +269,15 @@
                     "scanpy": "1.11.0"
                 },
                 "DREAM_NORM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "GTF_TO_TABLE": {
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -292,8 +292,8 @@
                     "shinyngs": "3.2.1"
                 },
                 "VARIANCEPARTITION_DREAM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "Workflow": {
@@ -386,7 +386,7 @@
                 "all.normalised_counts.tsv:md5,bc131fb2bfd3eae64b651f3480bd120a"
             ]
         ],
-        "timestamp": "2026-11-30T10:48:39.271918287",
+        "timestamp": "2026-12-17T13:03:37.305019659",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -414,15 +414,15 @@
                     "scanpy": "1.11.0"
                 },
                 "DREAM_NORM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "GTF_TO_TABLE": {
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -437,8 +437,8 @@
                     "shinyngs": "3.2.1"
                 },
                 "VARIANCEPARTITION_DREAM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "Workflow": {
@@ -569,7 +569,7 @@
                 "all.normalised_counts.tsv:md5,511d248c74bd9c7c9189c0ce8543366b"
             ]
         ],
-        "timestamp": "2026-11-30T10:44:02.876362022",
+        "timestamp": "2026-12-17T13:01:06.083290367",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -593,7 +593,7 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -602,8 +602,8 @@
                     "shinyngs": "3.2.1"
                 },
                 "VARIANCEPARTITION_DREAM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "Workflow": {
@@ -665,7 +665,7 @@
                 "zero_intercept_model_2_SRP254919_dream.annotated_filtered.tsv:md5,ced8b5bd82148cfa96643aebbc1223b7"
             ]
         ],
-        "timestamp": "2026-11-30T10:35:10.770270621",
+        "timestamp": "2026-12-17T12:56:51.384150034",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"

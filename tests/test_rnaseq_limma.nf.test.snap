@@ -24,15 +24,15 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -145,7 +145,7 @@
                 "all.normalised_counts.tsv:md5,534f0f37e10325163656cad95418f34a"
             ]
         ],
-        "timestamp": "2026-07-28T18:41:01.633948523",
+        "timestamp": "2026-12-17T13:01:12.595343112",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -181,15 +181,15 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -558,7 +558,7 @@
                 "all.normalised_counts.tsv:md5,ebe30cc05e93aea1f04ee8598ec62c94"
             ]
         ],
-        "timestamp": "2026-11-30T11:02:16.802140396",
+        "timestamp": "2026-12-17T12:58:39.119689856",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -594,15 +594,15 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -753,7 +753,7 @@
                 "all.normalised_counts.tsv:md5,fd122dfc7ebc8d468075092f5cecb523"
             ]
         ],
-        "timestamp": "2026-07-28T18:42:40.145882663",
+        "timestamp": "2026-12-17T13:03:02.308629512",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -782,15 +782,15 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -893,7 +893,7 @@
                 "all.normalised_counts.tsv:md5,534f0f37e10325163656cad95418f34a"
             ]
         ],
-        "timestamp": "2026-12-02T11:03:38.854133738",
+        "timestamp": "2026-12-17T12:54:38.534183435",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -929,15 +929,15 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -1088,7 +1088,7 @@
                 "all.normalised_counts.tsv:md5,534f0f37e10325163656cad95418f34a"
             ]
         ],
-        "timestamp": "2026-07-28T18:33:36.308832679",
+        "timestamp": "2026-12-17T12:52:36.940258952",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
