@@ -1270,9 +1270,13 @@ if (all(minimal_fetchngs_cols %in% colnames(observations))) {
     additional_useful_cols <- names(col_widths)[col_widths <= 20]
 }
 
-display_columns <- head(union(display_columns, additional_useful_cols), 5)
-display_columns <- unique(c(display_columns, informative_variables))
-display_columns <- unique(c(p$observations_id_col, model_variables, requested_columns, display_columns))
+display_columns <- unique(c(
+    p$observations_id_col,
+    model_variables,
+    requested_columns,
+    head(union(display_columns, additional_useful_cols), 5),
+    informative_variables
+))
 observations_to_print <- observations[, display_columns, drop = FALSE]
 colnames(observations_to_print) <- prettify_variable_name(colnames(observations_to_print))
 rownames(observations_to_print) <- NULL
