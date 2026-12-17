@@ -7,18 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- [[#778](https://github.com/nf-core/differentialabundance/pull/778)] - Fix the differential analysis description in the report, which quoted method options (e.g. `deseq2_alpha`, `limma_p_value`) instead of the `differential_*` thresholds actually applied, and make the summary counts and UpSet plots use the same inclusive thresholds as the per-contrast sections. ([@apeltzer](https://github.com/apeltzer)).
+- [[#781](https://github.com/nf-core/differentialabundance/pull/781)] - Show `report_description` in the abstract of the HTML report. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
+- [[#779](https://github.com/nf-core/differentialabundance/pull/779)] - Add feature annotation columns (e.g. `gene_name`) to the filtered differential results and publish as `[contrast]_[method].annotated_filtered.tsv`. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
 - [[#756]](https://github.com/nf-core/differentialabundance/pull/756) - Clarify docs for 3' tag/DGE RNA-seq: use the pre-scaled matrix, no length offset ([@YannVRB](https://github.com/YannVRB), review by [@pinin4fjords](https://github.com/pinin4fjords)).
 - [[#748](https://github.com/nf-core/differentialabundance/pull/748)] - Bake GSEA enrichment results into the shinyngs application object (shinyngs >= 3.1 `--enrichment_*` options). ([@pinin4fjords](https://github.com/pinin4fjords)).
 - [[#748](https://github.com/nf-core/differentialabundance/pull/748)] - Document running the Shiny app from the shinyngs container image, so no local ShinyNGS install is required. ([@pinin4fjords](https://github.com/pinin4fjords)).
 - [[#759](https://github.com/nf-core/differentialabundance/pull/759)] - Add support for 'apeglm' shrinkage in DESeq2 differential analysis via the `--deseq2_shrink_lfc_type` parameter ([@priyalT](https://github.com/priyalT)).
+- [[#774](https://github.com/nf-core/differentialabundance/pull/774)] - Add search and column filters and CSV export to the report's sample metadata table, raise its page size to 25, always show the contrast, blocking and formula variables, and add `--report_observation_columns` to add further columns ([@janaHoffmann1](https://github.com/janaHoffmann1)).
 
 ### Changed
 
+- [[#780]](https://github.com/nf-core/differentialabundance/pull/780) - Improve the readability of the HTML report: display the parameter tables in tabs, separate contrasts visually, and show parameter defaults with changed values highlighted. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
 - [[#748](https://github.com/nf-core/differentialabundance/pull/748)] - Update `shinyngs` modules to 3.2.0 and modernise the Quarto report to use shinyngs 3.x plotting helpers, replacing hand-written PCA, clustering heatmap, top-gene boxplot, scree, upset, volcano and biotype code and reducing the report's container dependencies. ([@pinin4fjords](https://github.com/pinin4fjords)).
+- [[#785](https://github.com/nf-core/differentialabundance/pull/785)] - Replace the vendored `utils_nextflow_pipeline`, `utils_nfcore_pipeline` and `utils_nfschema_plugin` subworkflows with the `nf-core-utils` plugin, and pin `nf-schema` to 2.7.2. ([@pinin4fjords](https://github.com/pinin4fjords)).
 
 ### Fixed
 
-- [[#770](https://github.com/nf-core/differentialabundance/issues/770)] - Forward `sizefactors_from_controls` to `DESEQ2_NORM` so exploratory normalization honors control-based size-factor estimation. ([@nicoaira](https://github.com/nicoaira)).
+- [[#781](https://github.com/nf-core/differentialabundance/pull/781)] - Fix `report_contributors` names showing `**` in the HTML report by trimming whitespace. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
+- [[#771](https://github.com/nf-core/differentialabundance/pull/771)] - Forward `sizefactors_from_controls` to `DESEQ2_NORM` so exploratory normalization honors control-based size-factor estimation. ([@nicoaira](https://github.com/nicoaira)).
 - [[#769](https://github.com/nf-core/differentialabundance/pull/769)] - Fix `tower.yml` report patterns so Seqera Platform lists the HTML report, report bundle, differential and processed abundance tables, QC plots and Shiny app files written under the per-paramset output folders. ([@pinin4fjords](https://github.com/pinin4fjords)).
 - [[#747](https://github.com/nf-core/differentialabundance/pull/747)] - Fix silent contrast/result ordering mismatch in shinyngs Shiny app caused by `.sort().reverse()` in `collectFile` closures decoupling CSV row order from differential result file order. ([@jozsefkun](https://github.com/jozsefkun), review by [@pinin4fjords](https://github.com/pinin4fjords))
 

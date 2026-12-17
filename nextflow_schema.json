@@ -1280,7 +1280,15 @@
                 "report_description": {
                     "type": "string",
                     "fa_icon": "fas fa-feather",
-                    "description": "A description for reporting outputs"
+                    "description": "Project description, shown in the abstract of the HTML report and in the Shiny app"
+                },
+                "report_observation_columns": {
+                    "type": "string",
+                    "fa_icon": "fas fa-columns",
+                    "description": "Comma-separated list of samplesheet columns to add to the report's sample metadata table.",
+                    "pattern": "^[^,\\s]([^,]*[^,\\s])?(,[^,\\s]([^,]*[^,\\s])?)*$",
+                    "errorMessage": "Must be comma-separated samplesheet column names without spaces around the commas, e.g. `batch,donor`.",
+                    "help_text": "Column names must match the samplesheet header exactly and be separated by commas without spaces, e.g. `batch,donor`. The table shows the column set by `--observations_id_col` first, followed by the variables used in the differential models, the columns listed here, and a default selection of other informative variables."
                 },
                 "skip_reports": {
                     "type": "boolean",
@@ -1428,7 +1436,7 @@
                 },
                 "trace_report_suffix": {
                     "type": "string",
-                    "fa_icon": "far calendar",
+                    "fa_icon": "far fa-calendar",
                     "description": "Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.",
                     "hidden": true
                 },
