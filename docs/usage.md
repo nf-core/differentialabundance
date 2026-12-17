@@ -820,6 +820,7 @@ These profiles configure the pipeline for specific study types, differential met
 
 - `rnaseq` — RNA-seq with DESeq2 (default)
 - `rnaseq_deseq2_gsea` — RNA-seq with DESeq2 + GSEA enrichment
+- `rnaseq_deseq2_gsea_preranked` — RNA-seq with DESeq2 + preranked GSEA enrichment
 - `rnaseq_deseq2_gprofiler2` — RNA-seq with DESeq2 + g:Profiler2 enrichment
 - `rnaseq_limma` — RNA-seq with Limma (voom)
 - `rnaseq_limma_gsea` — RNA-seq with Limma + GSEA enrichment

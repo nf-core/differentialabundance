@@ -73,7 +73,7 @@ Most plots are included in the HTML report (see above), but are also included in
     - `[contrast_name].[deseq2|limma].results_filtered.tsv`: Results of DESeq2 differential analyis (RNA-seq) OR Limma differential analysis (Affymetrix arrays, GEO studies, Maxquant proteomics studies, generic matrix studies); filtered for differentially abundant entries
     - `[contrast_name]_[deseq2|dream|limma].annotated.tsv`: Results of annotated DESeq2 differential analyis (RNA-seq), DREAM differential analysis (RNA-seq or generic matrix for mixed linear models) OR Limma differential analysis (Affymetrix arrays, GEO studies, generic matrix studies)
   - `gsea/`: Directory containing tables of differential gene set analyis from GSEA (where enabled)
-    - `[contrast]/[contrast].gsea_report_for_[condition].tsv`: A GSEA report table for each side of each contrast
+    - `[contrast]/[contrast].gsea_report_for_[condition].tsv`: A GSEA report table for each side of each contrast. With `--functional_method gsea_preranked`, `[condition]` is `na_pos` (target) or `na_neg` (reference).
   - `gprofiler2/`: Directory containing tables of differential gene set analyis from gprofiler2 (where enabled)
     - `[contrast]/[contrast].gprofiler2.all_enriched_pathways.tsv`: A gprofiler2 report table for all enrichment results
     - `[contrast]/[contrast].gprofiler2.[source].sub_enriched_pathways.tsv`: A gprofiler2 report table of enriched pathways from one specific source/database, e.g. REAC
