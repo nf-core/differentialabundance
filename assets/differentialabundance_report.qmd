@@ -1515,8 +1515,6 @@ params_reactable(
 
 # Appendices
 
-::: {.panel-tabset}
-
 ## All parameters
 
 ```{r all-params, echo=FALSE, results='asis'}
@@ -1554,5 +1552,3 @@ citations_md <- citations_md[!grepl("^# ", citations_md)]
 citations_md <- sub("^## ", "##### ", citations_md)
 cat(citations_md, sep = "\n")
 ```
-
-:::

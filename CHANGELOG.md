@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- [[#780]](https://github.com/nf-core/differentialabundance/pull/780) - Improve the readability of the HTML report: display method and appendix tables in tabs, separate contrasts visually, and show parameter defaults with changed values highlighted. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
+- [[#780]](https://github.com/nf-core/differentialabundance/pull/780) - Improve the readability of the HTML report: display the method parameter tables in tabs, separate contrasts visually, and show parameter defaults with changed values highlighted. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
 - [[#748](https://github.com/nf-core/differentialabundance/pull/748)] - Update `shinyngs` modules to 3.2.0 and modernise the Quarto report to use shinyngs 3.x plotting helpers, replacing hand-written PCA, clustering heatmap, top-gene boxplot, scree, upset, volcano and biotype code and reducing the report's container dependencies. ([@pinin4fjords](https://github.com/pinin4fjords)).
 
 ### Fixed
