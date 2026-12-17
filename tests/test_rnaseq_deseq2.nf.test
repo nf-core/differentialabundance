@@ -24,8 +24,8 @@ nextflow_pipeline {
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),
-                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions
-                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml"),
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions; gprofiler-data is dropped because it tracks the live g:Profiler release
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml").collectEntries { module, versions -> [module, versions.findAll { it.key != 'gprofiler-data' }] },
                     // All stable path name, with a relative path
                     stable_name,
                     // All files with stable contents
@@ -54,8 +54,8 @@ nextflow_pipeline {
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),
-                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions
-                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml"),
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions; gprofiler-data is dropped because it tracks the live g:Profiler release
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml").collectEntries { module, versions -> [module, versions.findAll { it.key != 'gprofiler-data' }] },
                     // All stable path name, with a relative path
                     stable_name,
                     // All files with stable contents
@@ -85,8 +85,8 @@ nextflow_pipeline {
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),
-                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions
-                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml"),
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions; gprofiler-data is dropped because it tracks the live g:Profiler release
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml").collectEntries { module, versions -> [module, versions.findAll { it.key != 'gprofiler-data' }] },
                     // All stable path name, with a relative path
                     stable_name,
                     // All files with stable contents
@@ -119,8 +119,8 @@ nextflow_pipeline {
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),
-                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions
-                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml"),
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions; gprofiler-data is dropped because it tracks the live g:Profiler release
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml").collectEntries { module, versions -> [module, versions.findAll { it.key != 'gprofiler-data' }] },
                     // All stable path name, with a relative path
                     stable_name,
                     // All files with stable contents
@@ -154,8 +154,8 @@ nextflow_pipeline {
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),
-                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions
-                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml"),
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions; gprofiler-data is dropped because it tracks the live g:Profiler release
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml").collectEntries { module, versions -> [module, versions.findAll { it.key != 'gprofiler-data' }] },
                     // All stable path name, with a relative path
                     stable_name,
                     // All files with stable contents
@@ -189,8 +189,8 @@ nextflow_pipeline {
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),
-                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions
-                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml"),
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions; gprofiler-data is dropped because it tracks the live g:Profiler release
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_differentialabundance_software_versions.yml").collectEntries { module, versions -> [module, versions.findAll { it.key != 'gprofiler-data' }] },
                     // All stable path name, with a relative path
                     stable_name,
                     // All files with stable contents
