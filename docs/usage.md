@@ -51,6 +51,18 @@ TREATED_REP2,AEG588A2_S1_L003_R1_001.fastq.gz,AEG588A2_S1_L003_R2_001.fastq.gz,t
 TREATED_REP3,AEG588A2_S1_L004_R1_001.fastq.gz,AEG588A2_S1_L004_R2_001.fastq.gz,treated,3,B
 ```
 
+### Sample metadata in the report
+
+The report shows a summary of the samplesheet. The table always starts with the ID column set by `--observations_id_col`, followed by the variables used in the differential models. After these it shows other informative variables and a few short-valued columns.
+
+To add columns to the table, pass a comma-separated list of samplesheet column names. Separate the names by commas without spaces; each name must match the samplesheet header exactly.
+
+```bash
+--report_observation_columns 'condition,batch,donor'
+```
+
+The table has a download button that exports all rows matching the filters as a CSV file.
+
 ### Affymetrix arrays
 
 Abundances for Affy arrays are provided in CEL files within an archive. When creating sample sheets for Affy arrays, it's crucial to include a column that specifies which file corresponds to each sample. This file column is essential for linking each sample to its corresponding data file, as shown in the example below:
@@ -128,6 +140,14 @@ It is important to note that the documentation advises:
 > "Do not manually pass the original gene-level counts to downstream methods without an offset."
 
 So we **do not recommend** raw counts files such as `salmon.merged.gene_counts.tsv` as input for this workflow **except** where the transcript/gene lengths are also provided.
+
+#### 3' tag / DGE protocols
+
+The length-offset approach above assumes coverage scales with transcript length, which holds for full-length (e.g. standard paired-end mRNA-seq) libraries but not for 3' tag-based protocols (e.g. QuantSeq, Lexogen 3' FWD). In 3' tag/DGE data each transcript contributes a single read/tag regardless of its length, so counts are **independent of transcript length**. Supplying `--feature_length_matrix` for this kind of data would apply a length correction that isn't appropriate, introducing a length-dependent bias into the differential expression results.
+
+For 3' tag/DGE data, use `salmon.merged.gene_counts_scaled.tsv` via `--matrix` and do not pass `--feature_length_matrix`. This matrix is scaled for library size only (tximport's `scaledTPM`), with no length correction, and no offset is applied downstream — the correct handling for this library type.
+
+Note this is **not** interchangeable with `salmon.merged.gene_counts_length_scaled.tsv`: that matrix is additionally scaled by transcript length (tximport's `lengthScaledTPM`) and is intended for full-length libraries, not 3' tag/DGE data.
 
 ### MaxQuant intensities
 
@@ -497,7 +517,11 @@ You have 3 choices in running that application:
 
 ### 1. Run locally
 
-You can start the application locally (in an environment where [ShinyNGS](https://github.com/pinin4fjords/shinyngs) is installed) like:
+The app is a `data.rds` object plus an `app.R` launcher, and it needs [ShinyNGS](https://github.com/pinin4fjords/shinyngs) to run. You can either use a native R environment that has ShinyNGS installed, or the same container the pipeline uses for the `SHINYNGS_APP` step, so the app runs against the exact version it was built with.
+
+#### With a native R environment
+
+In an environment where [ShinyNGS](https://github.com/pinin4fjords/shinyngs) is installed:
 
 ```bash
 cd [output directory]/[study id]
@@ -509,6 +533,27 @@ This will give you a local URI to access in your browser:
 ```
 Listening on http://127.0.0.1:3326
 ```
+
+#### With the ShinyNGS container
+
+If you don't have ShinyNGS installed natively, run the app in the container image the pipeline uses to build it (defined in `modules/nf-core/shinyngs/app/main.nf`), so the app matches the object it was serialized against.
+
+From the app directory (`[output directory]/[study id]`), with Docker:
+
+```bash
+docker run --rm -p 3838:3838 -v "$PWD":/app \
+    community.wave.seqera.io/library/r-shinyngs:3.2.0--19cca4636e20b0f7 \
+    R -e "shiny::runApp('/app', host = '0.0.0.0', port = 3838)"
+```
+
+or with Singularity/Apptainer:
+
+```bash
+singularity exec docker://community.wave.seqera.io/library/r-shinyngs:3.2.0--19cca4636e20b0f7 \
+    R -e "shiny::runApp('.', host = '0.0.0.0', port = 3838)"
+```
+
+The app prints `Listening on http://0.0.0.0:3838`; open it in your browser at <http://localhost:3838>.
 
 ### 2. Shinyapps.io deployment
 
@@ -860,7 +905,7 @@ These profiles configure the pipeline for specific study types, differential met
 - `apptainer`
   - A generic configuration profile to be used with [Apptainer](https://apptainer.org/)
 - `wave`
-  - A generic configuration profile to enable [Wave](https://seqera.io/wave/) containers. Use together with one of the above (requires Nextflow ` 24.03.0-edge` or later).
+  - A generic configuration profile to enable [Wave](https://seqera.io/wave/) containers. Use together with one of the above (requires Nextflow `24.03.0-edge` or later).
 - `conda`
   - A generic configuration profile to be used with [Conda](https://conda.io/docs/). Please only use Conda as a last resort i.e. when it's not possible to run the pipeline with Docker, Singularity, Podman, Shifter, Charliecloud, or Apptainer.
 
