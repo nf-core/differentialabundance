@@ -184,26 +184,15 @@ load_param_schema <- function(path) {
     )
 }
 
-# Check if default value was employed
-is_default_value <- function(value, default) {
-    value   <- tolower(value)
-    default <- tolower(default)
-    if_else(
-        grepl("${projectdir}", default, fixed = TRUE),
-        endsWith(value, sub("${projectdir}", "", default, fixed = TRUE)),
-        value == default
-    )
-}
-
 build_param_info <- function(params_table, schema_info) {
     params_table |>
         left_join(schema_info, by = "Parameter") |>
         mutate(
             Value  = if_else(Value %in% c("TRUE", "FALSE"), tolower(Value), Value),
             Status = case_when(
-                is.na(Default)                   ~ "set",
-                is_default_value(Value, Default) ~ "default",
-                TRUE                             ~ "changed"
+                is.na(Default) | grepl("${projectDir}", Default, fixed = TRUE) ~ "set",
+                tolower(Value) == tolower(Default)                             ~ "default",
+                TRUE                                                           ~ "changed"
             )
         ) |>
         select(Parameter, Value, Default, Status)
@@ -1454,7 +1443,7 @@ if (!is.null(p$functional_method)) {
 ```{r methods-intro, echo=FALSE, results='asis'}
 cat(
     "Each tab lists the parameters of one analysis step.",
-    if (has_param_defaults) " Rows highlighted in green differ from the default in the pipeline schema; parameters without a schema default (e.g. input files) are never highlighted." else "",
+    if (has_param_defaults) " Rows highlighted in green differ from the default in the pipeline schema; parameters without a schema default, or whose default is a path inside the pipeline (e.g. input files, `report_file`), are never highlighted." else "",
     " The [parameter documentation](", params_docs_url, ") describes every parameter in detail.\n",
     sep = ""
 )
