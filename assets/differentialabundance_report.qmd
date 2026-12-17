@@ -1442,7 +1442,7 @@ if (!is.null(p$functional_method)) {
 
 ```{r methods-intro, echo=FALSE, results='asis'}
 cat(
-    "Each tab lists the parameters of one analysis step.",
+    "Each tab lists the parameters of one analysis step; the last tab lists all of them.",
     if (has_param_defaults) " Rows highlighted in green differ from the default in the pipeline schema; parameters without a schema default, or whose default is a path inside the pipeline (e.g. input files, `report_file`), are never highlighted." else "",
     " The [parameter documentation](", params_docs_url, ") describes every parameter in detail.\n",
     sep = ""
@@ -1511,10 +1511,6 @@ params_reactable(
 )
 ```
 
-:::
-
-# Appendices
-
 ## All parameters
 
 ```{r all-params, echo=FALSE, results='asis'}
@@ -1523,6 +1519,10 @@ params_reactable(
     searchable = TRUE
 )
 ```
+
+:::
+
+# Appendices
 
 ## Software versions
 
