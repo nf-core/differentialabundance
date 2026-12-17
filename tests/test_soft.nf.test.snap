@@ -1,8 +1,39 @@
 {
     "Test soft profile": {
         "content": [
-            9,
-            null,
+            10,
+            {
+                "CUSTOM_FILTERDIFFERENTIALTABLE": {
+                    "pandas": "1.5.2",
+                    "python": "3.11.15"
+                },
+                "CUSTOM_MATRIXFILTER": {
+                    "r-base": "4.2.1"
+                },
+                "GEOQUERY_GETGEO": {
+                    "bioconductor-geoquery": "2.70.0",
+                    "r-base": "4.3.2"
+                },
+                "LIMMA_DIFFERENTIAL": {
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
+                },
+                "PLOT_DIFFERENTIAL": {
+                    "shinyngs": "3.2.1"
+                },
+                "PLOT_EXPLORATORY": {
+                    "shinyngs": "3.2.1"
+                },
+                "SHINYNGS_APP": {
+                    "shinyngs": "3.2.1"
+                },
+                "VALIDATOR": {
+                    "shinyngs": "3.2.1"
+                },
+                "Workflow": {
+                    "nf-core/differentialabundance": "v2.0.0"
+                }
+            },
             [
                 "other",
                 "other/affy",
@@ -10,15 +41,17 @@
                 "other/affy/soft/normalised.eset.rds",
                 "other/limma",
                 "other/limma/soft",
-                "other/limma/soft/phenotype_uninvolved_lesional_SRP254919.MArrayLM.limma.rds",
-                "other/limma/soft/phenotype_uninvolved_lesional_SRP254919.R_sessionInfo.log",
+                "other/limma/soft/phenotype_uninvolved_lesional_study.MArrayLM.limma.rds",
+                "other/limma/soft/phenotype_uninvolved_lesional_study.R_sessionInfo.log",
                 "pipeline_info",
+                "pipeline_info/collated_versions.yml",
+                "pipeline_info/nf_core_differentialabundance_software_versions.yml",
                 "plots",
                 "plots/differential",
                 "plots/differential/soft",
-                "plots/differential/soft/phenotype_uninvolved_lesional_SRP254919",
-                "plots/differential/soft/phenotype_uninvolved_lesional_SRP254919/png",
-                "plots/differential/soft/phenotype_uninvolved_lesional_SRP254919/png/volcano.png",
+                "plots/differential/soft/phenotype_uninvolved_lesional_study",
+                "plots/differential/soft/phenotype_uninvolved_lesional_study/png",
+                "plots/differential/soft/phenotype_uninvolved_lesional_study/png/volcano.png",
                 "plots/exploratory",
                 "plots/exploratory/soft",
                 "plots/exploratory/soft/phenotype",
@@ -31,37 +64,41 @@
                 "plots/exploratory/soft/phenotype/png/sample_dendrogram.png",
                 "plots/qc",
                 "plots/qc/soft",
-                "plots/qc/soft/phenotype_uninvolved_lesional_SRP254919.limma.mean_difference.png",
+                "plots/qc/soft/phenotype_uninvolved_lesional_study.limma.mean_difference.png",
+                "report",
+                "report/soft",
+                "report/soft/study.zip",
+                "report/soft/study_differentialabundance_report.html",
                 "shinyngs_app",
                 "shinyngs_app/soft",
-                "shinyngs_app/soft/SRP254919",
-                "shinyngs_app/soft/SRP254919/app.R",
-                "shinyngs_app/soft/SRP254919/data.rds",
+                "shinyngs_app/soft/study",
+                "shinyngs_app/soft/study/app.R",
+                "shinyngs_app/soft/study/data.rds",
                 "tables",
                 "tables/annotation",
                 "tables/annotation/soft",
                 "tables/annotation/soft/normalised.annotation.tsv",
                 "tables/differential",
                 "tables/differential/soft",
-                "tables/differential/soft/phenotype_uninvolved_lesional_SRP254919.limma.results.tsv",
-                "tables/differential/soft/phenotype_uninvolved_lesional_SRP254919.limma.results_filtered.tsv",
+                "tables/differential/soft/phenotype_uninvolved_lesional_study.limma.results.tsv",
+                "tables/differential/soft/phenotype_uninvolved_lesional_study.limma.results_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/soft",
                 "tables/processed_abundance/soft/normalised.matrix.tsv"
             ],
             [
                 "normalised.eset.rds:md5,75f2a9015741c00482bca7a8dbcf99d4",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
                 "normalised.annotation.tsv:md5,40300ae222ae35fa54daf10a1b86e830",
-                "phenotype_uninvolved_lesional_SRP254919.limma.results.tsv:md5,a90ebf4039df54f37931cbad46892af0",
-                "phenotype_uninvolved_lesional_SRP254919.limma.results_filtered.tsv:md5,7a9fb9f343037b468824098375628ce2",
+                "phenotype_uninvolved_lesional_study.limma.results.tsv:md5,2896fcfc6b1a70ecd6b2eea60c71e922",
+                "phenotype_uninvolved_lesional_study.limma.results_filtered.tsv:md5,ae01d0073e3ddc63c33a08de52d1d5ea",
                 "normalised.matrix.tsv:md5,cf90af62c645d4e7d4b4e4fc69b83f72"
             ]
         ],
-        "timestamp": "2026-07-09T21:13:04.245280223",
+        "timestamp": "2026-12-17T12:57:16.57110693",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.1"
         }
     }
 }
