@@ -42,10 +42,8 @@ nextflow_pipeline {
     tag "large_study"
     tag "pipeline"
 
-    // Memory use used to grow steeply with the number of samples (see
-    // https://github.com/nf-core/differentialabundance/issues/214). tests/nextflow.config
-    // caps every process at the test resource limit, so with a container
-    // engine that enforces it this run fails if a step outgrows that limit.
+    // tests/nextflow.config caps every process at the test resource limit, so
+    // with a container engine that enforces it this fails if a step outgrows it.
     test("Test 200 samples within the test resource limits") {
         config "${projectDir}/conf/test/rnaseq/rnaseq_large_study.config"
 
@@ -66,10 +64,7 @@ nextflow_pipeline {
             assertAll(
                 { assert workflow.success },
                 { assert report.exists() },
-                // Every interactive plot is embedded in the report, and the memory
-                // pandoc needs to assemble it grows with the size of the page. This
-                // holds for every profile, including those that do not enforce
-                // memory limits.
+                // Bounds the page size on profiles that do not enforce memory limits
                 { assert report.length() < 25 * 1024 * 1024 },
                 { assert snapshot(
                     // Number of successful tasks
