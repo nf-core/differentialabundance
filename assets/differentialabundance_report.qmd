@@ -1244,7 +1244,7 @@ cat("This report summarises differential ", p$features_type,
 cat(paste0("\n## ", capitalize_first(p$observations_type), "s\n"))
 ```
 
-A summary of `{r} p$observations_type` metadata is below. Use the search box or the column filters to find specific `{r} p$observations_type`s, and the download button to export all rows matching the current filters as CSV:
+A summary of `{r} p$observations_type` metadata is below:
 
 ```{r observations-table, echo=FALSE, results='asis'}
 model_names <- trimws(c(
