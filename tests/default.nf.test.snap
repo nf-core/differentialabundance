@@ -1,7 +1,7 @@
 {
     "Test profile - filtering_min_abundance false": {
         "content": [
-            25,
+            27,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -159,9 +159,11 @@
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_deseq2_gsea",
                 "tables/processed_abundance/rnaseq_deseq2_gsea/all.normalised_counts.tsv",
@@ -187,14 +189,16 @@
                 "treatment_mCherry_hND6__SRP254919.deseq2.results.tsv:md5,70697a5f2d06f36a1aa13f9d026bffa0",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv:md5,8ee88632bb1960094d1ad52d8929fd8c",
                 "treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv:md5,da0cdf47e92d9244bd8cd95c9c0cb6b3",
+                "treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv:md5,4a9826b90cfa7c58de0c590858f0ed9e",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv:md5,2fce8c4c78ede2256f79dea7bfc3c515",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv:md5,d46d4bb485aba4aac3a76384d5d8a9d8",
                 "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv:md5,0b1f1df6cb30424db76230cfa2b8be97",
+                "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv:md5,f7d79511c2b1cfefdb545e0ac59c17e1",
                 "all.normalised_counts.tsv:md5,17a6464080b266b679b645ff1011bb89",
                 "all.vst.tsv:md5,cba6236668ad089ba9bbaa9801d5b329"
             ]
         ],
-        "timestamp": "2026-07-28T18:06:44.194426497",
+        "timestamp": "2026-11-30T08:32:58.064102005",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -202,7 +206,7 @@
     },
     "Test profile": {
         "content": [
-            25,
+            27,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -360,9 +364,11 @@
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_deseq2_gsea",
                 "tables/processed_abundance/rnaseq_deseq2_gsea/all.normalised_counts.tsv",
@@ -388,14 +394,16 @@
                 "treatment_mCherry_hND6__SRP254919.deseq2.results.tsv:md5,a6dde65d9e54e8e80e3abf3c14f72d34",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv:md5,fd803a83c641e843830057f3a43be27a",
                 "treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv:md5,14f8c3bcc5665147d494f54b4b2502c9",
+                "treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv:md5,02cf75db26d46fdab7a040791e2c8540",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv:md5,3c827ffb53fe7dab8f13f0ef89a3da06",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv:md5,c88d36f46f7d8a4dd8c169c249f50540",
                 "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv:md5,7925ca370d660117878fb5132a106f47",
+                "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv:md5,be2763e9e62723de632de9fca5ba0de8",
                 "all.normalised_counts.tsv:md5,f3ef0fb48f97afde2b5122b72dc4dcc4",
                 "all.vst.tsv:md5,ae82509f76ed01ad0d041d1a62aef703"
             ]
         ],
-        "timestamp": "2026-07-28T18:01:02.341885146",
+        "timestamp": "2026-11-30T08:21:07.843244134",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -403,7 +411,7 @@
     },
     "Test profile - csv contrasts": {
         "content": [
-            25,
+            27,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -561,9 +569,11 @@
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_deseq2_gsea",
                 "tables/processed_abundance/rnaseq_deseq2_gsea/all.normalised_counts.tsv",
@@ -589,14 +599,16 @@
                 "treatment_mCherry_hND6__SRP254919.deseq2.results.tsv:md5,a6dde65d9e54e8e80e3abf3c14f72d34",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv:md5,fd803a83c641e843830057f3a43be27a",
                 "treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv:md5,14f8c3bcc5665147d494f54b4b2502c9",
+                "treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv:md5,02cf75db26d46fdab7a040791e2c8540",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv:md5,3c827ffb53fe7dab8f13f0ef89a3da06",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv:md5,c88d36f46f7d8a4dd8c169c249f50540",
                 "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv:md5,7925ca370d660117878fb5132a106f47",
+                "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv:md5,be2763e9e62723de632de9fca5ba0de8",
                 "all.normalised_counts.tsv:md5,f3ef0fb48f97afde2b5122b72dc4dcc4",
                 "all.vst.tsv:md5,ae82509f76ed01ad0d041d1a62aef703"
             ]
         ],
-        "timestamp": "2026-07-28T18:02:55.938242415",
+        "timestamp": "2026-11-30T08:25:15.693646944",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -604,7 +616,7 @@
     },
     "Test profile - multiple reports - csv contrasts": {
         "content": [
-            27,
+            29,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -763,9 +775,11 @@
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_deseq2_gsea",
                 "tables/processed_abundance/rnaseq_deseq2_gsea/all.normalised_counts.tsv",
@@ -791,14 +805,16 @@
                 "treatment_mCherry_hND6__SRP254919.deseq2.results.tsv:md5,a6dde65d9e54e8e80e3abf3c14f72d34",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv:md5,fd803a83c641e843830057f3a43be27a",
                 "treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv:md5,14f8c3bcc5665147d494f54b4b2502c9",
+                "treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv:md5,02cf75db26d46fdab7a040791e2c8540",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv:md5,3c827ffb53fe7dab8f13f0ef89a3da06",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv:md5,c88d36f46f7d8a4dd8c169c249f50540",
                 "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv:md5,7925ca370d660117878fb5132a106f47",
+                "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv:md5,be2763e9e62723de632de9fca5ba0de8",
                 "all.normalised_counts.tsv:md5,f3ef0fb48f97afde2b5122b72dc4dcc4",
                 "all.vst.tsv:md5,ae82509f76ed01ad0d041d1a62aef703"
             ]
         ],
-        "timestamp": "2026-07-28T18:04:49.937849218",
+        "timestamp": "2026-11-30T08:29:02.184317267",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
