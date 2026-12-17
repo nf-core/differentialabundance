@@ -51,6 +51,18 @@ TREATED_REP2,AEG588A2_S1_L003_R1_001.fastq.gz,AEG588A2_S1_L003_R2_001.fastq.gz,t
 TREATED_REP3,AEG588A2_S1_L004_R1_001.fastq.gz,AEG588A2_S1_L004_R2_001.fastq.gz,treated,3,B
 ```
 
+### Sample metadata in the report
+
+The report shows a summary of the samplesheet. The table always starts with the ID column set by `--observations_id_col`, followed by the variables used in the differential models. After these it shows other informative variables and a few short-valued columns.
+
+To add columns to the table, pass a comma-separated list of samplesheet column names. Separate the names by commas without spaces; each name must match the samplesheet header exactly.
+
+```bash
+--report_observation_columns 'condition,batch,donor'
+```
+
+The table has a download button that exports all rows matching the filters as a CSV file.
+
 ### Affymetrix arrays
 
 Abundances for Affy arrays are provided in CEL files within an archive. When creating sample sheets for Affy arrays, it's crucial to include a column that specifies which file corresponds to each sample. This file column is essential for linking each sample to its corresponding data file, as shown in the example below:
