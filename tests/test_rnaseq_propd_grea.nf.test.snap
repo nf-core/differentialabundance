@@ -1,7 +1,7 @@
 {
     "Test rnaseq propd + grea profile": {
         "content": [
-            18,
+            20,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -17,13 +17,13 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "PLOT_EXPLORATORY": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "PROPR_GREA": {
                     "r-propr": "5.1.5"
@@ -32,10 +32,10 @@
                     "r-propr": "5.1.8"
                 },
                 "SHINYNGS_APP": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -99,9 +99,11 @@
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6__SRP254919.propd.genewise.tsv",
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6__SRP254919.propd.genewise_filtered.tsv",
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6__SRP254919_propd.annotated.tsv",
+                "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6__SRP254919_propd.annotated_filtered.tsv",
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise.tsv",
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise_filtered.tsv",
                 "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6_sample_number_SRP254919_propd.annotated.tsv",
+                "tables/differential/rnaseq_propd_grea/treatment_mCherry_hND6_sample_number_SRP254919_propd.annotated_filtered.tsv",
                 "tables/differential/treatment_mCherry_hND6__SRP254919.propd.genewise.tsv",
                 "tables/differential/treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise.tsv",
                 "tables/functional",
@@ -114,21 +116,23 @@
             [
                 "treatment_mCherry_hND6__SRP254919.propd.adjacency.csv:md5,c60bfbafae4f7e3fa621374654bb8498",
                 "treatment_mCherry_hND6_sample_number_SRP254919.propd.adjacency.csv:md5,c60bfbafae4f7e3fa621374654bb8498",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
                 "SRP254919.anno.tsv:md5,c1d7f21e64bd00f845ec6545c123a1fb",
                 "treatment_mCherry_hND6__SRP254919.propd.genewise.tsv:md5,ca7a72d554cef0e1f3b72ba63ff07575",
                 "treatment_mCherry_hND6__SRP254919.propd.genewise_filtered.tsv:md5,849d52c3f015686234d085bb4e69d9e4",
                 "treatment_mCherry_hND6__SRP254919_propd.annotated.tsv:md5,967f7137c425098feed63acd563528e0",
+                "treatment_mCherry_hND6__SRP254919_propd.annotated_filtered.tsv:md5,47250e826cc50b65694cd1732df0f3ac",
                 "treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise.tsv:md5,ca7a72d554cef0e1f3b72ba63ff07575",
                 "treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise_filtered.tsv:md5,849d52c3f015686234d085bb4e69d9e4",
                 "treatment_mCherry_hND6_sample_number_SRP254919_propd.annotated.tsv:md5,967f7137c425098feed63acd563528e0",
+                "treatment_mCherry_hND6_sample_number_SRP254919_propd.annotated_filtered.tsv:md5,47250e826cc50b65694cd1732df0f3ac",
                 "treatment_mCherry_hND6__SRP254919.propd.genewise.tsv:md5,ca7a72d554cef0e1f3b72ba63ff07575",
                 "treatment_mCherry_hND6_sample_number_SRP254919.propd.genewise.tsv:md5,ca7a72d554cef0e1f3b72ba63ff07575",
                 "treatment_mCherry_hND6__SRP254919.grea.tsv:md5,c495a12a0eb9aab836df1daf098b93ac",
                 "treatment_mCherry_hND6_sample_number_SRP254919.grea.tsv:md5,c495a12a0eb9aab836df1daf098b93ac"
             ]
         ],
-        "timestamp": "2026-05-21T22:28:49.017894335",
+        "timestamp": "2026-12-17T12:55:04.436748741",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"

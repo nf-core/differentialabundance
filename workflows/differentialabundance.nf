@@ -31,7 +31,7 @@ include { PROTEUS_READPROTEINGROUPS as PROTEUS              } from '../modules/n
 include { GEOQUERY_GETGEO                                   } from '../modules/nf-core/geoquery/getgeo/main'
 include { ZIP as MAKE_REPORT_BUNDLE                         } from '../modules/nf-core/zip/main'
 include { CSVTK_JOIN                                        } from '../modules/nf-core/csvtk/join/main'
-include { softwareVersionsToYAML                            } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+include { collectVersions                                    } from 'plugin/nf-core-utils'
 
 //
 // SUBWORKFLOW: Installed directly from nf-core/modules
@@ -507,25 +507,27 @@ workflow DIFFERENTIALABUNDANCE {
     // Annotate differential results with feature metadata using csvtk_join
     // ========================================================================
 
-    // Prepare input for annotation - combine differential results with feature metadata
+    // Prepare differential results for annotation with feature metadata
     ch_annotation_input = ch_differential_results
-        .filter { tuple ->
-            def meta = tuple[0]
-            def study_type = meta?.params?.study_type
-            return study_type in ['rnaseq', 'generic_matrix'] || study_type == 'affy_array'
-        }
-
-    ch_annotation_input
-        .combine(ch_validated_featuremeta, by: 0) // Join by meta_key (first element)
-        .map { meta_key, meta_with_contrast, results_file, features_file ->
-            // Return: [meta_with_contrast, [results_file, features_file]]
-            [meta_with_contrast, [results_file, features_file]]
-        }
-        .set { ch_final_annotation_input }
+        .map { all_key, all_meta, all_file -> [all_key, all_meta + [table: 'all'], all_file] }
+        .mix(
+            ch_differential_results_filtered
+                .filter { _filtered_key, _filtered_meta, filtered_file -> filtered_file.withReader { r -> r.readLine(); r.readLine() != null } }
+                .map { filtered_key, filtered_meta, filtered_file -> [filtered_key, filtered_meta + [table: 'filtered'], filtered_file] }
+        )
+        .filter { key, _meta, _results -> key.params.study_type in ['rnaseq', 'generic_matrix', 'affy_array'] }
+        .combine(ch_validated_featuremeta, by: 0)
+        .map { _key, meta, results, features -> [meta, [results, features]] }
 
     CSVTK_JOIN(
-        prepareModuleInput(ch_final_annotation_input, 'differential')
+        prepareModuleInput(ch_annotation_input, 'differential')
     )
+
+    ch_annotated = CSVTK_JOIN.out.csv
+        .branch { meta, _annotated ->
+            all: meta.table == 'all'
+            filtered: meta.table == 'filtered'
+        }
 
     // Derive a channel of normalised matrices
     // - from differential analysis for RNASeq
@@ -785,23 +787,38 @@ workflow DIFFERENTIALABUNDANCE {
             [meta, contrast_file]
         }
 
+    // GSEA report tables grouped per paramset, so enrichment can be baked into
+    // the shinyngs app object (shinyngs >= 3.1 --enrichment_* options).
+    ch_gsea_reports = prepareModuleOutput(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.gsea_report_tsv, ch_paramsets, ['functional_method'], true)
+        .map { key, _meta, ref_tsv, target_tsv -> [key, [ref_tsv, target_tsv]] }
+        .groupTuple()
+        .map { key, report_lists -> [key, report_lists.flatten()] }   // [ key, [ gsea report tsvs ] ]
+
     // Parse input for shinyngs app
     ch_shinyngs_input = differential_with_contrast_shinyngs.differential_results
         .join(ch_contrasts_sorted_shinyngs)
         .join(ch_all_matrices)
+        .join(ch_gene_sets)                       // [ ..., [ gmt files ] ] - inner; every paramset has an entry
+        .join(ch_gsea_reports, remainder: true)   // [ ..., [ gsea report tsvs ] ] - left-outer; only gsea paramsets have an entry
         .filter { row ->
-            row[0].params.shinyngs_build_app
+            // row[2] (differential results) is null only for gsea-only rows the
+            // remainder join can emit for paramsets that build no app
+            row[2] != null && row[0].params.shinyngs_build_app
         }
-        .multiMap { meta, meta_with_contrast, differential_results, contrast_file, samplesheet, features, matrices ->
+        .multiMap { meta, meta_with_contrast, differential_results, contrast_file, samplesheet, features, matrices, gene_sets, enrichment_results ->
             matrices: [meta, samplesheet, features, matrices]
             contrasts_and_differential: [meta, contrast_file, differential_results]
             contrast_stats_assay: meta.params.exploratory_assay_names.split(',').findIndexOf { it == meta.params.exploratory_final_assay } + 1
+            gene_sets: gene_sets
+            enrichment_results: enrichment_results ?: []
         }
 
     SHINYNGS_APP(
         ch_shinyngs_input.matrices,    // meta, samples, features, [  matrices ]
         ch_shinyngs_input.contrasts_and_differential,   // meta, contrast file, [ differential results ]
-        ch_shinyngs_input.contrast_stats_assay
+        ch_shinyngs_input.contrast_stats_assay,
+        ch_shinyngs_input.gene_sets,             // [ gmt files ] (empty when no gene sets)
+        ch_shinyngs_input.enrichment_results     // [ gsea report tsvs ] (empty when no gsea)
     )
 
     // ========================================================================
@@ -810,38 +827,18 @@ workflow DIFFERENTIALABUNDANCE {
 
     // Collate and save software versions
 
-    def topic_versions = channel.topic("versions")
-        .distinct()
-        .branch { entry ->
-            versions_file: entry instanceof Path
-            versions_tuple: true
-        }
+    ch_all_versions = ch_versions
+        .mix(channel.topic('versions'))
+        // Read via Nextflow's Path API so remote work directories remain supported.
+        .map { entry -> entry instanceof Path ? entry.text : entry }
+        .toList()
+        .map { versions -> collectVersions(versions, workflow.nextflow.version) }
 
-    def topic_versions_string = topic_versions.versions_tuple
-        .map { process, tool, version ->
-            [ process[process.lastIndexOf(':')+1..-1], "  ${tool}: ${version}" ]
-        }
-        .groupTuple(by:0)
-        .map { process, tool_versions ->
-            tool_versions.unique().sort()
-            "${process}:\n${tool_versions.join('\n')}"
-        }
+    ch_nfcore_versions = ch_all_versions
+        .collectFile(name: 'nf_core_differentialabundance_software_versions.yml', newLine: true)
 
-    softwareVersionsToYAML(ch_versions.mix(topic_versions.versions_file))
-        .mix(topic_versions_string)
-        .collectFile(
-            name: 'nf_core_'  +  'differentialabundance_software_'  + 'versions.yml',
-            sort: true,
-            newLine: true
-        ).set { ch_nfcore_versions }
-
-    softwareVersionsToYAML(ch_versions.mix(topic_versions.versions_file))
-        .mix(topic_versions_string)
-        .collectFile(
-            name: 'collated_versions.yml',
-            sort: true,
-            newLine: true
-        ).set { ch_collated_versions }
+    ch_collated_versions = ch_all_versions
+        .collectFile(name: 'collated_versions.yml', newLine: true)
 
     // Get the report file, logo, css, and citations
 
@@ -907,7 +904,7 @@ workflow DIFFERENTIALABUNDANCE {
             [report_file_names, files.collect{ f -> f.name}].transpose().collectEntries()
 
             input_files:
-            [new_meta, files]
+            [new_meta, files + [file("${projectDir}/nextflow_schema.json", checkIfExists: true)]]
         }
 
     // Render the final report
@@ -969,7 +966,8 @@ workflow DIFFERENTIALABUNDANCE {
     diff_md_plot               = prepareModuleOutput(ABUNDANCE_DIFFERENTIAL_FILTER.out.md_plot, ch_paramsets)
     diff_rdata                 = prepareModuleOutput(ABUNDANCE_DIFFERENTIAL_FILTER.out.rdata, ch_paramsets)
     diff_session_info          = prepareModuleOutput(ABUNDANCE_DIFFERENTIAL_FILTER.out.session_info, ch_paramsets)
-    diff_annotated             = prepareModuleOutput(CSVTK_JOIN.out.csv, ch_paramsets)
+    diff_annotated             = prepareModuleOutput(ch_annotated.all, ch_paramsets, ['table'])
+    diff_annotated_filtered    = prepareModuleOutput(ch_annotated.filtered, ch_paramsets, ['table'])
 
     // --- Functional: GSEA ---
     gsea_report_tsv            = prepareModuleOutput(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.gsea_report_tsv, ch_paramsets)

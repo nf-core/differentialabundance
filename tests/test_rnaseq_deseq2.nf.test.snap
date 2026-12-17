@@ -1,7 +1,7 @@
 {
     "Test profile - rnaseq_deseq2_gsea": {
         "content": [
-            25,
+            27,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -23,12 +23,12 @@
                     "mawk": "1.3.4"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GSEA_GSEA": {
                     "gsea": "4.3.2"
@@ -37,19 +37,19 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "PLOT_EXPLORATORY": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "SHINYNGS_APP": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -159,9 +159,11 @@
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_deseq2_gsea",
                 "tables/processed_abundance/rnaseq_deseq2_gsea/all.normalised_counts.tsv",
@@ -182,19 +184,21 @@
                 "treatment_mCherry_hND6_sample_number_SRP254919.mh.all.v2022.1.Mm.symbols.gsea_report_for_hND6.tsv:md5,a758fe7e37b971e2a836f28a57d7c3fc",
                 "treatment_mCherry_hND6_sample_number_SRP254919.mh.all.v2022.1.Mm.symbols.gsea_report_for_mCherry.tsv:md5,ce8792382ae299749445767ff16aaecc",
                 "treatment_mCherry_hND6_sample_number_SRP254919.mh.all.v2022.1.Mm.symbols.ranked_gene_list_hND6_versus_mCherry.tsv:md5,d71f1db7288800d611fbd623d57c1765",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
                 "SRP254919.anno.tsv:md5,c1d7f21e64bd00f845ec6545c123a1fb",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results.tsv:md5,a6dde65d9e54e8e80e3abf3c14f72d34",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv:md5,fd803a83c641e843830057f3a43be27a",
                 "treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv:md5,14f8c3bcc5665147d494f54b4b2502c9",
+                "treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv:md5,02cf75db26d46fdab7a040791e2c8540",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv:md5,3c827ffb53fe7dab8f13f0ef89a3da06",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv:md5,c88d36f46f7d8a4dd8c169c249f50540",
                 "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv:md5,7925ca370d660117878fb5132a106f47",
+                "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv:md5,be2763e9e62723de632de9fca5ba0de8",
                 "all.normalised_counts.tsv:md5,f3ef0fb48f97afde2b5122b72dc4dcc4",
                 "all.vst.tsv:md5,ae82509f76ed01ad0d041d1a62aef703"
             ]
         ],
-        "timestamp": "2026-05-21T21:16:31.558231803",
+        "timestamp": "2026-12-17T12:47:19.637338092",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -202,7 +206,7 @@
     },
     "Test profile - rnaseq_deseq2_gprofiler2 - with formula": {
         "content": [
-            27,
+            29,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -215,36 +219,35 @@
                     "r-base": "4.2.1"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GPROFILER2_GOST\"": {
                     "r-base": "4.3.3",
                     "r-ggplot2": "3.4.3",
-                    "r-gprofiler2": "0.2.2",
-                    "gprofiler-data": "e114_eg62_p19_27110d83"
+                    "r-gprofiler2": "0.2.2"
                 },
                 "GTF_TO_TABLE": {
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "PLOT_EXPLORATORY": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "SHINYNGS_APP": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -349,9 +352,11 @@
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_effect_classic_comparison_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_effect_classic_comparison_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_effect_classic_comparison_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gprofiler2/treatment_effect_classic_comparison_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_plus_genotype_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_plus_genotype_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_plus_genotype_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gprofiler2/treatment_plus_genotype_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/gprofiler2",
                 "tables/gprofiler2/rnaseq_deseq2_gprofiler2",
                 "tables/gprofiler2/rnaseq_deseq2_gprofiler2/full_model_with_interactions_SRP254919",
@@ -381,7 +386,7 @@
                 "interaction_genotype_treatment_SRP254919.deseq2.sizefactors.tsv:md5,727aa118b484c9956c9abac80f09cafe",
                 "treatment_effect_classic_comparison_SRP254919.deseq2.sizefactors.tsv:md5,727aa118b484c9956c9abac80f09cafe",
                 "treatment_plus_genotype_SRP254919.deseq2.sizefactors.tsv:md5,727aa118b484c9956c9abac80f09cafe",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
                 "SRP254919.anno.tsv:md5,c1d7f21e64bd00f845ec6545c123a1fb",
                 "full_model_with_interactions_SRP254919.deseq2.results.tsv:md5,07db7921340ccfbb83acb5fc0ac977c1",
                 "full_model_with_interactions_SRP254919.deseq2.results_filtered.tsv:md5,24b3287c1e1162d047ced9dda147d54f",
@@ -392,9 +397,11 @@
                 "treatment_effect_classic_comparison_SRP254919.deseq2.results.tsv:md5,1af3f9dadd2d953d68f0faf656bf503f",
                 "treatment_effect_classic_comparison_SRP254919.deseq2.results_filtered.tsv:md5,65e7a9d354eb71db7f13576cc2d5d7e7",
                 "treatment_effect_classic_comparison_SRP254919_deseq2.annotated.tsv:md5,433cdd2cac914f10c19047525fc6656d",
+                "treatment_effect_classic_comparison_SRP254919_deseq2.annotated_filtered.tsv:md5,7a03d456f76b323bad92d589e9334a07",
                 "treatment_plus_genotype_SRP254919.deseq2.results.tsv:md5,4c32b2791926f9cbd2e08683bed040d2",
                 "treatment_plus_genotype_SRP254919.deseq2.results_filtered.tsv:md5,5189b21444cefece53eb8bc420e094b4",
                 "treatment_plus_genotype_SRP254919_deseq2.annotated.tsv:md5,1f080332721ee81a6c143be83f97a80a",
+                "treatment_plus_genotype_SRP254919_deseq2.annotated_filtered.tsv:md5,9c46ce1e2267a51cb3bbc78ed9389796",
                 "full_model_with_interactions_SRP254919.gprofiler2.all_enriched_pathways.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "interaction_genotype_treatment_SRP254919.gprofiler2.all_enriched_pathways.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "treatment_effect_classic_comparison_SRP254919.gprofiler2.CORUM.sub_enriched_pathways.tsv:md5,d7dca3803318350b7d3328dc14e8846b",
@@ -412,15 +419,15 @@
                 "all.rlog.tsv:md5,bce2521996537372c72f4083f66c5d3b"
             ]
         ],
-        "timestamp": "2026-05-22T01:05:19.798422508",
+        "timestamp": "2026-12-17T12:53:11.073887463",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
         }
     },
-    "Test - Numeric sample IDs - rnaseq_deseq2_gprofiler2": {
+    "Test profile - rnaseq_deseq2_gprofiler2 - with formula - apeglm": {
         "content": [
-            19,
+            10,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -433,36 +440,136 @@
                     "r-base": "4.2.1"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GPROFILER2_GOST\"": {
                     "r-base": "4.3.3",
                     "r-ggplot2": "3.4.3",
-                    "r-gprofiler2": "0.2.2",
-                    "gprofiler-data": "e114_eg62_p19_27110d83"
+                    "r-gprofiler2": "0.2.2"
                 },
                 "GTF_TO_TABLE": {
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "2.4.0"
-                },
-                "PLOT_EXPLORATORY": {
-                    "shinyngs": "2.4.0"
-                },
-                "SHINYNGS_APP": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
+                },
+                "Workflow": {
+                    "nf-core/differentialabundance": "v2.0.0"
+                }
+            },
+            [
+                "other",
+                "other/deseq2",
+                "other/deseq2/rnaseq_deseq2_gprofiler2",
+                "other/deseq2/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919.R_sessionInfo.log",
+                "other/deseq2/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919.dds.rld.rds",
+                "other/deseq2/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919.deseq2.sizefactors.tsv",
+                "other/gprofiler2",
+                "other/gprofiler2/rnaseq_deseq2_gprofiler2",
+                "other/gprofiler2/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919",
+                "other/gprofiler2/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919/R_sessionInfo.log",
+                "pipeline_info",
+                "pipeline_info/collated_versions.yml",
+                "pipeline_info/nf_core_differentialabundance_software_versions.yml",
+                "plots",
+                "plots/differential",
+                "plots/differential/rnaseq_deseq2_gprofiler2",
+                "plots/differential/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919",
+                "plots/differential/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919/png",
+                "plots/differential/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919/png/volcano.png",
+                "plots/qc",
+                "plots/qc/rnaseq_deseq2_gprofiler2",
+                "plots/qc/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919.deseq2.dispersion.png",
+                "tables",
+                "tables/annotation",
+                "tables/annotation/rnaseq_deseq2_gprofiler2",
+                "tables/annotation/rnaseq_deseq2_gprofiler2/SRP254919.anno.tsv",
+                "tables/differential",
+                "tables/differential/rnaseq_deseq2_gprofiler2",
+                "tables/differential/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919.deseq2.results.tsv",
+                "tables/differential/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919.deseq2.results_filtered.tsv",
+                "tables/differential/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919_deseq2.annotated.tsv",
+                "tables/gprofiler2",
+                "tables/gprofiler2/rnaseq_deseq2_gprofiler2",
+                "tables/gprofiler2/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919",
+                "tables/gprofiler2/rnaseq_deseq2_gprofiler2/interaction_genotype_treatment_apeglm_SRP254919/interaction_genotype_treatment_apeglm_SRP254919.gprofiler2.all_enriched_pathways.tsv",
+                "tables/processed_abundance",
+                "tables/processed_abundance/rnaseq_deseq2_gprofiler2",
+                "tables/processed_abundance/rnaseq_deseq2_gprofiler2/all.normalised_counts.tsv",
+                "tables/processed_abundance/rnaseq_deseq2_gprofiler2/all.rlog.tsv"
+            ],
+            [
+                "interaction_genotype_treatment_apeglm_SRP254919.deseq2.sizefactors.tsv:md5,727aa118b484c9956c9abac80f09cafe",
+                "SRP254919.anno.tsv:md5,c1d7f21e64bd00f845ec6545c123a1fb",
+                "interaction_genotype_treatment_apeglm_SRP254919.deseq2.results.tsv:md5,8228f39ea08004a2d5e938b67a01e500",
+                "interaction_genotype_treatment_apeglm_SRP254919.deseq2.results_filtered.tsv:md5,fb11e416e76395d0dac9eb6276674208",
+                "interaction_genotype_treatment_apeglm_SRP254919_deseq2.annotated.tsv:md5,adabee9252bce87cfed4de5c6953d2e2",
+                "interaction_genotype_treatment_apeglm_SRP254919.gprofiler2.all_enriched_pathways.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "all.normalised_counts.tsv:md5,c2d7cc11637ad01ea49fff4a744965c9",
+                "all.rlog.tsv:md5,bce2521996537372c72f4083f66c5d3b"
+            ]
+        ],
+        "timestamp": "2026-12-17T12:55:57.719029283",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Test - Numeric sample IDs - rnaseq_deseq2_gprofiler2": {
+        "content": [
+            21,
+            {
+                "CSVTK_JOIN": {
+                    "csvtk": "0.37.0"
+                },
+                "CUSTOM_FILTERDIFFERENTIALTABLE": {
+                    "pandas": "1.5.2",
+                    "python": "3.11.15"
+                },
+                "CUSTOM_MATRIXFILTER": {
+                    "r-base": "4.2.1"
+                },
+                "DESEQ2_DIFFERENTIAL": {
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
+                },
+                "DESEQ2_NORM": {
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
+                },
+                "GPROFILER2_GOST\"": {
+                    "r-base": "4.3.3",
+                    "r-ggplot2": "3.4.3",
+                    "r-gprofiler2": "0.2.2"
+                },
+                "GTF_TO_TABLE": {
+                    "atlas-gene-annotation-manipulation": "1.1.1"
+                },
+                "GUNZIP_GTF": {
+                    "gunzip": "1.13"
+                },
+                "PLOT_DIFFERENTIAL": {
+                    "shinyngs": "3.2.1"
+                },
+                "PLOT_EXPLORATORY": {
+                    "shinyngs": "3.2.1"
+                },
+                "SHINYNGS_APP": {
+                    "shinyngs": "3.2.1"
+                },
+                "VALIDATOR": {
+                    "shinyngs": "3.2.1"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -535,9 +642,11 @@
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6__SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/gprofiler2",
                 "tables/gprofiler2/rnaseq_deseq2_gprofiler2",
                 "tables/gprofiler2/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6__SRP254919",
@@ -553,14 +662,16 @@
             [
                 "treatment_mCherry_hND6__SRP254919.deseq2.sizefactors.tsv:md5,bada5bf68f21ee9c6bfdf5fc0c5cf0ad",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.sizefactors.tsv:md5,bada5bf68f21ee9c6bfdf5fc0c5cf0ad",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
                 "SRP254919.anno.tsv:md5,c1d7f21e64bd00f845ec6545c123a1fb",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results.tsv:md5,a6dde65d9e54e8e80e3abf3c14f72d34",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv:md5,fd803a83c641e843830057f3a43be27a",
                 "treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv:md5,14f8c3bcc5665147d494f54b4b2502c9",
+                "treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv:md5,02cf75db26d46fdab7a040791e2c8540",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv:md5,3c827ffb53fe7dab8f13f0ef89a3da06",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv:md5,c88d36f46f7d8a4dd8c169c249f50540",
                 "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv:md5,7925ca370d660117878fb5132a106f47",
+                "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv:md5,be2763e9e62723de632de9fca5ba0de8",
                 "treatment_mCherry_hND6__SRP254919.gprofiler2.all_enriched_pathways.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "treatment_mCherry_hND6_sample_number_SRP254919.gprofiler2.GO:CC.sub_enriched_pathways.tsv:md5,a7127a9491097019d3d6bb53cb00ec8e",
                 "treatment_mCherry_hND6_sample_number_SRP254919.gprofiler2.all_enriched_pathways.tsv:md5,bbc7e2382b65e595797b1fe3349fba6d",
@@ -568,7 +679,7 @@
                 "all.vst.tsv:md5,e47e97c11a3d8a980765dd2fd5d45c66"
             ]
         ],
-        "timestamp": "2026-05-22T01:10:38.726467704",
+        "timestamp": "2026-12-17T13:00:20.569037771",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -576,7 +687,7 @@
     },
     "Test - Numeric sample IDs - rnaseq_deseq2_gsea": {
         "content": [
-            25,
+            27,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -598,12 +709,12 @@
                     "mawk": "1.3.4"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GSEA_GSEA": {
                     "gsea": "4.3.2"
@@ -612,19 +723,19 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "PLOT_EXPLORATORY": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "SHINYNGS_APP": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -734,9 +845,11 @@
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/processed_abundance",
                 "tables/processed_abundance/rnaseq_deseq2_gsea",
                 "tables/processed_abundance/rnaseq_deseq2_gsea/all.normalised_counts.tsv",
@@ -757,19 +870,21 @@
                 "treatment_mCherry_hND6_sample_number_SRP254919.mh.all.v2022.1.Mm.symbols.gsea_report_for_hND6.tsv:md5,a758fe7e37b971e2a836f28a57d7c3fc",
                 "treatment_mCherry_hND6_sample_number_SRP254919.mh.all.v2022.1.Mm.symbols.gsea_report_for_mCherry.tsv:md5,ce8792382ae299749445767ff16aaecc",
                 "treatment_mCherry_hND6_sample_number_SRP254919.mh.all.v2022.1.Mm.symbols.ranked_gene_list_hND6_versus_mCherry.tsv:md5,d71f1db7288800d611fbd623d57c1765",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
                 "SRP254919.anno.tsv:md5,c1d7f21e64bd00f845ec6545c123a1fb",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results.tsv:md5,a6dde65d9e54e8e80e3abf3c14f72d34",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv:md5,fd803a83c641e843830057f3a43be27a",
                 "treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv:md5,14f8c3bcc5665147d494f54b4b2502c9",
+                "treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv:md5,02cf75db26d46fdab7a040791e2c8540",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv:md5,3c827ffb53fe7dab8f13f0ef89a3da06",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv:md5,c88d36f46f7d8a4dd8c169c249f50540",
                 "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv:md5,7925ca370d660117878fb5132a106f47",
+                "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv:md5,be2763e9e62723de632de9fca5ba0de8",
                 "all.normalised_counts.tsv:md5,bd24e1c4945ff8e40a72c5d3f446f258",
                 "all.vst.tsv:md5,e47e97c11a3d8a980765dd2fd5d45c66"
             ]
         ],
-        "timestamp": "2026-05-22T01:08:34.745265946",
+        "timestamp": "2026-12-17T12:58:08.655885387",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"
@@ -777,7 +892,7 @@
     },
     "Test profile - rnaseq_deseq2_gprofiler2": {
         "content": [
-            19,
+            21,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -790,36 +905,35 @@
                     "r-base": "4.2.1"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "GPROFILER2_GOST\"": {
                     "r-base": "4.3.3",
                     "r-ggplot2": "3.4.3",
-                    "r-gprofiler2": "0.2.2",
-                    "gprofiler-data": "e114_eg62_p19_27110d83"
+                    "r-gprofiler2": "0.2.2"
                 },
                 "GTF_TO_TABLE": {
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "PLOT_EXPLORATORY": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "SHINYNGS_APP": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "Workflow": {
                     "nf-core/differentialabundance": "v2.0.0"
@@ -892,9 +1006,11 @@
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6__SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/gprofiler2",
                 "tables/gprofiler2/rnaseq_deseq2_gprofiler2",
                 "tables/gprofiler2/rnaseq_deseq2_gprofiler2/treatment_mCherry_hND6__SRP254919",
@@ -910,14 +1026,16 @@
             [
                 "treatment_mCherry_hND6__SRP254919.deseq2.sizefactors.tsv:md5,0703c421c53b260f91568dfc0436c054",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.sizefactors.tsv:md5,0703c421c53b260f91568dfc0436c054",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
                 "SRP254919.anno.tsv:md5,c1d7f21e64bd00f845ec6545c123a1fb",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results.tsv:md5,a6dde65d9e54e8e80e3abf3c14f72d34",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv:md5,fd803a83c641e843830057f3a43be27a",
                 "treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv:md5,14f8c3bcc5665147d494f54b4b2502c9",
+                "treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv:md5,02cf75db26d46fdab7a040791e2c8540",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv:md5,3c827ffb53fe7dab8f13f0ef89a3da06",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv:md5,c88d36f46f7d8a4dd8c169c249f50540",
                 "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv:md5,7925ca370d660117878fb5132a106f47",
+                "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv:md5,be2763e9e62723de632de9fca5ba0de8",
                 "treatment_mCherry_hND6__SRP254919.gprofiler2.all_enriched_pathways.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "treatment_mCherry_hND6_sample_number_SRP254919.gprofiler2.GO:CC.sub_enriched_pathways.tsv:md5,a7127a9491097019d3d6bb53cb00ec8e",
                 "treatment_mCherry_hND6_sample_number_SRP254919.gprofiler2.all_enriched_pathways.tsv:md5,bbc7e2382b65e595797b1fe3349fba6d",
@@ -925,7 +1043,7 @@
                 "all.vst.tsv:md5,ae82509f76ed01ad0d041d1a62aef703"
             ]
         ],
-        "timestamp": "2026-05-21T21:18:35.565241802",
+        "timestamp": "2026-12-17T12:49:37.288126714",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"

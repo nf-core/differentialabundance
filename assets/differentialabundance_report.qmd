@@ -37,14 +37,8 @@ library(knitr)
 library(yaml)
 library(shinyngs)
 library(plotly)
-library(DT)
-library(dplyr)
-library(ggplot2)
-library(ComplexHeatmap)
-library(UpSetR)
 library(tidyverse)
 library(reactable)
-library(ggbeeswarm)
 
 knitr::opts_chunk$set(echo = TRUE)
 
@@ -88,7 +82,7 @@ round_dataframe_columns <- function(df, columns = NULL, digits = -1) {
 module_disabled <- function(name) {
     mods <- p$disable_report_modules
     if (is.null(mods) || identical(mods, "")) return(FALSE)
-    name %in% simpleSplit(mods)
+    name %in% simple_split(mods)
 }
 
 # Treat NULL / NA / empty string as "missing". Used by name_contrast for
@@ -123,6 +117,14 @@ captioned_table <- function(df,
                             columns    = NULL,
                             default_sorted = NULL,
                             ...) {
+    # Guard: drop columns with empty/NA names. GSEA report TSVs from the GSEA
+    # tool carry a trailing tab -> an unnamed trailing column. reactable/
+    # react-table throws "A column ID is required!" on an empty column id,
+    # which aborts HTMLWidgets.staticRender and blanks EVERY widget on the page.
+    if (is.data.frame(df) && !is.null(names(df))) {
+        keep <- !is.na(names(df)) & nzchar(names(df))
+        if (any(!keep)) df <- df[, keep, drop = FALSE]
+    }
     args <- list(
         df,
         striped    = TRUE,
@@ -153,135 +155,133 @@ captioned_table <- function(df,
     )
 }
 
-make_params_table <- function(name, pattern = NULL, remove_pattern = FALSE) {
-    sub <- params_table
-    if (!is.null(pattern))   sub <- sub[grep(pattern, sub$Parameter), ]
-    if (remove_pattern)      sub$Parameter <- sub(pattern, "", sub$Parameter)
-    print(captioned_table(sub, caption = paste("Parameters used for", name)))
+# ---- Section: parameter tables ---------------------------------------------
+
+# Read parameter default values from nextflow_schema.json
+load_param_schema <- function(path) {
+    empty <- data.frame(Parameter = character(), Default = character())
+    if (!file.exists(path)) return(empty)
+    schema <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+    props  <- unlist(map(schema[["$defs"]], "properties"), recursive = FALSE)
+    names(props) <- sub("^[^.]*\\.", "", names(props))
+    if (!length(props)) return(empty)
+
+    schema_default <- function(prop) {
+        # get default
+        default <- prop$default
+        if (is.null(default)) {
+            default <- detect(prop$anyOf, \(x) !is.null(x$default))$default
+        }
+        if (is.null(default)) return(NA_character_)
+        default <- unlist(default)
+        if (is.logical(default)) tolower(as.character(default)) else paste(default, collapse = ",")
+    }
+
+    data.frame(
+        Parameter = names(props),
+        Default   = map_chr(props, schema_default),
+        row.names = NULL
+    )
 }
 
+build_param_info <- function(params_table, schema_info) {
+    params_table |>
+        left_join(schema_info, by = "Parameter") |>
+        mutate(
+            Value  = if_else(Value %in% c("TRUE", "FALSE"), tolower(Value), Value),
+            Status = case_when(
+                is.na(Default) | grepl("${projectDir}", Default, fixed = TRUE) ~ "set",
+                tolower(Value) == tolower(Default)                             ~ "default",
+                TRUE                                                           ~ "changed"
+            )
+        ) |>
+        select(Parameter, Value, Default, Status)
+}
 
-# ---- Small plot helpers ----------------------------------------------------
+# create table
+params_reactable <- function(df, pattern = NULL, caption = NULL, searchable = FALSE) {
+    if (!is.null(pattern)) df <- df[grepl(pattern, df$Parameter), , drop = FALSE]
+    if (nrow(df) == 0) return(invisible())
+    df <- df[order(df$Status != "changed"), , drop = FALSE]
+    if (all(is.na(df$Default))) df$Default <- NULL
 
-plot_screeplot <- function(percentVarData) {
-    tick_step <- max(1, ceiling(nrow(percentVarData) / 10))
-    tick_vals <- seq(1, nrow(percentVarData), by = tick_step)
-    plotly::plot_ly(
-        percentVarData,
-        x = ~PCA, y = ~var_explained,
-        type = "scatter", mode = "lines+markers",
-        line = list(dash = "dash"),
-        hovertemplate = "PC %{x}<br>Variance explained %{y:.2f}%<extra></extra>"
-    ) |>
-        plotly::layout(
-            xaxis = list(title = "PC", tickmode = "array",
-                         tickvals = tick_vals,
-                         ticktext = paste0("PC", tick_vals)),
-            yaxis = list(title = "Percent variance explained")
-        )
+    wrap_anywhere <- list(overflowWrap = "anywhere")
+    columns <- list(
+        Parameter = reactable::colDef(minWidth = 200),
+        Value     = reactable::colDef(minWidth = 140, style = wrap_anywhere),
+        Default   = reactable::colDef(minWidth = 110, style = wrap_anywhere, na = ""),
+        Status    = reactable::colDef(show = FALSE)
+    )
+
+    print(captioned_table(
+        df,
+        caption    = caption,
+        sortable   = FALSE,
+        searchable = searchable,
+        columns    = columns[intersect(names(columns), colnames(df))],
+        compact    = TRUE,
+        rowStyle   = \(i) if (df$Status[i] == "changed") list(background = "rgba(36, 176, 100, 0.12)")
+    ))
 }
 
 
 # ---- Differential boxplots (top genes) -------------------------------------
 
 generate_boxplots <- function(combined, label_col) {
-    qval_pretty <- prettifyVariablename(p$differential_qval_column)
-    features_id_pretty <- prettifyVariablename(p$features_id_col)
+    qval_pretty        <- prettify_variable_name(p$differential_qval_column)
+    features_id_pretty <- prettify_variable_name(p$features_id_col)
 
     if (!is.null(p$features_name_col) &&
-        prettifyVariablename(p$features_name_col) %in% colnames(combined)) {
-        feature_label_pretty <- prettifyVariablename(p$features_name_col)
+        prettify_variable_name(p$features_name_col) %in% colnames(combined)) {
+        feature_label_pretty <- prettify_variable_name(p$features_name_col)
     } else {
-        feature_label_pretty <- prettifyVariablename(label_col)
+        feature_label_pretty <- prettify_variable_name(label_col)
         if (!feature_label_pretty %in% colnames(combined)) {
             feature_label_pretty <- features_id_pretty
         }
     }
 
     if (qval_pretty %in% colnames(combined)) {
-        ord <- order(combined[[qval_pretty]])
+        ord     <- order(combined[[qval_pretty]])
         top_ids <- as.character(head(combined[[features_id_pretty]][ord], 10))
     } else {
         top_ids <- as.character(head(combined[[features_id_pretty]], 10))
     }
 
+    # Per-gene facet labels and the significance annotation shinyngs renders
+    # above each facet, both keyed by feature id.
+    feature_labels <- set_names(as.character(combined[[feature_label_pretty]]),
+                                combined[[features_id_pretty]])
+    annotations <- if (qval_pretty %in% colnames(combined)) {
+        qvals <- set_names(combined[[qval_pretty]], combined[[features_id_pretty]])
+        set_names(paste0("Padj = ", signif(qvals, 3)), names(qvals))
+    } else {
+        NULL
+    }
+
+    cond_var <- if (length(unique(contrast_variables)) > 0) unique(contrast_variables)[1] else main_grouping_variable
+
     cat("\n::: {.panel-tabset .boxplot-container}\n\n")
-
     walk(rev(names(assay_data)), \(assay_type) {
-        cat(paste0("\n###### ", prettifyVariablename(assay_type), "\n\n"))
+        cat(paste0("\n###### ", prettify_variable_name(assay_type), "\n\n"))
 
-        expr_mat <- assay_data[[assay_type]]
+        expr_mat    <- assay_data[[assay_type]]
         top_present <- intersect(top_ids, rownames(expr_mat))
         if (length(top_present) == 0) {
             cat("*No top genes found in this assay matrix.*\n\n")
             return(invisible())
         }
 
-        obs_sub <- observations[colnames(expr_mat), , drop = FALSE]
-        plot_df <- as.data.frame(expr_mat[top_present, , drop = FALSE])
-        plot_df[[prettifyVariablename(p$features_type)]] <- rownames(plot_df)
-        features_pretty <- prettifyVariablename(p$features_type)
-
-        plot_df <- pivot_longer(
-            plot_df,
-            cols = -tidyselect::all_of(features_pretty),
-            names_to = "Sample",
-            values_to = "Expression"
-        )
-        plot_df <- arrange(plot_df, .data[[features_pretty]])
-
-        cond_var <- if (length(unique(contrast_variables)) > 0) unique(contrast_variables)[1] else main_grouping_variable
-        plot_df$Condition <- obs_sub[plot_df$Sample, cond_var]
-
-        feature_names <- combined[[feature_label_pretty]]
-        names(feature_names) <- combined[[features_id_pretty]]
-        plot_df$FeatureName <- unname(feature_names[plot_df[[features_pretty]]])
-
-        if (qval_pretty %in% colnames(combined)) {
-            pvals <- combined[[qval_pretty]]
-            names(pvals) <- combined[[features_id_pretty]]
-            plot_df$pval <- unname(pvals[plot_df[[features_pretty]]])
-        } else {
-            plot_df$pval <- NA_real_
-        }
-
-        pvals_grouped <- plot_df |>
-            group_by(FeatureName) |>
-            summarise(pval = first(pval), .groups = "drop")
-        y_pos <- plot_df |>
-            group_by(FeatureName) |>
-            summarise(y = max(Expression, na.rm = TRUE) * 1.03, .groups = "drop")
-        pvals_grouped <- left_join(pvals_grouped, y_pos, by = "FeatureName")
-
-        p_box <- ggplot(plot_df, aes(x = Condition, y = Expression)) +
-            geom_boxplot(outlier.shape = NA) +
-            ggbeeswarm::geom_quasirandom(
-                width = 0.2,
-                aes(color = Condition, text = paste0("Sample: ", Sample, "<br>"))
-            ) +
-            facet_wrap(~ FeatureName, scales = "free_y") +
-            scale_color_manual(values = groupColorScale) +
-            theme_light() +
-            theme(
-                axis.text.x = element_text(angle = 45, hjust = 1),
-                axis.title.x = element_text(margin = margin(t = 15)),
-                legend.position = "none",
-                strip.text = element_text(color = "black", size = 8),
-                strip.background = element_rect(linewidth = 0.1),
-                panel.spacing.y = unit(1.5, "lines"),
-                panel.spacing.x = unit(1.5, "lines"),
-                plot.margin = margin(t = 15, b = 20)
-            ) +
-            geom_text(
-                data = pvals_grouped,
-                aes(x = 1.6, y = y, label = paste0("Padj = ", signif(pval, 3))),
-                inherit.aes = FALSE,
-                size = 2, color = "grey37", fontface = "italic", na.rm = TRUE
-            )
-
-        p_box <- plotly::ggplotly(p_box, tooltip = c("x", "y", "color", "text")) |>
-            plotly::layout(height = 600)
-        print(htmltools::tagList(p_box))
+        print(htmltools::tagList(interactive_topgene_boxplots(
+            assay          = expr_mat,
+            groupby        = observations[colnames(expr_mat), cond_var],
+            genes          = top_present,
+            annotations    = annotations[top_present],
+            labels         = feature_labels[top_present],
+            palette_name   = p$exploratory_palette_name,
+            expressiontype = paste("count per", p$features_type),
+            should_transform = FALSE
+        )))
     })
     cat("\n:::\n\n")
 }
@@ -366,7 +366,7 @@ render_filtering_summary <- function() {
     summary_tbl <- tibble(
         Metric  = c("Total features", "Retained after filtering", "Removed by filtering"),
         Count   = c(total_features, retained, removed),
-        Percent = c(100, 100 * retained / total_features, 100 * removed / total_features)
+        Percent = round(c(100, 100 * retained / total_features, 100 * removed / total_features), 1)
     )
     print(captioned_table(summary_tbl, caption = "Filtering summary"))
     cat("\n")
@@ -400,112 +400,45 @@ render_pca_panels <- function() {
     percentVar_list <- list()
 
     for (assay_type in rev(names(assay_data))) {
-        pca_data   <- pca_datas[[assay_type]]
-        plotdata   <- pca_data$coords
-        percentVar <- pca_data$percentVar
-        plotdata$name <- rownames(plotdata)
-        labels <- paste0(colnames(plotdata), " (", sprintf("%.1f", percentVar), "%)")
+        pca_data    <- pca_datas[[assay_type]]
+        plotdata    <- pca_data$coords
+        percentVar  <- pca_data$percentVar
+        sample_ids  <- rownames(plotdata)
+        axis_labels <- paste0(colnames(plotdata), " (", sprintf("%.1f", percentVar), "%)")
 
-        cat(paste0("\n##### ", prettifyVariablename(assay_type), "\n"))
+        cat(paste0("\n##### ", prettify_variable_name(assay_type), "\n"))
 
-        plot_types <- if (ncol(pca_data$coords) >= 3) {
-            list("2" = "scatter", "3" = "scatter3d")
-        } else {
-            list("2" = "scatter")
-        }
+        # One per-sample colour vector per informative variable; shinyngs
+        # renders these as an in-plot dropdown to switch the colouring.
+        colorby_menu <- set_names(
+            map(informative_variables, \(iv) {
+                factor(observations[sample_ids, iv], levels = unique(observations[[iv]]))
+            }),
+            map_chr(informative_variables, prettify_variable_name)
+        )
 
-        for (d in names(plot_types)) {
-            fig <- plotly::plot_ly()
-            trace_indices <- list()
-            trace_counter <- 0L
-
-            for (iv in informative_variables) {
-                plotdata$colorby <- factor(
-                    observations[[iv]],
-                    levels = unique(observations[[iv]])
-                )
-                pcaColorScale <- makeColorScale(length(unique(plotdata$colorby)), palette = p$exploratory_palette_name)
-                lvls <- levels(plotdata$colorby)
-                start_idx <- trace_counter + 1L
-
-                for (j in seq_along(lvls)) {
-                    idx <- which(plotdata$colorby == lvls[j])
-                    trace_counter <- trace_counter + 1L
-                    common <- list(
-                        text       = plotdata$name[idx],
-                        name       = lvls[j],
-                        legendgroup = iv,
-                        showlegend  = (iv == informative_variables[1]),
-                        visible     = (iv == informative_variables[1])
-                    )
-                    fig <- if (d == "2") {
-                        do.call(plotly::add_markers, c(list(fig), common, list(
-                            x = pca_data$coords[, 1][idx],
-                            y = pca_data$coords[, 2][idx],
-                            hoverinfo = "text+x+y",
-                            marker = list(size = 8, color = pcaColorScale[j])
-                        )))
-                    } else {
-                        do.call(plotly::add_markers, c(list(fig), common, list(
-                            x = pca_data$coords[, 1][idx],
-                            y = pca_data$coords[, 2][idx],
-                            z = pca_data$coords[, 3][idx],
-                            type = "scatter3d",
-                            mode = "markers",
-                            hoverinfo = "text+x+y+z",
-                            marker = list(size = 3, color = pcaColorScale[j])
-                        )))
-                    }
-                }
-                trace_indices[[iv]] <- (start_idx):trace_counter
-            }
-
-            total_traces <- trace_counter
-            updatemenus <- list(list(
-                type = "dropdown", active = 0,
-                x = 1, xanchor = "right",
-                y = 1.1, yanchor = "top",
-                buttons = map(informative_variables, \(iv) {
-                    vis     <- rep(FALSE, total_traces); vis[trace_indices[[iv]]]     <- TRUE
-                    showleg <- rep(FALSE, total_traces); showleg[trace_indices[[iv]]] <- TRUE
-                    list(
-                        label = prettifyVariablename(iv),
-                        method = "update",
-                        args = list(
-                            list(visible = vis, showlegend = showleg),
-                            list(title = paste("Color by", prettifyVariablename(iv)))
-                        )
-                    )
-                })
-            ))
-
-            if (d == "2") {
-                fig <- fig |> plotly::layout(
-                    updatemenus = updatemenus,
-                    margin = list(t = 100),
-                    xaxis = list(title = labels[1]),
-                    yaxis = list(title = labels[2]),
-                    title = paste("Color by", prettifyVariablename(informative_variables[1])),
-                    legend = list(title = list(text = prettifyVariablename(informative_variables[1])))
+        dims <- if (ncol(plotdata) >= 3) c("2", "3") else "2"
+        for (d in dims) {
+            fig <- if (d == "2") {
+                interactive_scatterplot(
+                    x = plotdata[, 1], y = plotdata[, 2],
+                    colorby_menu = colorby_menu, labels = sample_ids,
+                    xlab = axis_labels[1], ylab = axis_labels[2],
+                    palette_name = p$exploratory_palette_name
                 )
             } else {
-                fig <- fig |> plotly::layout(
-                    updatemenus = updatemenus,
-                    margin = list(t = 100),
-                    scene = list(
-                        xaxis = list(title = labels[1]),
-                        yaxis = list(title = labels[2]),
-                        zaxis = list(title = labels[3])
-                    ),
-                    title = paste("Color by", prettifyVariablename(informative_variables[1]))
+                interactive_scatterplot(
+                    x = plotdata[, 1], y = plotdata[, 2], z = plotdata[, 3],
+                    plot_type = "scatter3d",
+                    colorby_menu = colorby_menu, labels = sample_ids,
+                    xlab = axis_labels[1], ylab = axis_labels[2], zlab = axis_labels[3],
+                    palette_name = p$exploratory_palette_name
                 )
             }
             print(htmltools::tagList(fig))
         }
 
-        if (!assay_type %in% names(percentVar_list)) {
-            percentVar_list[[assay_type]] <- percentVar
-        }
+        percentVar_list[[assay_type]] <- percentVar
     }
     cat(":::")
     invisible(percentVar_list)
@@ -516,25 +449,12 @@ render_scree_panels <- function(percentVar_list) {
     cat("::: {.panel-tabset}")
     cat("\nThe following scree plot visualizes what percentage of total variation in the data can be explained by each of the principal components computed.\n")
     iwalk(percentVar_list, \(percentVar, assay_type) {
-        percentVarData <- data.frame(var_explained = percentVar)
-        percentVarData$PCA <- as.numeric(rownames(percentVarData))
-        cat(paste0("\n##### ", prettifyVariablename(assay_type), "\n"))
-        print(htmltools::tagList(plot_screeplot(percentVarData)))
+        cat(paste0("\n##### ", prettify_variable_name(assay_type), "\n"))
+        print(htmltools::tagList(interactive_screeplot(percentVar)))
         cat("\n")
     })
     cat(":::")
 }
-
-# d3heatmap chokes on a single-row matrix; duplicate to work around it.
-pca_meta_heatmap_matrix <- function() {
-    if (nrow(pca_vs_meta) == 1) rbind(pca_vs_meta, pca_vs_meta) else pca_vs_meta
-}
-
-# The d3heatmap call is intentionally NOT wrapped in a render-* function:
-# emitting it as a top-level chunk expression lets `knit_print.htmlwidget`
-# dispatch with the widget's natural sizing policy. Calling it from inside
-# a function and forwarding via `tagList |> print` works but applies a
-# fixed-pixel sizing that squishes the heatmap vertically.
 
 render_pca_meta_annotations <- function() {
     walk(rownames(pca_vs_meta), \(variable) {
@@ -556,67 +476,40 @@ render_clustering_heatmaps <- function() {
         if (p$exploratory_n_features == -1) nrow(mat) else p$exploratory_n_features
     }
 
-    annotation_colour <- function(iv) {
-        if (length(unique(observations[[iv]])) > 10) return(NULL)
-        if (is.numeric(observations[[iv]])) {
-            circlize::colorRamp2(
-                c(min(observations[[iv]], na.rm = TRUE), max(observations[[iv]], na.rm = TRUE)),
-                c("blue", "red")
-            )
-        } else {
-            vals <- unique(na.omit(as.character(observations[[iv]])))
-            cscale <- makeColorScale(length(vals), palette = p$exploratory_palette_name)
-            cscale <- rep(cscale, length.out = length(vals))
-            set_names(cscale, sort(vals))
+    # Row labels are hidden on the heatmap but feed the cell mouseover, so
+    # render them as "gene name (gene id)" where a name is available, giving
+    # both identifiers on hover.
+    hover_label <- function(ids) ids
+    if (features_provided && !is.null(p$features_name_col) && p$features_name_col %in% colnames(features)) {
+        id_vals    <- if (p$features_id_col %in% colnames(features)) features[[p$features_id_col]] else rownames(features)
+        name_by_id <- set_names(as.character(features[[p$features_name_col]]), id_vals)
+        hover_label <- function(ids) {
+            nm <- name_by_id[ids]
+            ifelse(is.na(nm) | nm == "" | nm == ids, ids, paste0(nm, " (", ids, ")"))
         }
     }
 
     cat("::: {.panel-tabset}")
     walk(rev(names(assay_data)), \(assay_type) {
-        cat(paste0("\n##### ", prettifyVariablename(assay_type), "\n"))
+        cat(paste0("\n##### ", prettify_variable_name(assay_type), "\n"))
 
-        variable_genes <- selectVariableGenes(
-            matrix = assay_data[[assay_type]],
-            ntop   = ntop_for(assay_data[[assay_type]])
-        )
+        mat            <- assay_data[[assay_type]]
+        variable_genes <- select_variable_genes(matrix = mat, ntop = ntop_for(mat))
+        heat_mat       <- mat[variable_genes, ]
 
-        ann_colors <- compact(map(set_names(informative_variables), annotation_colour))
-
-        ha <- ComplexHeatmap::HeatmapAnnotation(
-            df = observations[, informative_variables, drop = FALSE],
-            annotation_name_side = "left",
-            col = ann_colors
-        )
-
-        heat_mat <- assay_data[[assay_type]][variable_genes, ]
-        ph <- ComplexHeatmap::Heatmap(
-            heat_mat,
-            name = "Expression",
-            top_annotation = ha,
-            show_row_names = FALSE,
-            show_column_names = length(colnames(heat_mat)) < 20,
-            clustering_method_columns   = p$exploratory_clustering_method,
-            cluster_rows                = FALSE,
-            clustering_distance_columns = p$exploratory_cor_method,
-            column_dend_height          = grid::unit(35, "mm"),
-            column_title = paste0(
-                p$observations_type, " clustering heatmap\n(",
-                p$exploratory_clustering_method, " clustering, ",
-                p$exploratory_cor_method, " correlation)"
-            ),
-            column_names_gp = grid::gpar(fontsize = 8),
-            column_names_rot = 45,
-            col = circlize::colorRamp2(
-                c(min(heat_mat), 0, max(heat_mat)),
-                c("blue", "white", "red")
-            ),
-            heatmap_legend_param = list(direction = "horizontal", title_position = "lefttop")
-        )
-
-        ComplexHeatmap::draw(ph,
-                             heatmap_legend_side = "bottom",
-                             annotation_legend_side = "right",
-                             legend_grouping = "original")
+        print(htmltools::tagList(interactive_heatmap(
+            plotmatrix        = heat_mat,
+            displaymatrix     = heat_mat,
+            sample_annotation = observations[colnames(heat_mat), informative_variables, drop = FALSE],
+            cluster_rows      = FALSE,
+            cluster_cols      = TRUE,
+            row_labels        = hover_label(rownames(heat_mat)),
+            show_row_labels   = FALSE,
+            scale             = "none",
+            grid_gap          = 0,
+            cor_method        = p$exploratory_cor_method,
+            cluster_method    = p$exploratory_clustering_method
+        )))
         cat("\n\n")
     })
     cat(":::")
@@ -638,19 +531,19 @@ render_outlier_detection <- function() {
 
     walk(informative_variables[iv_min_group_sizes > 2], \(iv) {
         cat(paste("\n####", iv, "\n"))
-        plotdata <- madScore(
+        plotdata <- mad_score(
             matrix = assay_data[[p$exploratory_final_assay]],
             sample_sheet = observations,
             groupby = iv
         )
         if (is.null(plotdata)) return(NULL)
 
-        print(htmltools::tagList(plotly_scatterplot(
+        print(htmltools::tagList(interactive_scatterplot(
             x = plotdata$group,
             y = plotdata$mad,
-            color = plotdata$outlier,
-            hline_thresholds = c("Outlier threshold" = p$exploratory_mad_threshold),
-            palette = makeColorScale(2, palette = p$differential_palette_name),
+            colorby = plotdata$outlier,
+            hline_thresholds = list("Outlier threshold" = p$exploratory_mad_threshold),
+            palette = make_color_scale(2, palette = p$differential_palette_name),
             legend_title = "Outlier status",
             labels = rownames(plotdata),
             show_labels = TRUE,
@@ -673,37 +566,36 @@ render_outlier_detection <- function() {
 # ---- Section: differential method description -----------------------------
 
 render_method_description <- function() {
-    cat(switch(
+    adjusted_with <- function(method) {
+        paste0(" was used for differential analysis. p-values were adjusted with the ",
+               method, " method to reduce the number of false positives. ")
+    }
+    method_text <- switch(
         p$differential_method,
-        "deseq2" = paste0(
-            "The `DESeq2 R` package was used for differential analysis. p-values were adjusted with the ",
-            p$deseq2_p_adjust_method, " method to reduce the number of false positives. ",
-            ucfirst(p$features_type),
-            "s were considered differential if, for the respective contrast, the adjusted p-value was equal to or lower than ",
-            p$deseq2_alpha, " and the absolute log2 fold change was equal to or higher than ",
-            p$deseq2_lfc_threshold, "."
-        ),
+        "deseq2" = paste0("The `DESeq2 R` package", adjusted_with(p$deseq2_p_adjust_method)),
         "limma" = paste0(
             "The `limma R` package",
             ifelse(isTRUE(p$limma_use_voom), " with `voom` transformation", ""),
-            " was used for differential analysis. p-values were adjusted with the ",
-            p$limma_adjust_method, " method to reduce the number of false positives. ",
-            ucfirst(p$features_type),
-            "s were considered differential if, for the respective contrast, the adjusted p-value was equal to or lower than ",
-            p$limma_p_value, " and the absolute log2 fold change was equal to or higher than ",
-            p$limma_lfc, "."
+            adjusted_with(p$limma_adjust_method)
         ),
         "dream" = paste0(
             "The `variancePartition` `dream` workflow",
             ifelse(isTRUE(p$dream_apply_voom), " with `voom` transformation", ""),
-            " was used for differential analysis. p-values were adjusted with the ",
-            p$dream_adjust_method, " method to reduce the number of false positives. ",
-            ucfirst(p$features_type),
-            "s were considered differential if, for the respective contrast, the adjusted p-value was equal to or lower than ",
-            p$dream_p_value, " and the absolute log2 fold change was equal to or higher than ",
-            p$dream_lfc, "."
+            adjusted_with(p$dream_adjust_method)
         ),
-        paste0("The `", p$differential_method, "` method was used for differential analysis.")
+        paste0("The `", p$differential_method, "` method was used for differential analysis. ")
+    )
+
+    # The thresholds quoted here are the ones the tables and plots below apply
+    # (differential_*), not the method's own options (e.g. deseq2_alpha).
+    cat(paste0(
+        method_text,
+        capitalize_first(p$features_type),
+        "s were considered differential if, for the respective contrast, the absolute log2 fold change was equal to or higher than ",
+        signif(log2(p$differential_min_fold_change), 3),
+        " and the p-value was equal to or lower than the threshold of the selected tab: ",
+        p$differential_max_qval, " for the adjusted p-value ('Adjusted' tabs) or ",
+        p$differential_max_pval, " for the unadjusted p-value ('Unadjusted' tabs)."
     ))
 }
 
@@ -744,8 +636,8 @@ render_upset_plots <- function() {
             sig <- de[
                 !is.na(de[[label_col]]) &
                 !is.na(de[[p_value_types[[pvt]]]]) &
-                abs(de[[p$differential_fc_column]]) > log2(p$differential_min_fold_change) &
-                de[[p_value_types[[pvt]]]] < p_value_thresholds[[pvt]],
+                abs(de[[p$differential_fc_column]]) >= log2(p$differential_min_fold_change) &
+                de[[p_value_types[[pvt]]]] <= p_value_thresholds[[pvt]],
             ]
             sig[[label_col]]
         }) |> set_names(names(differential_results))
@@ -753,10 +645,7 @@ render_upset_plots <- function() {
         # UpSet needs at least 2 contrasts to overlap, each with >= 2 features
         contrasts_with_overlap <- sum(map_int(de_genes, length) >= 2)
         if (contrasts_with_overlap > 1) {
-            suppressWarnings(suppressMessages({
-                p_up <- UpSetR::upset(UpSetR::fromList(de_genes))
-                print(p_up)
-            }))
+            print(htmltools::tagList(interactive_upset(de_genes)))
         }
         cat("\n\n")
     })
@@ -786,7 +675,7 @@ render_de_volcano <- function(full_de, pvt, pval_column, p_value_threshold, cont
     vline_thresholds <- list()
     vline_thresholds[[paste(p$differential_fc_column, "<=", log2(p$differential_min_fold_change))]] <- -log2(p$differential_min_fold_change)
     vline_thresholds[[paste(p$differential_fc_column, ">=", log2(p$differential_min_fold_change))]] <-  log2(p$differential_min_fold_change)
-    palette_volcano <- append(c("#999999"), makeColorScale(3, p$differential_palette_name))
+    palette_volcano <- append(c("#999999"), make_color_scale(3, p$differential_palette_name))
 
     hover_labels <- as.character(full_de[[label_col]])
     miss <- is.na(hover_labels) | hover_labels == ""
@@ -802,7 +691,7 @@ render_de_volcano <- function(full_de, pvt, pval_column, p_value_threshold, cont
 
     max_fc <- max(abs(full_de[[p$differential_fc_column]])) * 1.1
 
-    p_volc <- do.call(plotly_scatterplot, list(
+    p_volc <- interactive_scatterplot(
         x = full_de[[p$differential_fc_column]],
         y = -log10(full_de[[pval_column]]),
         colorby = full_de$differential_status,
@@ -812,18 +701,13 @@ render_de_volcano <- function(full_de, pvt, pval_column, p_value_threshold, cont
                      ">>           higher in", contrast_row$target),
         labels = hover_labels,
         vline_thresholds = vline_thresholds,
+        hline_thresholds = set_names(list(-log10(p_value_threshold)),
+                                     paste(pval_column, "=", p_value_threshold)),
+        xrange = c(-max_fc, max_fc),
         show_labels = FALSE,
         legend_title = "Differential status",
         palette = palette_volcano
-    )) |>
-        plotly::layout(xaxis = list(range = list(-max_fc, max_fc))) |>
-        plotly::add_segments(
-            x = -max_fc, xend = max_fc,
-            y = -log10(p_value_threshold), yend = -log10(p_value_threshold),
-            line = list(color = "black", width = 2, dash = "dot"),
-            showlegend = TRUE, inherit = FALSE,
-            name = paste(pval_column, "=", p_value_threshold)
-        )
+    )
 
     print(htmltools::tagList(p_volc))
 
@@ -845,11 +729,11 @@ build_de_combined <- function(full_de, mask) {
             .data[[p$differential_pval_column]]
         ) |>
         relocate(Direction) |>
-        rename_with(prettifyVariablename)
+        rename_with(prettify_variable_name)
 }
 
 render_de_table <- function(combined, contrast_description, diff_file) {
-    cols_to_format_pretty <- prettifyVariablename(c(
+    cols_to_format_pretty <- prettify_variable_name(c(
         p$differential_fc_column,
         p$differential_pval_column,
         p$differential_qval_column
@@ -888,7 +772,7 @@ render_de_table <- function(combined, contrast_description, diff_file) {
         columns = column_defs,
         default_sorted = set_names(
             list("asc"),
-            prettifyVariablename(p$differential_qval_column)
+            prettify_variable_name(p$differential_qval_column)
         ),
         showPageSizeOptions = TRUE,
         pageSizeOptions = c(10, 20, 50, 100)
@@ -901,31 +785,20 @@ render_biotype_plot <- function(combined) {
         return(invisible())
     }
 
-    bt <- as.data.frame(table(combined[["Gene biotype"]], combined[["Direction"]]))
-    colnames(bt) <- c("Gene biotype", "Direction", "count")
-    bt <- bt[bt$count > 0, , drop = FALSE]
-
-    biotype_plot <- ggplot(
-            bt,
-            aes(x = stats::reorder(`Gene biotype`, -count), y = count, fill = Direction)
-        ) +
-        geom_bar(stat = "identity", position = position_dodge()) +
-        labs(
-            title = "Differentially Expressed Genes by Gene Biotype and Direction",
-            x = "Gene Biotype",
-            y = "Number of Differentially Expressed Genes"
-        ) +
-        theme_minimal() +
-        theme(axis.text.x = element_text(angle = 45, hjust = 1))
-
-    print(htmltools::tagList(plotly::ggplotly(biotype_plot)))
+    print(htmltools::tagList(interactive_count_barplot(
+        annotation = combined,
+        category   = "Gene biotype",
+        fill       = "Direction",
+        ylab       = "Number of differentially expressed genes",
+        title      = "Differentially expressed genes by gene biotype and direction"
+    )))
     cat("\n")
 }
 
 render_de_details <- function(i) {
     if (i == 1 && length(warnings_list) > 0) walk(warnings_list, cat)
 
-    cat("\n#### ", contrast_descriptions[i], "\n")
+    cat("\n#### ", contrast_descriptions[i], " {.contrast-heading}\n")
     cat('::: {.panel-tabset style="width: 1000px; min-width: 1000px;"}\n\n')
 
     full_de <- differential_results[[i]]
@@ -1000,7 +873,7 @@ render_gsea_section <- function() {
     }
 
     cat("::: {.panel-tabset}\n")
-    walk(simpleSplit(p$gene_sets_files), \(gmt_file) {
+    walk(simple_split(p$gene_sets_files), \(gmt_file) {
         gmt_name <- basename(tools::file_path_sans_ext(gmt_file))
         cat("\n##### ", gmt_name, "\n")
         cat("::: {.panel-tabset}\n")
@@ -1080,9 +953,8 @@ render_gprofiler2_section <- function() {
 # document head. Widgets emitted later from inside helper functions go
 # through `cat(format(tagList(...)))`, which writes the widget HTML+JSON
 # but does not register deps - so the touch here is what makes them work.
-datatable(NULL)
+plotly::plot_ly()
 reactable(data.frame(x = 1))
-d3heatmap::d3heatmap(matrix(0, 2, 2))
 ```
 
 ```{r load-versions-and-meta}
@@ -1096,6 +968,13 @@ params_table <- data.frame(
     Value     = unlist(params),
     row.names = NULL
 )
+param_info <- build_param_info(
+    params_table,
+    load_param_schema(file.path(params$input_dir, "nextflow_schema.json"))
+)
+has_param_defaults <- any(param_info$Status != "set")
+
+params_docs_url <- "https://nf-co.re/differentialabundance/parameters"
 
 report_title <- paste0(
     "Differential ", p$features_type, " abundance report",
@@ -1145,9 +1024,9 @@ cat(paste0("
 
 ```{r contributors, results='asis', echo=F, eval=!is.null(p$report_contributors)}
 contributors <- gsub("\n", "<br>", p$report_contributors, fixed = TRUE)
-contributors <- map_chr(simpleSplit(contributors, ";"), \(s) {
-    splt <- simpleSplit(s, "<br>")
-    paste0("**", first(splt), "**<br>", paste(splt[-1], collapse = "<br>"))
+contributors <- map_chr(trimws(simple_split(contributors, ";")), \(s) {
+    splt <- simple_split(s, "<br>")
+    paste0("**", trimws(first(splt)), "**<br>", paste(splt[-1], collapse = "<br>"))
 })
 iwalk(contributors, \(contributor, r) {
     if (r %% 2 == 1) cat("<div class='div-row'>")
@@ -1171,7 +1050,7 @@ features_provided <- !is.null(params$features)
 if (features_provided) {
     features <- read_metadata(file.path(params$input_dir, params$features))
     if (!is.null(p$features_metadata_cols)) {
-        metadata_cols <- simpleSplit(p$features_metadata_cols)
+        metadata_cols <- simple_split(p$features_metadata_cols)
         if (!is.null(p$features_name_col) && !p$features_name_col %in% metadata_cols) {
             metadata_cols <- c(metadata_cols, p$features_name_col)
         }
@@ -1180,7 +1059,7 @@ if (features_provided) {
 }
 
 contrasts <- read_metadata(file.path(params$input_dir, params$contrasts_file))
-contrasts$blocking <- na.replace(contrasts$blocking, "")
+contrasts$blocking <- na_replace(contrasts$blocking, "")
 if (!"id" %in% colnames(contrasts)) {
     # pmap iterates per-row, preserving each cell's type (apply would coerce
     # the whole frame to a character matrix). Appended as the last column,
@@ -1191,14 +1070,14 @@ if (!"id" %in% colnames(contrasts)) {
 # Identify informative variables: those with more than one value but less than
 # N distinct values. Make sure contrast variables come first.
 contrast_variables <- contrasts$variable[!is.na(contrasts$variable) & contrasts$variable != "" & !is.null(contrasts$variable)]
-informative_variables <- unique(c(contrast_variables, chooseGroupingVariables(observations)))
+informative_variables <- unique(c(contrast_variables, choose_grouping_variables(observations)))
 # Drop variables that group observations the same way
 informative_variables <- informative_variables[!duplicated(map(
     set_names(informative_variables),
     \(x) as.numeric(factor(observations[[x]], levels = unique(observations[[x]])))
 ))]
 
-assay_names <- simpleSplit(p$exploratory_assay_names)
+assay_names <- simple_split(p$exploratory_assay_names)
 names(assay_names) <- assay_names
 assay_files <- map(assay_names, \(x) params[[paste0(x, "_matrix")]])
 assay_data  <- map(assay_files, \(x) {
@@ -1216,7 +1095,7 @@ assay_data <- cond_log2_transform_assays(assay_data, log2_assays, prettify_names
 rownames(observations) <- observations[[observations_name_col]]
 
 # Run PCA early so we know how variables relate to components
-pca_datas <- map(set_names(names(assay_data)), \(a) compilePCAData(assay_data[[a]]))
+pca_datas <- map(set_names(names(assay_data)), \(a) compile_pca_data(assay_data[[a]]))
 
 pca_vs_meta <- anova_pca_metadata(
     pca_datas[[p$exploratory_final_assay]]$coords,
@@ -1239,7 +1118,7 @@ main_grouping_variable <- if (p$exploratory_main_variable == "contrasts") {
 }
 
 informative_variables <- unique(c(main_grouping_variable, informative_variables))
-groupColorScale <- makeColorScale(
+groupColorScale <- make_color_scale(
     length(unique(observations[[main_grouping_variable]])),
     palette = p$exploratory_palette_name
 )
@@ -1261,17 +1140,25 @@ differential_names <- paste0(contrasts$id)
 results <- map(differential_files, \(diff_file) {
     if (!file.exists(diff_file)) stop(paste("Differential file", diff_file, "does not exist"))
 
+    # shinyngs >= 3.1 read_differential normalises fold changes to a linear
+    # scale, so declare the input scale explicitly (from the pipeline) and
+    # re-log below, since the report works in log2 space (volcano axis,
+    # fold-change thresholds).
     diff <- read_differential(
         diff_file,
         feature_id_column = p$differential_feature_id_column,
         fc_column         = p$differential_fc_column,
         pval_column       = p$differential_pval_column,
-        qval_column       = p$differential_qval_column
+        qval_column       = p$differential_qval_column,
+        fold_change_scale = if (p$differential_foldchanges_logged) "log2" else "linear"
     )
 
-    if (!p$differential_foldchanges_logged) {
-        diff[[p$differential_fc_column]] <- log2(diff[[p$differential_fc_column]])
-    }
+    # read_differential returns sign-preserving linear fold changes
+    # (sign(x) * 2^abs(x)); invert that to log2 for the volcano axis and
+    # fold-change thresholds. Plain log2() would turn every down-regulated
+    # (negative) value into NaN.
+    fc <- diff[[p$differential_fc_column]]
+    diff[[p$differential_fc_column]] <- ifelse(fc == 0, 0, sign(fc) * log2(abs(fc)))
 
     if (features_provided) {
         merged <- features |>
@@ -1326,10 +1213,10 @@ p_value_thresholds <- list(
 sig_differential <- map(set_names(names(p_value_types)), \(pvt) {
     map(seq_len(nrow(contrasts)), \(x) {
         de  <- differential_results[[x]]
-        sig <- de[, p_value_types[[pvt]]] < p_value_thresholds[[pvt]]
+        sig <- de[, p_value_types[[pvt]]] <= p_value_thresholds[[pvt]]
         list(
-            up   = de[which(de[, p$differential_fc_column] >  log2(p$differential_min_fold_change) & sig), ],
-            down = de[which(de[, p$differential_fc_column] < log2(1 / p$differential_min_fold_change) & sig), ]
+            up   = de[which(de[, p$differential_fc_column] >= log2(p$differential_min_fold_change) & sig), ],
+            down = de[which(de[, p$differential_fc_column] <= log2(1 / p$differential_min_fold_change) & sig), ]
         )
     }) |>
         set_names(contrast_descriptions)
@@ -1345,17 +1232,31 @@ differential_tables <- map(sig_differential, \(per_contrast) {
 
 # Abstract
 
-This report summarises differential `{r} p$features_type` analysis as performed by the nf-core/differentialabundance pipeline.
+```{r abstract, echo=FALSE, results='asis'}
+if (!is.null(p$report_description)) cat(p$report_description, "\n\n")
+cat("This report summarises differential ", p$features_type,
+    " analysis as performed by the nf-core/differentialabundance pipeline.\n", sep = "")
+```
 
 # Data
 
 ```{r data-header, echo=FALSE, results='asis'}
-cat(paste0("\n## ", ucfirst(p$observations_type), "s\n"))
+cat(paste0("\n## ", capitalize_first(p$observations_type), "s\n"))
 ```
 
 A summary of `{r} p$observations_type` metadata is below:
 
 ```{r observations-table, echo=FALSE, results='asis'}
+model_names <- trimws(c(
+    contrasts$variable,
+    unlist(strsplit(as.character(contrasts$blocking), ";")),
+    unlist(map(as.character(contrasts$formula), \(f) if (blank(f) || f == "null") NULL else all.vars(as.formula(f))))
+))
+model_names     <- make.names(model_names[!is.na(model_names) & nzchar(model_names) & model_names != "null"])
+model_variables <- colnames(observations)[make.names(colnames(observations)) %in% model_names]
+
+requested_columns <- simple_split(p$report_observation_columns %||% "")
+
 display_columns <- union(c(p$observations_id_col, unique(contrast_variables)), informative_variables)
 minimal_fetchngs_cols <- c("sample", "sample_title", "strandedness", "library_strategy", "scientific_name")
 
@@ -1369,15 +1270,31 @@ if (all(minimal_fetchngs_cols %in% colnames(observations))) {
     additional_useful_cols <- names(col_widths)[col_widths <= 20]
 }
 
-display_columns <- head(union(display_columns, additional_useful_cols), 5)
-display_columns <- unique(c(display_columns, informative_variables))
-observations_to_print <- observations[, unique(display_columns)]
-colnames(observations_to_print) <- prettifyVariablename(colnames(observations_to_print))
+display_columns <- unique(c(
+    p$observations_id_col,
+    model_variables,
+    requested_columns,
+    head(union(display_columns, additional_useful_cols), 5),
+    informative_variables
+))
+observations_to_print <- observations[, display_columns, drop = FALSE]
+colnames(observations_to_print) <- prettify_variable_name(colnames(observations_to_print))
 rownames(observations_to_print) <- NULL
 
-print(captioned_table(
-    observations_to_print,
-    caption = paste(ucfirst(p$observations_type), "metadata")
+print(htmltools::tagList(
+    htmltools::tags$button(
+        class   = "btn btn-outline-secondary btn-sm",
+        onclick = paste0("Reactable.downloadDataCSV('observations-table', '", params$meta$id, "_sample_metadata.csv')"),
+        "Download CSV"
+    ),
+    captioned_table(
+        observations_to_print,
+        caption    = paste(capitalize_first(p$observations_type), "metadata"),
+        page_size  = 25,
+        searchable = TRUE,
+        filterable = TRUE,
+        elementId  = "observations-table"
+    )
 ))
 ```
 
@@ -1391,7 +1308,7 @@ Comparisons were made between `{r} p$observations_type` groups defined using
 # to NA, so blank them both before rendering.
 contrasts_to_print <- contrasts |>
     mutate(across(where(is.character), \(x) replace_na(na_if(x, "null"), "")))
-colnames(contrasts_to_print) <- prettifyVariablename(colnames(contrasts_to_print))
+colnames(contrasts_to_print) <- prettify_variable_name(colnames(contrasts_to_print))
 
 captioned_table(
     contrasts_to_print,
@@ -1427,16 +1344,25 @@ The following plots show the abundance value distributions of input matrices. A 
 #### Box plots
 
 ```{r exploratory-boxplots, echo=FALSE, fig.height=8, eval=!module_disabled("boxplot")}
-boxplot <- ggplot_boxplot(
+# Name the outlier-point hover as "gene name (gene id)" where a name is available.
+boxplot_labels <- NULL
+if (features_provided && !is.null(p$features_name_col) && p$features_name_col %in% colnames(features)) {
+    id_vals <- if (p$features_id_col %in% colnames(features)) features[[p$features_id_col]] else rownames(features)
+    nm      <- as.character(features[[p$features_name_col]])
+    boxplot_labels <- set_names(
+        ifelse(is.na(nm) | nm == "" | nm == id_vals, id_vals, paste0(nm, " (", id_vals, ")")),
+        id_vals
+    )
+}
+interactive_boxplot(
     assay_data,
     experiment       = observations,
     colorby          = main_grouping_variable,
     expressiontype   = paste("count per", p$features_type),
     palette          = groupColorScale,
     whisker_distance = p$exploratory_whisker_distance,
-    base_size        = 8
+    labels           = boxplot_labels
 )
-boxplot
 ```
 
 Whiskers in the above boxplots show `{r} p$exploratory_whisker_distance` times the inter-quartile range.
@@ -1444,17 +1370,17 @@ Whiskers in the above boxplots show `{r} p$exploratory_whisker_distance` times t
 #### Density plots
 
 ```{r exploratory-density, echo=FALSE, fig.height=8, eval=!module_disabled("density")}
-plotly_densityplot(
+interactive_densityplot(
     assay_data,
     experiment     = observations,
     colorby        = observations_name_col,
     expressiontype = paste("count per", p$features_type),
-    makeColorScale(length(unique(observations[[p$observations_id_col]])), palette = "Set1")
+    make_color_scale(length(unique(observations[[p$observations_id_col]])), palette = "Set1")
 )
 ```
 
 ```{r relationships-header, echo=FALSE, results='asis'}
-cat(paste0("\n### ", ucfirst(p$observations_type), " relationships\n"))
+cat(paste0("\n### ", capitalize_first(p$observations_type), " relationships\n"))
 ```
 
 #### Principal components plots
@@ -1476,17 +1402,13 @@ For the variance stabilised matrix, an ANOVA test was used to determine associat
 The resulting p values are illustrated below.
 
 ```{r pca-meta, echo=FALSE, results='asis', eval=!module_disabled("pca")}
-plot_pca_meta <- pca_meta_heatmap_matrix()
-# d3heatmap inline (not wrapped in a helper) so knit_print.htmlwidget can
+# Emitted inline (not wrapped in a helper) so knit_print.htmlwidget can
 # dispatch with the widget's natural sizing policy.
-d3heatmap::d3heatmap(
-    -log10(plot_pca_meta),
-    Rowv = FALSE,
-    dendrogram = "none",
-    cellnote = plot_pca_meta,
-    cexCol = 0.8, cexRow = 0.8,
-    height = (100 + (15 * nrow(plot_pca_meta))),
-    colors = colorRampPalette(rev(RColorBrewer::brewer.pal(n = 7, name = "RdYlBu")))(100)
+final_pca <- pca_datas[[p$exploratory_final_assay]]
+interactive_pca_metadata_heatmap(
+    pca_coords         = final_pca$coords,
+    pcameta            = observations[rownames(final_pca$coords), informative_variables, drop = FALSE],
+    fraction_explained = final_pca$percentVar
 )
 render_pca_meta_annotations()
 ```
@@ -1540,77 +1462,68 @@ if (!is.null(p$functional_method)) {
 }
 ```
 
-# Methods
+# Parameters
+
+```{r parameters-intro, echo=FALSE, results='asis'}
+cat(
+    "Each tab lists the parameters of one analysis step; the first tab lists all of them.",
+    if (has_param_defaults) " Rows highlighted in green differ from the default in the pipeline schema; parameters without a schema default, or whose default is a path inside the pipeline (e.g. input files, `report_file`), are never highlighted." else "",
+    " The [parameter documentation](", params_docs_url, ") describes every parameter in detail.\n",
+    sep = ""
+)
+```
+
+::: {.panel-tabset}
+
+## All
+
+```{r all-params, echo=FALSE, results='asis'}
+params_reactable(
+    param_info,
+    caption    = "All parameters used for this report",
+    searchable = TRUE
+)
+```
 
 ```{r maxquant-import-params, echo=FALSE, results='asis', eval=p$study_type == 'maxquant'}
-cat(paste0("\n## Protein abundance import\n"))
-make_params_table("importing maxquant output", "proteus_", remove_pattern = TRUE)
+cat("\n## Protein abundance import\n\n")
+params_reactable(param_info, "^proteus_", caption = "Parameters used for importing MaxQuant output")
 ```
 
 ## Filtering
 
 ```{r filtering-params, echo=FALSE, results='asis'}
-make_params_table("feature-wise filtering", "filtering_", remove_pattern = TRUE)
-```
-
-```{r filtering-description, echo=FALSE, results='asis'}
-filtering_string <- paste0(
-    "Filtering was carried out by selecting ", p$features_type,
-    "s with an abundance of at least ", p$filtering_min_abundance
-)
-if (is.null(p$filtering_grouping_var)) {
-    if (is.null(p$filtering_min_proportion)) {
-        filtering_string <- paste0(filtering_string, " in at least ", p$filtering_min_samples, " ", p$observations_type, "s.")
-    } else {
-        filtering_string <- paste0(filtering_string, " in at least a proportion of ", p$filtering_min_proportion, " of ", p$observations_type, "s.")
-    }
-} else {
-    if (is.null(p$filtering_min_proportion)) {
-        filtering_string <- paste0(filtering_string, " in at least the number of ", p$observations_type,
-                                   's corresponding to the smallest group size defined by the grouping variable "',
-                                   p$filtering_grouping_var, '".')
-    } else {
-        filtering_string <- paste0(filtering_string, " in at least a proportion of ", p$filtering_min_proportion,
-                                   " of the number of ", p$observations_type,
-                                   's corresponding to the smallest group size defined by the grouping variable"',
-                                   p$filtering_grouping_var, '".')
-    }
-}
-cat(filtering_string)
+params_reactable(param_info, "^filtering_", caption = "Parameters used for feature-wise filtering")
 ```
 
 ## Exploratory analysis
 
 ```{r exploratory-params, echo=FALSE, results='asis'}
-make_params_table("exploratory analysis", "exploratory_", remove_pattern = TRUE)
+params_reactable(param_info, "^exploratory_", caption = "Parameters used for exploratory analysis")
 ```
 
 ## Differential analysis
 
 ```{r diff-params, echo=FALSE, results='asis'}
-if (p$differential_method == "deseq2") {
-    make_params_table("DESeq2", "deseq2_", remove_pattern = TRUE)
-}
-make_params_table("downstream differential analysis", "differential_", remove_pattern = TRUE)
+params_reactable(
+    param_info,
+    paste0("^(differential_|", p$differential_method, "_)"),
+    caption = paste0("Parameters used for differential analysis (", p$differential_method, ")")
+)
 ```
 
-```{r gene-set-params, echo=FALSE, results='asis'}
-if (!is.null(p$functional_method)) {
-    cat("\n### Gene set analysis\n")
-    cat("\n#### ", toupper(p$functional_method), "\n")
-    make_params_table(toupper(p$functional_method),
-                      paste0(p$functional_method, "_"),
-                      remove_pattern = TRUE)
-}
+```{r functional-params, echo=FALSE, results='asis', eval=!is.null(p$functional_method) && p$functional_method != "none"}
+cat("\n## Functional analysis\n\n")
+params_reactable(
+    param_info,
+    paste0("^(functional_method|gene_sets_files)$|^", p$functional_method, "_"),
+    caption = paste0("Parameters used for functional analysis (", p$functional_method, ")")
+)
 ```
+
+:::
 
 # Appendices
-
-## All parameters
-
-```{r all-params, echo=FALSE, results='asis'}
-captioned_table(params_table)
-```
 
 ## Software versions
 
@@ -1624,10 +1537,19 @@ versions_table <- data.frame(
 colnames(versions_table) <- c("Component", "Software", "Version")
 rownames(versions_table) <- NULL
 
-captioned_table(versions_table, caption = "Software versions")
+print(captioned_table(
+    versions_table,
+    caption = "Software versions",
+    compact = TRUE
+))
 ```
 
+## Citations
+
 ```{r citations, echo=FALSE, results='asis'}
+# Drop the file's title and push its headings below the TOC depth
 citations_md <- readLines(params$citations)
+citations_md <- citations_md[!grepl("^# ", citations_md)]
+citations_md <- sub("^## ", "##### ", citations_md)
 cat(citations_md, sep = "\n")
 ```

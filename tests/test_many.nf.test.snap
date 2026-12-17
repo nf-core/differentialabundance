@@ -1,15 +1,15 @@
 {
     "Test profile - many": {
         "content": [
-            83,
+            87,
             {
                 "AFFY_JUSTRMA_NORM": {
-                    "r-base": "4.3.1",
-                    "bioconductor-affy": "1.78.0"
+                    "bioconductor-affy": "1.78.0",
+                    "r-base": "4.3.1"
                 },
                 "AFFY_JUSTRMA_RAW": {
-                    "r-base": "4.3.1",
-                    "bioconductor-affy": "1.78.0"
+                    "bioconductor-affy": "1.78.0",
+                    "r-base": "4.3.1"
                 },
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -38,23 +38,22 @@
                     "scanpy": "1.11.0"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DREAM_NORM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "GPROFILER2_GOST\"": {
                     "r-base": "4.3.3",
                     "r-ggplot2": "3.4.3",
-                    "r-gprofiler2": "0.2.2",
-                    "gprofiler-data": "e114_eg62_p19_27110d83"
+                    "r-gprofiler2": "0.2.2"
                 },
                 "GSEA_GSEA": {
                     "gsea": "4.3.2"
@@ -63,34 +62,34 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "PLOT_EXPLORATORY": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "SHINYNGS_APP": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "UNTAR": {
-                    "untar": 1.34
+                    "untar": "1.34"
                 },
                 "VALIDATOR": {
-                    "shinyngs": "2.4.0"
+                    "shinyngs": "3.2.1"
                 },
                 "VARIANCEPARTITION_DREAM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "Workflow": {
@@ -316,13 +315,16 @@
                 "tables/differential/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790.limma.results.tsv",
                 "tables/differential/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790.limma.results_filtered.tsv",
                 "tables/differential/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790_limma.annotated.tsv",
+                "tables/differential/test_affy_limma_gprofiler2/phenotype_uninvolved_lesional_GSE50790_limma.annotated_filtered.tsv",
                 "tables/differential/test_rnaseq_deseq2_gsea",
                 "tables/differential/test_rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results.tsv",
                 "tables/differential/test_rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/test_rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv",
+                "tables/differential/test_rnaseq_deseq2_gsea/treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/test_rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv",
                 "tables/differential/test_rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv",
                 "tables/differential/test_rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv",
+                "tables/differential/test_rnaseq_deseq2_gsea/treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv",
                 "tables/differential/test_rnaseq_dream",
                 "tables/differential/test_rnaseq_dream/full_model_with_interactions_SRP254919.dream.results.tsv",
                 "tables/differential/test_rnaseq_dream/full_model_with_interactions_SRP254919.dream.results_filtered.tsv",
@@ -336,6 +338,7 @@
                 "tables/differential/test_rnaseq_dream/treatment_plus_genotype_SRP254919.dream.results.tsv",
                 "tables/differential/test_rnaseq_dream/treatment_plus_genotype_SRP254919.dream.results_filtered.tsv",
                 "tables/differential/test_rnaseq_dream/treatment_plus_genotype_SRP254919_dream.annotated.tsv",
+                "tables/differential/test_rnaseq_dream/treatment_plus_genotype_SRP254919_dream.annotated_filtered.tsv",
                 "tables/differential/test_rnaseq_limma_decoupler",
                 "tables/differential/test_rnaseq_limma_decoupler/treatment_mCherry_hND6__SRP254919.limma.results.tsv",
                 "tables/differential/test_rnaseq_limma_decoupler/treatment_mCherry_hND6__SRP254919.limma.results_filtered.tsv",
@@ -386,10 +389,10 @@
                 "treatment_mCherry_hND6_sample_number_SRP254919.mh.all.v2022.1.Mm.symbols.gsea_report_for_hND6.tsv:md5,a758fe7e37b971e2a836f28a57d7c3fc",
                 "treatment_mCherry_hND6_sample_number_SRP254919.mh.all.v2022.1.Mm.symbols.gsea_report_for_mCherry.tsv:md5,ce8792382ae299749445767ff16aaecc",
                 "treatment_mCherry_hND6_sample_number_SRP254919.mh.all.v2022.1.Mm.symbols.ranked_gene_list_hND6_versus_mCherry.tsv:md5,d71f1db7288800d611fbd623d57c1765",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
-                "app.R:md5,bedcfc45b6cdcc2b8fe3627987e2b17a",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
+                "app.R:md5,1e02e7b6d263199c3f45891b3126a3ca",
                 "hgu133plus2.annotation.tsv:md5,f2b82ef12b2a2e8e575de06766583d96",
                 "SRP254919.anno.tsv:md5,c1d7f21e64bd00f845ec6545c123a1fb",
                 "SRP254919.anno.tsv:md5,c1d7f21e64bd00f845ec6545c123a1fb",
@@ -405,12 +408,15 @@
                 "phenotype_uninvolved_lesional_GSE50790.limma.results.tsv:md5,368ffcbad173c5d38e49be95de17bb49",
                 "phenotype_uninvolved_lesional_GSE50790.limma.results_filtered.tsv:md5,dbddc58c402880d88cf98f0e669c236b",
                 "phenotype_uninvolved_lesional_GSE50790_limma.annotated.tsv:md5,e2e112efcccd7ec643a0b3a3442a66d5",
+                "phenotype_uninvolved_lesional_GSE50790_limma.annotated_filtered.tsv:md5,b6c5b1328f58a7987fb76464b8b8210c",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results.tsv:md5,a6dde65d9e54e8e80e3abf3c14f72d34",
                 "treatment_mCherry_hND6__SRP254919.deseq2.results_filtered.tsv:md5,fd803a83c641e843830057f3a43be27a",
                 "treatment_mCherry_hND6__SRP254919_deseq2.annotated.tsv:md5,14f8c3bcc5665147d494f54b4b2502c9",
+                "treatment_mCherry_hND6__SRP254919_deseq2.annotated_filtered.tsv:md5,02cf75db26d46fdab7a040791e2c8540",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results.tsv:md5,3c827ffb53fe7dab8f13f0ef89a3da06",
                 "treatment_mCherry_hND6_sample_number_SRP254919.deseq2.results_filtered.tsv:md5,c88d36f46f7d8a4dd8c169c249f50540",
                 "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated.tsv:md5,7925ca370d660117878fb5132a106f47",
+                "treatment_mCherry_hND6_sample_number_SRP254919_deseq2.annotated_filtered.tsv:md5,be2763e9e62723de632de9fca5ba0de8",
                 "full_model_with_interactions_SRP254919.dream.results.tsv:md5,d826e54c776bebebbb1edb82a2de6441",
                 "full_model_with_interactions_SRP254919.dream.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "full_model_with_interactions_SRP254919_dream.annotated.tsv:md5,cd10b5a219ba4f5c6650c8e8b0c89e12",
@@ -423,6 +429,7 @@
                 "treatment_plus_genotype_SRP254919.dream.results.tsv:md5,71b51c0e0e7411b5a9c777c3660c5dad",
                 "treatment_plus_genotype_SRP254919.dream.results_filtered.tsv:md5,fff9750e2f03fc4903313bbeffdb53ac",
                 "treatment_plus_genotype_SRP254919_dream.annotated.tsv:md5,7c5c03d44976521cdd0a99b463a70026",
+                "treatment_plus_genotype_SRP254919_dream.annotated_filtered.tsv:md5,dfaff39c187a730029c62c29971db5af",
                 "treatment_mCherry_hND6__SRP254919.limma.results.tsv:md5,e95e47efa3be318b154679e081a00fd3",
                 "treatment_mCherry_hND6__SRP254919.limma.results_filtered.tsv:md5,0bfc9215edc6aad064c3ce6abc81bfce",
                 "treatment_mCherry_hND6__SRP254919_limma.annotated.tsv:md5,a4a57ae4675ed79ee85f894942706a29",
@@ -446,10 +453,10 @@
                 "GSM1229348_Gudjohnsson_008_8470_PN.CEL.gz:md5,ec5129e035badf3b670178d53e24f0cc"
             ]
         ],
-        "timestamp": "2026-06-18T20:52:56.758167707",
+        "timestamp": "2026-12-17T12:50:16.564860914",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
+            "nextflow": "26.04.1"
         }
     }
 }
