@@ -19,6 +19,7 @@ include { prepareModuleOutput    } from '../subworkflows/local/utils_nfcore_diff
 include { GUNZIP as GUNZIP_GTF                              } from '../modules/nf-core/gunzip/main'
 include { UNTAR                                             } from '../modules/nf-core/untar/main.nf'
 include { SHINYNGS_APP                                      } from '../modules/nf-core/shinyngs/app/main'
+include { RELABEL_GSEA_PRERANKED                            } from '../modules/local/relabel_gsea_preranked/main'
 include { SHINYNGS_STATICEXPLORATORY as PLOT_EXPLORATORY    } from '../modules/nf-core/shinyngs/staticexploratory/main'
 include { SHINYNGS_STATICDIFFERENTIAL as PLOT_DIFFERENTIAL  } from '../modules/nf-core/shinyngs/staticdifferential/main'
 include { SHINYNGS_VALIDATEFOMCOMPONENTS as VALIDATOR       } from '../modules/nf-core/shinyngs/validatefomcomponents/main'
@@ -607,16 +608,13 @@ workflow DIFFERENTIALABUNDANCE {
                         // the remaining meta will contain the contrast info, if any
 
     // Use a multiMap to generate synched channels for functional enrichment analysis
-    // Preranked GSEA ranks features by this column of the differential results
     ch_functional_input = prepareModuleInput(ch_functional_input, 'functional')
-        .map{ items ->
-            def meta = items[0]
-            def meta_ranked = meta.params.functional_method == 'gsea_preranked'
-                ? meta + [ rank_column: meta.params.gsea_rank_column ?: meta.params.differential_fc_column ]
-                : meta
-            [ meta_ranked ] + items.tail()
-        }
-        .multiMap{ meta, input, gene_sets, background, contrasts, variable, reference, target, formula, comparison, samplesheet, features ->
+        .multiMap{ meta_in, input, gene_sets, background, contrasts, variable, reference, target, formula, comparison, samplesheet, features ->
+            // Preranked GSEA ranks features by this column of the differential results. The key must be in
+            // the meta of all four channels, since the subworkflow joins them on it.
+            def meta = (meta_in.params.functional_method == 'gsea_preranked')
+                ? meta_in + [ rank_column: meta_in.params.gsea_rank_column ?: meta_in.params.differential_fc_column ]
+                : meta_in
             input: [meta, input, gene_sets, background, meta.params.functional_method]
             contrasts: [meta, contrasts, variable, reference, target, formula, comparison]
             samplesheet: [meta, samplesheet]
@@ -795,8 +793,23 @@ workflow DIFFERENTIALABUNDANCE {
 
     // GSEA report tables grouped per paramset, so enrichment can be baked into
     // the shinyngs app object (shinyngs >= 3.1 --enrichment_* options).
-    ch_gsea_reports = prepareModuleOutput(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.gsea_report_tsv, ch_paramsets, ['functional_method'], true)
-        .map { key, _meta, ref_tsv, target_tsv -> [key, [ref_tsv, target_tsv]] }
+    // The app locates each table by the contrast's level names, whereas preranked tables are
+    // named by score sign (na_neg, na_pos), so those are relabelled first.
+    ch_gsea_report_pairs = DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.gsea_report_tsv
+        .branch { meta, _neg, _pos ->
+            preranked: meta.functional_method == 'gsea_preranked'
+            gsea: true
+        }
+
+    // Contrasts defined by a formula have no reference/target levels to name the files with
+    RELABEL_GSEA_PRERANKED(ch_gsea_report_pairs.preranked.filter { meta, _neg, _pos -> meta.reference && meta.target })
+
+    ch_gsea_reports = prepareModuleOutput(
+            ch_gsea_report_pairs.gsea
+                .map { meta, ref_tsv, target_tsv -> [meta, [ref_tsv, target_tsv]] }
+                .mix(RELABEL_GSEA_PRERANKED.out.reports),
+            ch_paramsets, ['functional_method', 'rank_column'], true)
+        .map { key, _meta, tsvs -> [key, tsvs] }
         .groupTuple()
         .map { key, report_lists -> [key, report_lists.flatten()] }   // [ key, [ gsea report tsvs ] ]
 

@@ -1,0 +1,64 @@
+{
+    "report names carry the contrast levels - stub": {
+        "content": [
+            {
+                "reports": [
+                    [
+                        {
+                            "id": "contrast_1",
+                            "reference": "mCherry",
+                            "target": "hND6"
+                        },
+                        [
+                            "contrast_1.sets.gsea_report_for_hND6.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "contrast_1.sets.gsea_report_for_mCherry.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "versions_coreutils": [
+                    [
+                        "RELABEL_GSEA_PRERANKED",
+                        "coreutils",
+                        "9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-17T22:30:43.385984955",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.1"
+        }
+    },
+    "report names carry the contrast levels": {
+        "content": [
+            {
+                "reports": [
+                    [
+                        {
+                            "id": "contrast_1",
+                            "reference": "mCherry",
+                            "target": "hND6"
+                        },
+                        [
+                            "contrast_1.sets.gsea_report_for_hND6.tsv:md5,d3645478d88547ef5df98c244628677b",
+                            "contrast_1.sets.gsea_report_for_mCherry.tsv:md5,ba8d491af1110161c5a7130ce51dd71e"
+                        ]
+                    ]
+                ],
+                "versions_coreutils": [
+                    [
+                        "RELABEL_GSEA_PRERANKED",
+                        "coreutils",
+                        "9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-17T22:18:22.232963005",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.1"
+        }
+    }
+}

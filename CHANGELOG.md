@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- [[#784](https://github.com/nf-core/differentialabundance/pull/784)] - Add `--functional_method gsea_preranked`, which runs GSEA in preranked mode on the unfiltered differential results, ranked by `--gsea_rank_column` (default: the fold change column). Results are reported, published and embedded in the Shiny app. ([@pinin4fjords](https://github.com/pinin4fjords)).
 - [[#778](https://github.com/nf-core/differentialabundance/pull/778)] - Fix the differential analysis description in the report, which quoted method options (e.g. `deseq2_alpha`, `limma_p_value`) instead of the `differential_*` thresholds actually applied, and make the summary counts and UpSet plots use the same inclusive thresholds as the per-contrast sections. ([@apeltzer](https://github.com/apeltzer)).
 - [[#781](https://github.com/nf-core/differentialabundance/pull/781)] - Show `report_description` in the abstract of the HTML report. ([@janaHoffmann1](https://github.com/janaHoffmann1)).
 - [[#779](https://github.com/nf-core/differentialabundance/pull/779)] - Add feature annotation columns (e.g. `gene_name`) to the filtered differential results and publish as `[contrast]_[method].annotated_filtered.tsv`. ([@janaHoffmann1](https://github.com/janaHoffmann1)).

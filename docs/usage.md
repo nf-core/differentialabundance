@@ -590,7 +590,7 @@ There is also a [Shiny server application](https://posit.co/download/shiny-serve
 
 ## Gene set enrichment analysis
 
-Currently, three tools can be used to do gene set enrichment analysis.
+Four tools can be used to do gene set enrichment analysis: GSEA (including a preranked mode), gProfiler2, Decoupler and grea.
 
 ### GSEA
 
@@ -611,6 +611,8 @@ Currently, three tools can be used to do gene set enrichment analysis.
 ```
 
 Features are ranked by the fold change column of the differential method; use `--gsea_rank_column` to rank by another numeric column of the differential results (for example a moderated test statistic). Positive scores are reported as the target level of the contrast and negative scores as the reference level.
+
+The ranking column must be numeric, present in the unfiltered differential results, and signed so that positive values favour the target level. Parameters that only apply to phenotype permutation (`gsea_permute`, `gsea_metric`, `gsea_sort`, `gsea_order`, `gsea_rnd_type`, `gsea_median`, `gsea_num`, `gsea_save_rnd_lists`) are ignored. Preranked results are reported, published and embedded in the Shiny app like GSEA results. Contrasts defined only by a formula, with no reference and target levels, are analysed but their results are not embedded in the Shiny app.
 
 ### gProfiler2
 

@@ -944,7 +944,7 @@
                 "gsea_rank_column": {
                     "type": "string",
                     "description": "Column of the differential results used to rank features for `--functional_method gsea_preranked`",
-                    "help_text": "Defaults to the fold change column of the differential method. Any numeric column of the unfiltered differential results can be used, e.g. a moderated test statistic.",
+                    "help_text": "Defaults to the fold change column of the differential method. Any numeric column of the unfiltered differential results can be used, e.g. a moderated test statistic. The column must be signed so that positive values favour the target level.",
                     "fa_icon": "fas fa-sort-amount-down"
                 },
                 "gsea_nperm": {
