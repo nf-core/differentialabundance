@@ -18,7 +18,7 @@
 include { DIFFERENTIALABUNDANCE   } from './workflows/differentialabundance'
 include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_differentialabundance_pipeline'
 include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_differentialabundance_pipeline'
-include { getGenomeAttribute      } from './subworkflows/local/utils_nfcore_differentialabundance_pipeline'
+include { getGenomeAttribute      } from 'plugin/nf-core-utils'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

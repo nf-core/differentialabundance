@@ -4,12 +4,12 @@
             87,
             {
                 "AFFY_JUSTRMA_NORM": {
-                    "r-base": "4.3.1",
-                    "bioconductor-affy": "1.78.0"
+                    "bioconductor-affy": "1.78.0",
+                    "r-base": "4.3.1"
                 },
                 "AFFY_JUSTRMA_RAW": {
-                    "r-base": "4.3.1",
-                    "bioconductor-affy": "1.78.0"
+                    "bioconductor-affy": "1.78.0",
+                    "r-base": "4.3.1"
                 },
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -38,16 +38,16 @@
                     "scanpy": "1.11.0"
                 },
                 "DESEQ2_DIFFERENTIAL": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DESEQ2_NORM": {
-                    "r-base": "4.1.3",
-                    "bioconductor-deseq2": "1.34.0"
+                    "bioconductor-deseq2": "1.34.0",
+                    "r-base": "4.1.3"
                 },
                 "DREAM_NORM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "GPROFILER2_GOST\"": {
@@ -62,15 +62,15 @@
                     "atlas-gene-annotation-manipulation": "1.1.1"
                 },
                 "GUNZIP_GTF": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "LIMMA_DIFFERENTIAL": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "LIMMA_NORM": {
-                    "r-base": "4.3.3",
-                    "bioconductor-limma": "3.58.1"
+                    "bioconductor-limma": "3.58.1",
+                    "r-base": "4.3.3"
                 },
                 "PLOT_DIFFERENTIAL": {
                     "shinyngs": "3.2.1"
@@ -82,14 +82,14 @@
                     "shinyngs": "3.2.1"
                 },
                 "UNTAR": {
-                    "untar": 1.34
+                    "untar": "1.34"
                 },
                 "VALIDATOR": {
                     "shinyngs": "3.2.1"
                 },
                 "VARIANCEPARTITION_DREAM": {
-                    "r-base": "4.3.3",
                     "bioconductor-edger": "4.0.16",
+                    "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
                 "Workflow": {
@@ -453,7 +453,7 @@
                 "GSM1229348_Gudjohnsson_008_8470_PN.CEL.gz:md5,ec5129e035badf3b670178d53e24f0cc"
             ]
         ],
-        "timestamp": "2026-12-01T14:50:48.580277612",
+        "timestamp": "2026-12-17T12:50:16.564860914",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"

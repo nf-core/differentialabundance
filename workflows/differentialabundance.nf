@@ -31,7 +31,7 @@ include { PROTEUS_READPROTEINGROUPS as PROTEUS              } from '../modules/n
 include { GEOQUERY_GETGEO                                   } from '../modules/nf-core/geoquery/getgeo/main'
 include { ZIP as MAKE_REPORT_BUNDLE                         } from '../modules/nf-core/zip/main'
 include { CSVTK_JOIN                                        } from '../modules/nf-core/csvtk/join/main'
-include { softwareVersionsToYAML                            } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+include { collectVersions                                    } from 'plugin/nf-core-utils'
 
 //
 // SUBWORKFLOW: Installed directly from nf-core/modules
@@ -827,38 +827,18 @@ workflow DIFFERENTIALABUNDANCE {
 
     // Collate and save software versions
 
-    def topic_versions = channel.topic("versions")
-        .distinct()
-        .branch { entry ->
-            versions_file: entry instanceof Path
-            versions_tuple: true
-        }
+    ch_all_versions = ch_versions
+        .mix(channel.topic('versions'))
+        // Read via Nextflow's Path API so remote work directories remain supported.
+        .map { entry -> entry instanceof Path ? entry.text : entry }
+        .toList()
+        .map { versions -> collectVersions(versions, workflow.nextflow.version) }
 
-    def topic_versions_string = topic_versions.versions_tuple
-        .map { process, tool, version ->
-            [ process[process.lastIndexOf(':')+1..-1], "  ${tool}: ${version}" ]
-        }
-        .groupTuple(by:0)
-        .map { process, tool_versions ->
-            tool_versions.unique().sort()
-            "${process}:\n${tool_versions.join('\n')}"
-        }
+    ch_nfcore_versions = ch_all_versions
+        .collectFile(name: 'nf_core_differentialabundance_software_versions.yml', newLine: true)
 
-    softwareVersionsToYAML(ch_versions.mix(topic_versions.versions_file))
-        .mix(topic_versions_string)
-        .collectFile(
-            name: 'nf_core_'  +  'differentialabundance_software_'  + 'versions.yml',
-            sort: true,
-            newLine: true
-        ).set { ch_nfcore_versions }
-
-    softwareVersionsToYAML(ch_versions.mix(topic_versions.versions_file))
-        .mix(topic_versions_string)
-        .collectFile(
-            name: 'collated_versions.yml',
-            sort: true,
-            newLine: true
-        ).set { ch_collated_versions }
+    ch_collated_versions = ch_all_versions
+        .collectFile(name: 'collated_versions.yml', newLine: true)
 
     // Get the report file, logo, css, and citations
 
