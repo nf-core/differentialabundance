@@ -69,9 +69,12 @@ Most plots are included in the HTML report (see above), but are also included in
     - `raw.matrix.tsv`: RMA background corrected matrix (Affy)
     - `normalised.matrix.tsv`: RMA background corrected and normalised intensities matrix (Affy)
   - `differential/`: Directory containing tables of differential statistics reported by differential modules such as DESeq2
-    - `[contrast_name].[deseq2|dream|limma].results.tsv`: Results of DESeq2 differential analyis (RNA-seq), DREAM differential analysis (RNA-seq or generic matrix for mixed linear models) OR Limma differential analysis (Affymetrix arrays, GEO studies, Maxquant proteomics studies, generic matrix studies)
-    - `[contrast_name].[deseq2|limma].results_filtered.tsv`: Results of DESeq2 differential analyis (RNA-seq) OR Limma differential analysis (Affymetrix arrays, GEO studies, Maxquant proteomics studies, generic matrix studies); filtered for differentially abundant entries
-    - `[contrast_name]_[deseq2|dream|limma].annotated.tsv`: Results of annotated DESeq2 differential analyis (RNA-seq), DREAM differential analysis (RNA-seq or generic matrix for mixed linear models) OR Limma differential analysis (Affymetrix arrays, GEO studies, generic matrix studies)
+    - `[contrast_name].[deseq2|dream|limma].results.tsv`: Results of DESeq2 differential analysis (RNA-seq), DREAM differential analysis (RNA-seq or generic matrix for mixed linear models) OR Limma differential analysis (Affymetrix arrays, GEO studies, Maxquant proteomics studies, generic matrix studies)
+    - `[contrast_name].propd.genewise.tsv`: Results of propd differential proportionality analysis (RNA-seq)
+    - `[contrast_name].[deseq2|dream|limma].results_filtered.tsv`: Results of DESeq2 differential analysis (RNA-seq), DREAM differential analysis (RNA-seq or generic matrix for mixed linear models) OR Limma differential analysis (Affymetrix arrays, GEO studies, Maxquant proteomics studies, generic matrix studies); filtered for differentially abundant entries
+    - `[contrast_name].propd.genewise_filtered.tsv`: Results of propd differential proportionality analysis (RNA-seq); filtered for differentially proportional entries
+    - `[contrast_name]_[deseq2|dream|limma|propd].annotated.tsv`: Results of annotated DESeq2 differential analysis (RNA-seq), DREAM differential analysis (RNA-seq or generic matrix for mixed linear models), Limma differential analysis (Affymetrix arrays, GEO studies, generic matrix studies) or propd differential proportionality analysis (RNA-seq)
+    - `[contrast_name]_[deseq2|dream|limma|propd].annotated_filtered.tsv`: Filtered results (`results_filtered.tsv`, or `genewise_filtered.tsv` for propd) with the same feature annotation columns as the annotated results. Missing for contrasts without any significant features.
   - `gsea/`: Directory containing tables of differential gene set analyis from GSEA (where enabled)
     - `[contrast]/[contrast].gsea_report_for_[condition].tsv`: A GSEA report table for each side of each contrast
   - `gprofiler2/`: Directory containing tables of differential gene set analyis from gprofiler2 (where enabled)
