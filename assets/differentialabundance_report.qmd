@@ -1467,32 +1467,6 @@ params_reactable("^proteus_", caption = "Parameters used for importing MaxQuant 
 
 ## Filtering
 
-```{r filtering-description, echo=FALSE, results='asis'}
-filtering_string <- paste0(
-    "Filtering was carried out by selecting ", p$features_type,
-    "s with an abundance of at least ", p$filtering_min_abundance
-)
-if (is.null(p$filtering_grouping_var)) {
-    if (is.null(p$filtering_min_proportion)) {
-        filtering_string <- paste0(filtering_string, " in at least ", p$filtering_min_samples, " ", p$observations_type, "s.")
-    } else {
-        filtering_string <- paste0(filtering_string, " in at least a proportion of ", p$filtering_min_proportion, " of ", p$observations_type, "s.")
-    }
-} else {
-    if (is.null(p$filtering_min_proportion)) {
-        filtering_string <- paste0(filtering_string, " in at least the number of ", p$observations_type,
-                                   's corresponding to the smallest group size defined by the grouping variable "',
-                                   p$filtering_grouping_var, '".')
-    } else {
-        filtering_string <- paste0(filtering_string, " in at least a proportion of ", p$filtering_min_proportion,
-                                   " of the number of ", p$observations_type,
-                                   's corresponding to the smallest group size defined by the grouping variable"',
-                                   p$filtering_grouping_var, '".')
-    }
-}
-cat(filtering_string, "\n\n")
-```
-
 ```{r filtering-params, echo=FALSE, results='asis'}
 params_reactable("^filtering_", caption = "Parameters used for feature-wise filtering")
 ```
