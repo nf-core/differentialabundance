@@ -570,6 +570,7 @@ workflow DIFFERENTIALABUNDANCE {
     // Prepare input for functional analysis
 
     // - use normalized matrix, if method is gsea
+    // - use unfiltered differential results, if method is gsea_preranked
     // - use filtered differential results, if method is gprofiler2
     // - use unfiltered differential results, if method is decoupler
     // - use propd adjacency matrix, if method is grea
@@ -585,8 +586,8 @@ workflow DIFFERENTIALABUNDANCE {
         )
         .mix(
             ch_differential_results
-                // For decoupler, use unfiltered differential results
-                .filter{meta, meta_with_contrast, results -> meta.params.functional_method == 'decoupler'}
+                // For decoupler and preranked GSEA, use unfiltered differential results
+                .filter{meta, meta_with_contrast, results -> meta.params.functional_method in ['decoupler', 'gsea_preranked']}
         )
         .mix(
             ch_differential_adjacency

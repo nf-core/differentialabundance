@@ -556,6 +556,17 @@ Currently, three tools can be used to do gene set enrichment analysis.
 --gene_sets_files gene_sets.gmt
 ```
 
+#### Preranked GSEA
+
+`--functional_method gsea_preranked` runs GSEA in preranked mode. Instead of permuting sample labels on the expression matrix, it ranks the features of each contrast's unfiltered differential results and tests the gene sets against that ranking. This suits designs with few replicates, where phenotype permutation is underpowered, and any contrast with a differential result table.
+
+```bash
+--functional_method gsea_preranked \
+--gene_sets_files gene_sets.gmt
+```
+
+Features are ranked by the fold change column of the differential method; use `--gsea_rank_column` to rank by another numeric column of the differential results (for example a moderated test statistic). Positive scores are reported as the target level of the contrast and negative scores as the reference level.
+
 ### gProfiler2
 
 The [gprofiler2](https://cran.r-project.org/web/packages/gprofiler2/vignettes/gprofiler2.html) package can be used to test which pathways are enriched in the sets of differential genes produced by the the DESeq2 or limma modules. It is an R interface for the gprofiler webtool. In the simplest form, this feature can be enabled with the parameters from the following example:

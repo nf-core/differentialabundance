@@ -365,10 +365,11 @@ output {
                 // common outputs
                 session_info               : "other/${method}"
             ][name] ?: name
-            def gene_set_name = (method == 'gsea' && meta.params.gene_sets_files) \
+            def is_gsea = method in ['gsea', 'gsea_preranked']
+            def gene_set_name = (is_gsea && meta.params.gene_sets_files) \
                 ? meta.params.gene_sets_files.tokenize('/')[-1].replaceFirst(/\.[^.]+$/, '') \
                 : null
-            def target = (method == 'gsea') ? "${folder}/${meta.paramset_name}/${meta.id}/${gene_set_name}" \
+            def target = is_gsea ? "${folder}/${meta.paramset_name}/${meta.id}/${gene_set_name}" \
                 : (method == 'gprofiler2') ? "${folder}/${meta.paramset_name}/${meta.id}/" \
                 : "${folder}/${meta.paramset_name}/"
             return target

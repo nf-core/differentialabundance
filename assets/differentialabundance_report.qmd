@@ -999,6 +999,10 @@ render_gsea_section <- function() {
                               searchable = TRUE, page_size = 10))
     }
 
+    # Preranked GSEA names its result classes by score sign rather than by contrast level:
+    # positive scores favour the target, negative scores the reference
+    preranked <- identical(p$functional_method, "gsea_preranked")
+
     cat("::: {.panel-tabset}\n")
     walk(simpleSplit(p$gene_sets_files), \(gmt_file) {
         gmt_name <- basename(tools::file_path_sans_ext(gmt_file))
@@ -1014,9 +1018,9 @@ render_gsea_section <- function() {
             ),
             \(id, description, target, reference) {
                 cat("\n###### ", description, "\n")
-                render_gsea_side(paste0(id, ".", gmt_name, ".gsea_report_for_", target,    ".tsv"), "Target",    target)
+                render_gsea_side(paste0(id, ".", gmt_name, ".gsea_report_for_", if (preranked) "na_pos" else target,    ".tsv"), "Target",    target)
                 cat("\n\n")
-                render_gsea_side(paste0(id, ".", gmt_name, ".gsea_report_for_", reference, ".tsv"), "Reference", reference)
+                render_gsea_side(paste0(id, ".", gmt_name, ".gsea_report_for_", if (preranked) "na_neg" else reference, ".tsv"), "Reference", reference)
                 cat("\n")
             }
         )
@@ -1535,7 +1539,7 @@ walk(seq_len(nrow(contrasts)), render_de_details)
 if (!is.null(p$functional_method)) {
     cat("\n### Gene set analysis\n")
     cat("\n#### ", toupper(p$functional_method), "\n\n")
-    if (p$functional_method == "gsea")           render_gsea_section()
+    if (p$functional_method %in% c("gsea", "gsea_preranked")) render_gsea_section()
     else if (p$functional_method == "gprofiler2") render_gprofiler2_section()
 }
 ```
