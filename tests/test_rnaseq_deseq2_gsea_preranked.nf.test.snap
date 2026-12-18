@@ -1,7 +1,7 @@
 {
     "Test profile - rnaseq_deseq2_gsea_preranked": {
         "content": [
-            27,
+            25,
             {
                 "CSVTK_JOIN": {
                     "csvtk": "0.37.0"
@@ -41,9 +41,6 @@
                 },
                 "PLOT_EXPLORATORY": {
                     "shinyngs": "3.2.1"
-                },
-                "RELABEL_GSEA_PRERANKED": {
-                    "coreutils": "9.5"
                 },
                 "SHINYNGS_APP": {
                     "shinyngs": "3.2.1"
@@ -184,7 +181,7 @@
                 "all.vst.tsv:md5,ae82509f76ed01ad0d041d1a62aef703"
             ]
         ],
-        "timestamp": "2026-12-17T22:37:05.79223505",
+        "timestamp": "2026-12-18T07:49:16.447000671",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.1"

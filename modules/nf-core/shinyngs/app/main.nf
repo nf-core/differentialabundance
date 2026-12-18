@@ -38,6 +38,22 @@ process SHINYNGS_APP {
     def prefix = task.ext.prefix ?: meta.id
 
     """
+    # Enrichment tables named by score sign (na_neg, na_pos) are linked under the
+    # reference and target level names that --enrichment_filename_template expects
+    awk -F, '{ sub(/\\r\$/, "") } NR == 1 { for (i = 1; i <= NF; i++) col[\$i] = i; next }
+             \$col["reference"] != "" && \$col["target"] != "" && \$col["reference"] !~ "/" && \$col["target"] !~ "/" { print \$col["id"] "\\t" \$col["reference"] "\\t" \$col["target"] }' "$contrasts" |
+    while IFS=\$'\\t' read -r id reference target; do
+        for gmt in $gene_sets; do
+            geneset="\${gmt%.*}"
+            for pair in "na_neg:\$reference" "na_pos:\$target"; do
+                staged="\$id.\$geneset.gsea_report_for_\${pair%%:*}.tsv"
+                if [ -e "\$staged" ]; then
+                    ln -sf "\$staged" "\$id.\$geneset.gsea_report_for_\${pair#*:}.tsv"
+                fi
+            done
+        done
+    done
+
     make_app_from_files.R \\
         --sample_metadata "$sample" \\
         --feature_metadata "$feature_meta" \\

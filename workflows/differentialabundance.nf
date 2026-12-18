@@ -19,7 +19,6 @@ include { prepareModuleOutput    } from '../subworkflows/local/utils_nfcore_diff
 include { GUNZIP as GUNZIP_GTF                              } from '../modules/nf-core/gunzip/main'
 include { UNTAR                                             } from '../modules/nf-core/untar/main.nf'
 include { SHINYNGS_APP                                      } from '../modules/nf-core/shinyngs/app/main'
-include { RELABEL_GSEA_PRERANKED                            } from '../modules/local/relabel_gsea_preranked/main'
 include { SHINYNGS_STATICEXPLORATORY as PLOT_EXPLORATORY    } from '../modules/nf-core/shinyngs/staticexploratory/main'
 include { SHINYNGS_STATICDIFFERENTIAL as PLOT_DIFFERENTIAL  } from '../modules/nf-core/shinyngs/staticdifferential/main'
 include { SHINYNGS_VALIDATEFOMCOMPONENTS as VALIDATOR       } from '../modules/nf-core/shinyngs/validatefomcomponents/main'
@@ -793,23 +792,10 @@ workflow DIFFERENTIALABUNDANCE {
 
     // GSEA report tables grouped per paramset, so enrichment can be baked into
     // the shinyngs app object (shinyngs >= 3.1 --enrichment_* options).
-    // The app locates each table by the contrast's level names, whereas preranked tables are
-    // named by score sign (na_neg, na_pos), so those are relabelled first.
-    ch_gsea_report_pairs = DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.gsea_report_tsv
-        .branch { meta, _neg, _pos ->
-            preranked: meta.functional_method == 'gsea_preranked'
-            gsea: true
-        }
-
-    // Contrasts defined by a formula have no reference/target levels to name the files with
-    RELABEL_GSEA_PRERANKED(ch_gsea_report_pairs.preranked.filter { meta, _neg, _pos -> meta.reference && meta.target })
-
-    ch_gsea_reports = prepareModuleOutput(
-            ch_gsea_report_pairs.gsea
-                .map { meta, ref_tsv, target_tsv -> [meta, [ref_tsv, target_tsv]] }
-                .mix(RELABEL_GSEA_PRERANKED.out.reports),
-            ch_paramsets, ['functional_method', 'rank_column'], true)
-        .map { key, _meta, tsvs -> [key, tsvs] }
+    // Preranked tables are named by score sign (na_neg, na_pos); SHINYNGS_APP links
+    // them under the contrast level names the filename template expects.
+    ch_gsea_reports = prepareModuleOutput(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.gsea_report_tsv, ch_paramsets, ['functional_method', 'rank_column'], true)
+        .map { key, _meta, ref_tsv, target_tsv -> [key, [ref_tsv, target_tsv]] }
         .groupTuple()
         .map { key, report_lists -> [key, report_lists.flatten()] }   // [ key, [ gsea report tsvs ] ]
 

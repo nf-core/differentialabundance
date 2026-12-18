@@ -1,0 +1,36 @@
+Changes in component 'nf-core/shinyngs/app'
+'modules/nf-core/shinyngs/app/meta.yml' is unchanged
+Changes in 'shinyngs/app/main.nf':
+--- modules/nf-core/shinyngs/app/main.nf
++++ modules/nf-core/shinyngs/app/main.nf
+@@ -38,6 +38,22 @@
+     def prefix = task.ext.prefix ?: meta.id
+ 
+     """
++    # Enrichment tables named by score sign (na_neg, na_pos) are linked under the
++    # reference and target level names that --enrichment_filename_template expects
++    awk -F, '{ sub(/\\r\$/, "") } NR == 1 { for (i = 1; i <= NF; i++) col[\$i] = i; next }
++             \$col["reference"] != "" && \$col["target"] != "" && \$col["reference"] !~ "/" && \$col["target"] !~ "/" { print \$col["id"] "\\t" \$col["reference"] "\\t" \$col["target"] }' "$contrasts" |
++    while IFS=\$'\\t' read -r id reference target; do
++        for gmt in $gene_sets; do
++            geneset="\${gmt%.*}"
++            for pair in "na_neg:\$reference" "na_pos:\$target"; do
++                staged="\$id.\$geneset.gsea_report_for_\${pair%%:*}.tsv"
++                if [ -e "\$staged" ]; then
++                    ln -sf "\$staged" "\$id.\$geneset.gsea_report_for_\${pair#*:}.tsv"
++                fi
++            done
++        done
++    done
++
+     make_app_from_files.R \\
+         --sample_metadata "$sample" \\
+         --feature_metadata "$feature_meta" \\
+
+'modules/nf-core/shinyngs/app/environment.yml' is unchanged
+'modules/nf-core/shinyngs/app/.conda-lock/linux_amd64-bd-d43071e62bc500d3_1.txt' is unchanged
+'modules/nf-core/shinyngs/app/.conda-lock/linux_arm64-bd-d168a374ce5dc1af_1.txt' is unchanged
+'modules/nf-core/shinyngs/app/tests/main.nf.test' is unchanged
+'modules/nf-core/shinyngs/app/tests/main.nf.test.snap' is unchanged
+'modules/nf-core/shinyngs/app/tests/nextflow.config' is unchanged
+************************************************************

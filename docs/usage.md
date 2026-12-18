@@ -601,6 +601,8 @@ Four tools can be used to do gene set enrichment analysis: GSEA (including a pre
 --gene_sets_files gene_sets.gmt
 ```
 
+GSEA, in both its standard and preranked modes, takes a single gene set file per run.
+
 #### Preranked GSEA
 
 `--functional_method gsea_preranked` runs GSEA in preranked mode. Instead of permuting sample labels on the expression matrix, it ranks the features of each contrast's unfiltered differential results and tests the gene sets against that ranking. This suits designs with few replicates, where phenotype permutation is underpowered, and any contrast with a differential result table.
@@ -612,7 +614,7 @@ Four tools can be used to do gene set enrichment analysis: GSEA (including a pre
 
 Features are ranked by the fold change column of the differential method; use `--gsea_rank_column` to rank by another numeric column of the differential results (for example a moderated test statistic). Positive scores are reported as the target level of the contrast and negative scores as the reference level.
 
-The ranking column must be numeric, present in the unfiltered differential results, and signed so that positive values favour the target level. Parameters that only apply to phenotype permutation (`gsea_permute`, `gsea_metric`, `gsea_sort`, `gsea_order`, `gsea_rnd_type`, `gsea_median`, `gsea_num`, `gsea_save_rnd_lists`) are ignored. Preranked results are reported, published and embedded in the Shiny app like GSEA results. Contrasts defined only by a formula, with no reference and target levels, are analysed but their results are not embedded in the Shiny app.
+The ranking column must be numeric, present in the unfiltered differential results, and signed so that positive values favour the target level. Parameters that only apply to phenotype permutation (`gsea_permute`, `gsea_metric`, `gsea_sort`, `gsea_order`, `gsea_rnd_type`, `gsea_median`, `gsea_num`, `gsea_save_rnd_lists`) are ignored. Preranked results are reported, published and embedded in the Shiny app like GSEA results.
 
 ### gProfiler2
 

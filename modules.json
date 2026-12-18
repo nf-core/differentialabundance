@@ -114,7 +114,8 @@
                     "shinyngs/app": {
                         "branch": "master",
                         "git_sha": "18756aea6cac39a78a7ca8cd51bb9ee53d4e7ba4",
-                        "installed_by": ["modules"]
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/shinyngs/app/shinyngs-app.diff"
                     },
                     "shinyngs/staticdifferential": {
                         "branch": "master",
