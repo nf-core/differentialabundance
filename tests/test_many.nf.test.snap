@@ -50,7 +50,7 @@
                     "r-base": "4.3.3",
                     "variancePartition": "1.32.2"
                 },
-                "GPROFILER2_GOST\"": {
+                "GPROFILER2_GOST": {
                     "r-base": "4.3.3",
                     "r-ggplot2": "3.4.3",
                     "r-gprofiler2": "0.2.2"

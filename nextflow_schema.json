@@ -917,7 +917,7 @@
                     "type": "string",
                     "default": "none",
                     "description": "Functional analysis method. Set to 'none' (default) to disable functional analysis.",
-                    "enum": ["none", "gsea", "gprofiler2", "decoupler", "grea"]
+                    "enum": ["none", "gsea", "gsea_preranked", "gprofiler2", "decoupler", "grea"]
                 },
                 "gene_sets_files": {
                     "type": "string",
@@ -940,6 +940,12 @@
                     "help_text": "Select the type of permutation to perform in assessing the statistical significance of the enrichment score. (See 'required fields' at https://www.gsea-msigdb.org/gsea/doc/GSEAUserGuideFrame.html?Run_GSEA_Page for more info)",
                     "enum": ["phenotype", "gene_set"],
                     "fa_icon": "fas fa-exchange-alt"
+                },
+                "gsea_rank_column": {
+                    "type": "string",
+                    "description": "Column of the differential results used to rank features for `--functional_method gsea_preranked`",
+                    "help_text": "Defaults to the fold change column of the differential method. Any numeric column of the unfiltered differential results can be used, e.g. a moderated test statistic. The column must be signed so that positive values favour the target level.",
+                    "fa_icon": "fas fa-sort-amount-down"
                 },
                 "gsea_nperm": {
                     "type": "integer",

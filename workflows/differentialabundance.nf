@@ -573,6 +573,7 @@ workflow DIFFERENTIALABUNDANCE {
     // Prepare input for functional analysis
 
     // - use normalized matrix, if method is gsea
+    // - use unfiltered differential results, if method is gsea_preranked
     // - use filtered differential results, if method is gprofiler2
     // - use unfiltered differential results, if method is decoupler
     // - use propd adjacency matrix, if method is grea
@@ -588,8 +589,8 @@ workflow DIFFERENTIALABUNDANCE {
         )
         .mix(
             ch_differential_results
-                // For decoupler, use unfiltered differential results
-                .filter{meta, meta_with_contrast, results -> meta.params.functional_method == 'decoupler'}
+                // For decoupler and preranked GSEA, use unfiltered differential results
+                .filter{meta, meta_with_contrast, results -> meta.params.functional_method in ['decoupler', 'gsea_preranked']}
         )
         .mix(
             ch_differential_adjacency
@@ -607,7 +608,12 @@ workflow DIFFERENTIALABUNDANCE {
 
     // Use a multiMap to generate synched channels for functional enrichment analysis
     ch_functional_input = prepareModuleInput(ch_functional_input, 'functional')
-        .multiMap{ meta, input, gene_sets, background, contrasts, variable, reference, target, formula, comparison, samplesheet, features ->
+        .multiMap{ meta_in, input, gene_sets, background, contrasts, variable, reference, target, formula, comparison, samplesheet, features ->
+            // Preranked GSEA ranks features by this column of the differential results. The key must be in
+            // the meta of all four channels, since the subworkflow joins them on it.
+            def meta = (meta_in.params.functional_method == 'gsea_preranked')
+                ? meta_in + [ rank_column: meta_in.params.gsea_rank_column ?: meta_in.params.differential_fc_column ]
+                : meta_in
             input: [meta, input, gene_sets, background, meta.params.functional_method]
             contrasts: [meta, contrasts, variable, reference, target, formula, comparison]
             samplesheet: [meta, samplesheet]
@@ -632,15 +638,11 @@ workflow DIFFERENTIALABUNDANCE {
         .mix(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.grea_results)
 
     // Note that 'functional_method' is additionally added to the meta in the functional subworkflow.
-    // Remove it to keep a consistent meta structure (needed for join/combine).
+    // Remove it, and 'rank_column', to keep a consistent meta structure (needed for join/combine).
     // Also note that these channels, the meta contain other info apart from the base paramset meta.
     // Hence we create a key using the simple paramset meta with only meta.paramset_name and meta.params,
     // by setting 'use_meta_key' to true. This will facilitate later on to join/combine channels.
-    ch_functional_results = prepareModuleOutput(ch_functional_results, ch_paramsets, ['functional_method'], true) // key, meta, [ functional results ]
-
-    ch_versions = ch_versions
-        .mix(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.versions)
-
+    ch_functional_results = prepareModuleOutput(ch_functional_results, ch_paramsets, ['functional_method', 'rank_column'], true) // key, meta, [ functional results ]
 
     // ========================================================================
     // Plot figures
@@ -790,7 +792,9 @@ workflow DIFFERENTIALABUNDANCE {
 
     // GSEA report tables grouped per paramset, so enrichment can be baked into
     // the shinyngs app object (shinyngs >= 3.1 --enrichment_* options).
-    ch_gsea_reports = prepareModuleOutput(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.gsea_report_tsv, ch_paramsets, ['functional_method'], true)
+    // Preranked tables are named by score sign (na_neg, na_pos); SHINYNGS_APP links
+    // them under the contrast level names the filename template expects.
+    ch_gsea_reports = prepareModuleOutput(DIFFERENTIAL_FUNCTIONAL_ENRICHMENT.out.gsea_report_tsv, ch_paramsets, ['functional_method', 'rank_column'], true)
         .map { key, _meta, ref_tsv, target_tsv -> [key, [ref_tsv, target_tsv]] }
         .groupTuple()
         .map { key, report_lists -> [key, report_lists.flatten()] }   // [ key, [ gsea report tsvs ] ]

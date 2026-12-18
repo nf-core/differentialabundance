@@ -271,7 +271,7 @@ def validateInputParameters(paramsets) {
 
         // Validate functional analysis parameters
         if (row.functional_method && row.functional_method != 'none') {
-            if (row.functional_method == 'gsea' && !row.gene_sets_files) {
+            if (row.functional_method in ['gsea', 'gsea_preranked'] && !row.gene_sets_files) {
                 error("GSEA activated but gene set file not specified for paramset={${row.paramset_name}}!")
             } else if (row.functional_method == 'gprofiler2') {
                 if (row.gene_sets_files) {

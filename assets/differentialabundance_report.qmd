@@ -872,6 +872,10 @@ render_gsea_section <- function() {
                               searchable = TRUE, page_size = 10))
     }
 
+    # Preranked GSEA names its result classes by score sign rather than by contrast level:
+    # positive scores favour the target, negative scores the reference
+    preranked <- identical(p$functional_method, "gsea_preranked")
+
     cat("::: {.panel-tabset}\n")
     walk(simple_split(p$gene_sets_files), \(gmt_file) {
         gmt_name <- basename(tools::file_path_sans_ext(gmt_file))
@@ -887,9 +891,10 @@ render_gsea_section <- function() {
             ),
             \(id, description, target, reference) {
                 cat("\n###### ", description, "\n")
-                render_gsea_side(paste0(id, ".", gmt_name, ".gsea_report_for_", target,    ".tsv"), "Target",    target)
+                classes <- if (preranked) c("na_pos", "na_neg") else c(target, reference)
+                render_gsea_side(paste0(id, ".", gmt_name, ".gsea_report_for_", classes[1], ".tsv"), "Target",    target)
                 cat("\n\n")
-                render_gsea_side(paste0(id, ".", gmt_name, ".gsea_report_for_", reference, ".tsv"), "Reference", reference)
+                render_gsea_side(paste0(id, ".", gmt_name, ".gsea_report_for_", classes[2], ".tsv"), "Reference", reference)
                 cat("\n")
             }
         )
@@ -1456,9 +1461,9 @@ walk(seq_len(nrow(contrasts)), render_de_details)
 ```{r gene-set-analysis, echo=FALSE, results='asis', warning=FALSE, eval=!module_disabled("gsea")}
 if (!is.null(p$functional_method)) {
     cat("\n### Gene set analysis\n")
-    cat("\n#### ", toupper(p$functional_method), "\n\n")
-    if (p$functional_method == "gsea")           render_gsea_section()
-    else if (p$functional_method == "gprofiler2") render_gprofiler2_section()
+    cat("\n#### ", if (p$functional_method == "gsea_preranked") "GSEA (preranked)" else toupper(p$functional_method), "\n\n")
+    if (p$functional_method %in% c("gsea", "gsea_preranked")) render_gsea_section()
+    else if (p$functional_method == "gprofiler2")             render_gprofiler2_section()
 }
 ```
 
@@ -1516,7 +1521,7 @@ params_reactable(
 cat("\n## Functional analysis\n\n")
 params_reactable(
     param_info,
-    paste0("^(functional_method|gene_sets_files)$|^", p$functional_method, "_"),
+    paste0("^(functional_method|gene_sets_files)$|^", sub("_preranked$", "", p$functional_method), "_"),
     caption = paste0("Parameters used for functional analysis (", p$functional_method, ")")
 )
 ```
