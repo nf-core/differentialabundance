@@ -198,16 +198,30 @@ thin_overplotted <- function(x, y, group, always, grid) {
 }
 
 # Thins only as far as needed to draw at most `max_points`: nothing is
-# dropped when the plot is within the limit, otherwise the finest lattice
-# that fits is used. Points flagged in `always` are never dropped, so the
-# limit can be exceeded when there are more of them than that.
+# dropped when the plot is within the limit. Otherwise every point flagged
+# in `always` is kept, and the rest of the limit is filled with the points
+# that cover the plot best: first those that are the most significant of
+# their cell in a coarse lattice, then of a finer one, and so on, the most
+# significant first within each step. A single lattice cannot do this,
+# because strongly significant points stretch the axes and the remaining
+# points then fall into few cells. The limit can be exceeded when more
+# points than that are flagged in `always`.
 thin_to_budget <- function(x, y, group, always, max_points) {
-    drawn <- rep(TRUE, length(x))
-    if (length(x) <= max_points) return(drawn)
-    for (grid in c(4800, 2400, 1200, 600, 300, 150, 75)) {
-        drawn <- thin_overplotted(x, y, group, always, grid)
-        if (sum(drawn) <= max_points) break
+    if (length(x) <= max_points) return(rep(TRUE, length(x)))
+    candidate <- is.finite(x) & is.finite(y) & !always
+    room <- max_points - sum(!candidate)
+    if (room <= 0) return(!candidate)
+
+    # Lattices double in resolution, so a point kept in a coarse one is also
+    # kept in every finer one, and its priority is the coarsest that keeps it.
+    grids <- 75 * 2^(0:12)
+    priority <- rep(length(grids) + 1L, length(x))
+    for (i in rev(seq_along(grids))) {
+        priority[candidate & thin_overplotted(x, y, group, always, grids[i])] <- i
     }
+    ranked <- which(candidate)[order(priority[candidate], -y[candidate])]
+    drawn <- !candidate
+    drawn[ranked[seq_len(room)]] <- TRUE
     drawn
 }
 
